@@ -36,6 +36,12 @@ jobs:
           print(f'{data["meta"]["node_count"]} nodes, {data["meta"]["edge_count"]} edges')
           PY
 
+      - name: Assert the build is reproducible
+        run: |
+          cp dist/graph.json /tmp/first.json
+          python scripts/build_graph.py --strict
+          cmp /tmp/first.json dist/graph.json && echo "rebuild is byte-identical"
+
       - name: Assemble the static bundle
         run: |
           mkdir -p dist

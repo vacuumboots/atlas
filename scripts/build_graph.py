@@ -14,7 +14,9 @@ Exit code 0 on success, 1 on any validation error.
 
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 import re
 import sys
 from collections import Counter
@@ -309,24 +311,43 @@ def build(strict: bool = False) -> int:
         print("Strict mode: warnings are errors.", file=sys.stderr)
         return 1
 
-    payload = {
-        "meta": {
-            "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "node_count": len(nodes),
-            "edge_count": len(edges),
-            "types": sorted({n["type"] for n in nodes.values()}),
-            "eras": sorted({n["era"] for n in nodes.values()}),
-            "predicates": sorted(Counter(e["predicate"] for e in edges)),
-            "year_min": min(
-                (n["year_start"] for n in nodes.values() if n["year_start"]), default=0
-            ),
-            "year_max": max(
-                (n["year_start"] for n in nodes.values() if n["year_start"]), default=0
-            ),
-        },
-        "nodes": [nodes[k] for k in sorted(nodes)],
-        "edges": sorted(edges, key=lambda e: e["id"]),
+    node_list = [nodes[k] for k in sorted(nodes)]
+    edge_list = sorted(edges, key=lambda e: e["id"])
+
+    # Deterministic output: no wall-clock timestamps in the payload. A build on
+    # the runner and a build on a laptop must produce identical bytes, or every
+    # deploy shows a diff and no shipped file can be hash-verified against source.
+    # content_hash is the thing to compare, and SOURCE_DATE_EPOCH gives an opt-in
+    # build stamp without breaking that.
+    digest = hashlib.sha256(
+        json.dumps(
+            {"nodes": node_list, "edges": edge_list},
+            sort_keys=True,
+            separators=(",", ":"),
+        ).encode("utf-8")
+    ).hexdigest()
+
+    meta = {
+        "content_hash": digest,
+        "node_count": len(nodes),
+        "edge_count": len(edges),
+        "types": sorted({n["type"] for n in nodes.values()}),
+        "eras": sorted({n["era"] for n in nodes.values()}),
+        "predicates": sorted(Counter(e["predicate"] for e in edges)),
+        "year_min": min(
+            (n["year_start"] for n in nodes.values() if n["year_start"]), default=0
+        ),
+        "year_max": max(
+            (n["year_start"] for n in nodes.values() if n["year_start"]), default=0
+        ),
     }
+    epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    if epoch and epoch.isdigit():
+        meta["built_at"] = datetime.fromtimestamp(
+            int(epoch), timezone.utc
+        ).isoformat(timespec="seconds")
+
+    payload = {"meta": meta, "nodes": node_list, "edges": edge_list}
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     OUTPUT_FILE.write_text(
