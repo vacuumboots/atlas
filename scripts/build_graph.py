@@ -64,7 +64,7 @@ ALLOWED_ERAS = {
 #   reenacts               person -> person|persona
 #   appeared_in            person|persona -> work
 #   directed_or_created    person -> work
-#   worked_on              person -> work (crew credit: editor, DP, producer)
+#   produced               person -> work (producer credit)
 #   bridges                person -> person
 #   uses_mechanism         work -> mechanism
 #   prefigures             work|mechanism -> work|mechanism
@@ -75,7 +75,7 @@ ALLOWED_PREDICATES = {
     "reenacts",
     "appeared_in",
     "directed_or_created",
-    "worked_on",
+    "produced",
     "bridges",
     "uses_mechanism",
     "prefigures",

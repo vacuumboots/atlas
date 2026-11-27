@@ -33,8 +33,9 @@ most respectful or the most invasive thing in this graph depending on the scene.
 - Act I: observational, domestic, ordinary in the way that only long access is.
 - Act II: the surrogate layer, built on the same apparatus as
   [[the-rehearsal]].
-- The cut between them is where the film's argument lives, and it is an editing
-  decision by [[adam-locke-norton]] as much as a directorial one.
+- The cut between them is where the film's argument lives. It is an editing
+  decision as much as a directorial one, and the seam is the reason the film
+  keeps being described as two films arguing inside one running time.
 
 Premiered at Telluride in September 2026, released by A24 in October, and became
 a box office event for a three hour documentary, which is itself part of the

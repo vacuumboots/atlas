@@ -25,7 +25,7 @@ const PREDICATE_COLORS = {
   reenacts: "#83a598",
   appeared_in: "#b8bb26",
   directed_or_created: "#8ec07c",
-  worked_on: "#689d6a",
+  produced: "#689d6a",
   bridges: "#fb4934",
   uses_mechanism: "#fabd2f",
   prefigures: "#d79921",
@@ -88,9 +88,11 @@ async function init() {
   state.maxYear = data.meta.year_max || 2026;
   state.year = state.maxYear;
 
-  state.types = (data.meta.types || []).filter((t) => TYPE_COLORS[t]);
+  state.types = (data.meta.types || []).filter((type) => TYPE_COLORS[type]);
   state.activeTypes = new Set(state.types);
-  state.predicates = (data.meta.predicates || []).filter((p) => PREDICATE_COLORS[p]);
+  // Predicates come from the data, not from the colour map. A predicate added to
+  // the vault must never silently disappear from the legend.
+  state.predicates = data.meta.predicates || [];
 
   const slider = document.getElementById("year-slider");
   slider.min = state.minYear;
@@ -129,6 +131,10 @@ function buildChips() {
   }
 }
 
+function predicateColor(predicate) {
+  return PREDICATE_COLORS[predicate] || "#7c6f64";
+}
+
 function buildLegend() {
   const container = document.getElementById("legend-items");
   container.innerHTML = "";
@@ -137,8 +143,8 @@ function buildLegend() {
     row.className = "legend-row";
     const style =
       pred === "mentions"
-        ? `border-top:2px dashed ${PREDICATE_COLORS[pred]};`
-        : `background:${PREDICATE_COLORS[pred]};`;
+        ? `border-top:2px dashed ${predicateColor(pred)};`
+        : `background:${predicateColor(pred)};`;
     row.innerHTML = `<span class="legend-line" style="${style}"></span><span>${pred}</span>`;
     container.appendChild(row);
   }
@@ -149,7 +155,7 @@ function buildStaticSvg() {
   svg.selectAll("*").remove();
 
   const defs = svg.append("defs");
-  for (const [pred, color] of Object.entries(PREDICATE_COLORS)) {
+  for (const pred of state.predicates) {
     defs
       .append("marker")
       .attr("id", `arrow-${pred}`)
@@ -161,7 +167,7 @@ function buildStaticSvg() {
       .attr("orient", "auto")
       .append("path")
       .attr("d", "M0,-4L8,0L0,4")
-      .attr("fill", color);
+      .attr("fill", predicateColor(pred));
   }
 
   rootLayer = svg.append("g");
@@ -339,7 +345,7 @@ function render() {
     .data(edges, (d) => d.id)
     .join("path")
     .attr("fill", "none")
-    .attr("stroke", (d) => PREDICATE_COLORS[d.predicate] || "#7c6f64")
+    .attr("stroke", (d) => predicateColor(d.predicate))
     .attr("stroke-width", (d) => (d.explicit ? 1.7 : 1.05))
     .attr("stroke-dasharray", (d) => (d.explicit ? null : "4,4"))
     .attr("stroke-opacity", (d) => (d.explicit ? 0.72 : 0.45))
@@ -611,7 +617,7 @@ const PREDICATE_VERBS = {
   reenacts: "reenacts",
   appeared_in: "in",
   directed_or_created: "made",
-  worked_on: "worked on",
+  produced: "produced",
   bridges: "introduced",
   uses_mechanism: "uses",
   prefigures: "prefigures",

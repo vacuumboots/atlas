@@ -9,8 +9,8 @@ tags: [director, performer, architect, canada, a24, hbo, comedy-central]
 edges:
   created_persona: [nathan-on-your-side, character-nathan, asher-siegel]
   directed_or_created: [love-and-cameras-in-america, nathan-for-you, the-rehearsal, the-curse, you-can-see-everything]
+  produced: [how-to-with-john-wilson]
   appeared_in: [this-hour-has-22-minutes, love-and-cameras-in-america, nathan-for-you, the-rehearsal, the-curse, you-can-see-everything]
-  worked_on: [how-to-with-john-wilson]
 sources:
   - https://a24films.com/films/you-can-see-everything
   - https://www.theguardian.com/film/2026/nov/27/you-can-see-all-what-you-need-to-know-elizabeth-holmes

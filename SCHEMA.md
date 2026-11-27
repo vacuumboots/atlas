@@ -73,7 +73,7 @@ direction the sentence reads.
 | `reenacts` | person -> person or persona | Seyfried reenacts Holmes on camera |
 | `appeared_in` | person or persona -> work | Stone appeared in The Curse |
 | `directed_or_created` | person -> work | Fielder directed The Rehearsal |
-| `worked_on` | person -> work | Locke-Norton edited The Rehearsal |
+| `produced` | person -> work | Fielder executive produced How To |
 | `bridges` | person -> person | Stone introduced Fielder to Seyfried |
 | `uses_mechanism` | work -> mechanism | The Rehearsal uses surrogate casting |
 | `prefigures` | work or mechanism -> work or mechanism | Finding Frances prefigures You Can See Everything |
@@ -89,6 +89,18 @@ Two rules that keep the graph readable at scale:
    fictional mirror), it gets its own note.
 2. If a fact needs a sentence in prose, use a wikilink. If it needs to be
    filterable, use a typed edge. The graph shows the second kind by default.
+
+## Who earns a node
+
+Producers, directors and performers: the people who set the creative terms or
+appear on camera. An editor or a cinematographer does not get a node, however much
+their work shapes the result, because this is a map of performance and authorship
+rather than a credits database. The same test applies to companies and studios,
+which stay as a `network_or_studio` field rather than nodes.
+
+Episodes do not get their own type either. A finale that matters structurally,
+like Finding Frances, is a `work` in `03-works/`. If episodes later earn a node,
+they earn it as `work`, not as a new type.
 
 ## What the build enforces
 

@@ -1,20 +1,21 @@
-# The Fielder-Seyfried-Holmes Universe
+# Atlas
 
 A relational map of one of the stranger loops in recent culture: a documentary
 filmmaker who rehearses reality, a founder who says her public self was a
 character, and the actor who has played that character twice, once in a drama and
 once in the documentary that outlived its subject.
 
-The vault is plain Markdown with typed YAML edges, authored in Obsidian. A
-Python script compiles it into a single `graph.json`, and a static page renders
-it as an explorable map. No framework, no build tooling beyond one script.
+The app is called Atlas. The vault is plain Markdown with typed YAML edges,
+authored in Obsidian. A Python script compiles it into a single `graph.json`, and
+a static page renders it as an explorable map. No framework, no build tooling
+beyond one script.
 
 ## What is in the graph
 
-Thirty-one entities across five types, 2003 to 2026:
+Thirty entities across five types, 2003 to 2026:
 
 - **people**: Fielder, Holmes, Seyfried, Stone, Oppenheim, Evans, Abbott, Wilson,
-  Safdie, Locke-Norton
+  Safdie
 - **personas**: Nathan On Your Side, Character Nathan, Asher Siegel,
   Deep-Voice Elizabeth, Dropout Holmes
 - **works**: 22 Minutes, Love and Cameras in America, Nathan for You, Finding

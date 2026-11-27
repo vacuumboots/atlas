@@ -25,9 +25,10 @@
 4. **Guided paths.** Curated sequences ("the surrogate casting arc", "the Emma
    Stone bridge") so a first-time visitor is walked through the argument instead
    of dropped into a hairball.
-5. **Scale-out ingestion.** TMDB for cast and crew, episode-level nodes for The
-   Rehearsal and Nathan for You, and a crew-bridge pass (editors, DPs, producers)
-   which is where the next hundred nodes actually are.
+5. **Scale-out ingestion.** TMDB for cast, directors and producers, more works
+   per era, and a second pass over the True Crime and meta-documentary ancestors
+   (F for Fake, The Act of Killing, Close-Up, Inventing Anna). People who set the
+   creative terms or appear on camera only, per the scope rule in `SCHEMA.md`.
 
 ## Deliberate departures from the source conversation
 
@@ -36,8 +37,9 @@ worth recording, because each one would have shipped a bug or a false claim.
 
 1. **Predicate vocabulary.** `bridged_by` was used in both directions on different
    notes, which makes it unauthorable. Replaced with `bridges` (person to person,
-   "this person brokered the introduction") and added `worked_on` for crew
-   credits, which is the predicate that makes a crew-bridge feature possible.
+   "this person brokered the introduction") and `produced` for producer credits.
+   A generic `worked_on` crew predicate was tried and removed: editors and
+   cinematographers are out of scope, so the predicate had no honest users.
 2. **Era was doing two jobs.** Some notes carried `era: "2007-2026"`, mixing a
    controlled tag with a year range. Era is now a closed list of five periods and
    the range lives in `year_start` and `year_end`.
@@ -57,8 +59,15 @@ worth recording, because each one would have shipped a bug or a false claim.
    workflow copied into it unconditionally. Fixed in the workflow and documented
    in the README.
 
+## Closed questions
+
+- **Episodes.** No separate node type. A structurally important segment like
+  Finding Frances is a `work`. Decided 2026-11-27.
+- **Crew.** Producers, directors and performers get nodes. Editors, DPs and
+  studios do not; studios stay in `network_or_studio`. Decided 2026-11-27.
+
 ## Open questions
 
-- Do episodes deserve their own node type, or stay as `work` with a parent link?
-- How much of the crew belongs in the graph before it becomes a credits database?
+- How much of the wider meta-documentary lineage belongs before the map stops
+  being about this universe?
 - Does the atlas share visual chrome with returnspace.net, or stand alone?
