@@ -1,14 +1,12 @@
 # Caddy server block for Atlas.
 #
-# Install as its own file at /srv/returnspace/Caddyfile.atlas and import it from
-# the main Caddyfile, or append the block to /srv/returnspace/Caddyfile. The
-# static build is mounted read-only into the existing caddy container at
-# /srv/atlas, which needs one root-owned directory plus one compose volume line.
-# See docs/DEPLOY.md.
+# Live at https://atlas.returnspace.net since 2026-11-27.
 #
-# Order matters: create the DNS record first. Caddy starts certificate issuance
-# for a hostname the moment the block loads, and retries with backoff against a
-# name that does not resolve yet, filling the logs with ACME failures.
+# Installed as /srv/returnspace/Caddyfile.atlas and pulled in with
+# `import Caddyfile.atlas` from the main Caddyfile. The build lives at
+# /srv/returnspace/atlas on the host and is mounted read-only into the caddy
+# container at /srv/atlas, which is why the root below is the container path.
+# See docs/DEPLOY.md.
 
 atlas.returnspace.net {
 	root * /srv/atlas

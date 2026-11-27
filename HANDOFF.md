@@ -4,13 +4,17 @@ State of the project at the end of the first build session, 2026-11-27.
 
 ## What works
 
+- **Live at https://atlas.returnspace.net**, deployed 2026-11-27 without root. The
+  build is at `/srv/returnspace/atlas` on the droplet, mounted into the caddy
+  container at `/srv/atlas`; the cache headers and TLS are in place.
 - `vault/` holds 29 notes, all edges resolving, every note sourced, compiled
   without errors or warnings.
 - `dist/graph.json` builds in about 0.2 seconds: 29 nodes, 84 typed edges,
   123 prose-mention edges.
 - The explorer renders in headless Chrome at 1280x687 and 390x844 with zero page
   overflow, zero label overlaps over four consecutive loads, and a working
-  inspector, search, year scrubber, type filters and prose-mention toggle.
+  inspector, search, year scrubber, type filters and prose-mention toggle. The
+  live copy was verified the same way over HTTPS.
 
 ## Commands
 
@@ -47,8 +51,14 @@ The venv is already created. If it is missing:
 
 ## Next step
 
-Deployment, and `docs/DEPLOY.md` is the runbook. It was written against the live
-host: DNS is on Cloudflare with no API token here, `atlas` has no record, the
-`deploy` account has password-protected sudo, `/srv` is root-owned, and the Caddy
-block validates against the droplet's `caddy:2` image. Two steps need a human (the
-DNS record and one root `mkdir`); the rest is scripted.
+Two things, both small, then Phase 2 of the roadmap.
+
+1. Put the repo on GitHub and wire automatic deploys: create `vacuumboots/atlas`,
+   generate a project ed25519 key, append it to the droplet's
+   `~/.ssh/authorized_keys`, set `ATLAS_SSH_KEY`, `ATLAS_SSH_HOST`,
+   `ATLAS_SSH_USER`. The workflow skips deployment until those exist.
+2. Pin D3 to an exact version with an integrity hash.
+
+`docs/DEPLOY.md` records exactly how the live copy was built, including the
+`--resolve` trick needed because this Mac cached the DNS NXDOMAIN from before the
+record existed.

@@ -1,90 +1,109 @@
 # Deploy runbook
 
-Everything below was checked against the live host on 2026-11-27, not assumed.
+**Status: live at https://atlas.returnspace.net as of 2026-11-27.** Deployed
+without root, over SSH as `deploy`.
 
 ## What the host actually looks like
 
 | Thing | State |
 | :--- | :--- |
-| DNS | `returnspace.net` is on Cloudflare (`emma`/`kip.ns.cloudflare.com`); the apex is proxied; `atlas` has no record and there is no wildcard |
-| Droplet | `143.110.130.232`, 1 vCPU / 458 MB, 2.9 GB free on `/`, zero swap |
-| SSH | only `deploy`, key-based from the Mac; `deploy` is in the `sudo` group but sudo asks for a password, so no root over SSH |
-| Web server | `caddy:2` in Docker, compose at `/srv/returnspace/docker-compose.yml`, Caddyfile at `/srv/returnspace/Caddyfile`, certs in `/srv/caddy` |
+| DNS | Cloudflare (`emma`/`kip.ns.cloudflare.com`); `A atlas` was added by the owner, grey cloud, resolving |
+| Droplet | `143.110.130.232`, 1 vCPU / 458 MB, zero swap, 2.9 GB free on `/` |
+| SSH | only `deploy`, key-based; `deploy` is in the `sudo` group but sudo is password-protected, so there is no root over SSH |
+| Console | has a login prompt, but `PermitRootLogin no`, `PasswordAuthentication no`, and neither root nor `deploy` has a password, so nothing can log in there |
+| Web server | `caddy:2` in Docker, compose at `/srv/returnspace/docker-compose.yml`, Caddyfile at `/srv/returnspace/Caddyfile` |
 | Ownership | `/srv` is root; `/srv/returnspace` and `/srv/caddy` are `deploy:deploy` |
-| Tooling | `rsync 3.2.7` present; the compose file is not tracked in the blog repo, so editing it on the host is safe |
-| API access | no Cloudflare token on the Mac, so DNS cannot be set from here |
+| Tooling | `rsync 3.2.7`; the compose file is not tracked in the blog repo, so editing it on the host is safe |
 
-## Step 1: DNS (you, in the Cloudflare dashboard)
+## Why there is no root step
 
-Anyone with the Cloudflare login has to do this. There is no token on this
-machine, and the DNS is not editable from the droplet.
+The original plan was a root-owned `/srv/atlas`. That is unnecessary: the whole
+`/srv/returnspace` tree already belongs to `deploy`, and `jolly/` and
+`jolly-films/` are other projects sitting in exactly the same arrangement. So the
+build lives at `/srv/returnspace/atlas` and is mounted into the container at
+`/srv/atlas`. No `mkdir` as root, no password reset, no console.
 
-1. Open the `returnspace.net` zone, then **DNS**, then **Records**, then **Add record**.
-2. Type `A`, name `atlas`, IPv4 address `143.110.130.232`.
-3. Turn the proxy **off** (grey cloud, "DNS only").
-4. Save.
+If root access is ever wanted for its own sake, the route is the DigitalOcean
+panel: **Recovery** then **Reset Root Password**, which emails a new password for
+the console login only. SSH root stays disabled, so the box's external posture
+does not change. Nothing about this project needs it.
 
-Grey cloud is deliberate. Caddy issues its own certificate, and the cache headers
-in `deploy/Caddyfile.atlas` are the ones `graph.json` needs. Proxying adds a second
-cache layer between a deploy and the file, which is exactly the thing that makes a
-stale graph hard to debug.
+## What was done
 
-Confirm it resolves before doing anything else:
+1. DNS: `A atlas -> 143.110.130.232`, proxy off. Confirmed authoritatively:
+   `dig @emma.ns.cloudflare.com +noall +answer atlas.returnspace.net A`.
+2. Two mount lines added to the caddy service in
+   `/srv/returnspace/docker-compose.yml`:
+
+   ```yaml
+         - /srv/returnspace/atlas:/srv/atlas:ro
+         - /srv/returnspace/Caddyfile.atlas:/etc/caddy/Caddyfile.atlas:ro
+   ```
+
+3. `deploy/Caddyfile.atlas` copied to `/srv/returnspace/Caddyfile.atlas`, and one
+   line appended to the main Caddyfile:
+
+   ```
+   import Caddyfile.atlas
+   ```
+
+   The import resolves relative to `/etc/caddy/`, which is why the block is mounted
+   there rather than referenced by host path.
+4. Merged config validated in the real image before any restart:
+
+   ```bash
+   docker run --rm \
+     -v /srv/returnspace/Caddyfile:/etc/caddy/Caddyfile:ro \
+     -v /srv/returnspace/Caddyfile.atlas:/etc/caddy/Caddyfile.atlas:ro \
+     caddy:2 caddy validate --adapter caddyfile --config /etc/caddy/Caddyfile
+   ```
+
+5. `docker compose up -d caddy`. A restart is not enough; a new bind mount needs a
+   recreate. Caddy issued the certificate by TLS-ALPN-01 within seconds and the
+   blog kept serving.
+6. `rsync -az --delete dist/ deploy@143.110.130.232:/srv/returnspace/atlas/`.
+
+Backups from before the edit sit beside the originals as
+`Caddyfile.bak.<epoch>` and `docker-compose.yml.bak.<epoch>`.
+
+## Verification, as run
+
+```
+HTTP/2 200                                     # https://atlas.returnspace.net/
+ok   index.html   ok   app.js                  # sha256 local == live, per file
+ok   style.css    ok   graph.json
+cache-control: public, max-age=60, must-revalidate    # graph.json
+cache-control: public, max-age=86400                  # app.js
+HTTP/2 404                                            # /.env
+29 circles, 84 edges, 11 legend rows                  # in Chrome, over HTTPS
+inspector opens, 21 relation pills, 2 sources, #node=… set
+```
+
+Reproduce:
 
 ```bash
-dig +short A atlas.returnspace.net      # expect 143.110.130.232
+R="--resolve atlas.returnspace.net:443:143.110.130.232"
+curl -sI $R https://atlas.returnspace.net/ | head -1
+for f in index.html app.js style.css graph.json; do
+  a=$(shasum -a 256 "dist/$f" | cut -d' ' -f1)
+  b=$(curl -s $R "https://atlas.returnspace.net/$f?cb=$RANDOM" | shasum -a 256 | cut -d' ' -f1)
+  [ "$a" = "$b" ] && echo "ok   $f" || echo "DIFF $f"
+done
 ```
 
-Caddy starts certificate work the moment its config names the host, so DNS has to
-exist first or the logs fill with ACME retries.
+The `--resolve` flag is not optional on this Mac: the local resolver cached the
+NXDOMAIN from before the record existed, so plain `curl` fails with "could not
+resolve host" while the site is perfectly up. `dig @1.1.1.1 atlas.returnspace.net`
+is the honest check, and a browser on another network is unaffected. To clear it
+locally: `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder`.
 
-## Step 2: Document root (you, once, in the DigitalOcean web console)
+## Remaining: automatic deploys
 
-The console is the only root access. Two commands:
-
-```bash
-mkdir -p /srv/atlas
-chown deploy:deploy /srv/atlas
-```
-
-That is the whole root step. Everything after this runs as `deploy`.
-
-## Step 3: Serve it (as `deploy`, over SSH)
-
-Add one volume to the caddy service so the container can see the build:
-
-```yaml
-# /srv/returnspace/docker-compose.yml, under services.caddy.volumes
-      - /srv/atlas:/srv/atlas:ro
-```
-
-Then install the server block and recreate the container. A restart is not
-enough; a new mount needs `up -d`.
-
-```bash
-scp deploy/Caddyfile.atlas deploy@143.110.130.232:/srv/returnspace/Caddyfile.atlas
-ssh deploy@143.110.130.232
-cd /srv/returnspace
-grep -q 'import Caddyfile.atlas' Caddyfile || printf '\nimport Caddyfile.atlas\n' >> Caddyfile
-docker compose up -d caddy
-docker compose logs --tail=40 caddy | grep -i atlas
-```
-
-`import` at the top level of a Caddyfile pulls in sibling files, so the atlas block
-stays its own file and the blog's generated password section is untouched.
-
-## Step 4: Repo and secrets
-
-The repo is local, on branch `main`. Once it is pushed:
+The repo is local, on branch `main`. Once it exists on GitHub:
 
 ```bash
 gh repo create vacuumboots/atlas --public --source=. --remote=origin --push
-```
 
-Generate a deploy key that belongs to this project rather than reusing a personal
-key, and authorise it for the `deploy` account:
-
-```bash
 ssh-keygen -t ed25519 -C "atlas-deploy" -N '' -f ~/.ssh/atlas_deploy
 ssh deploy@143.110.130.232 'cat >> ~/.ssh/authorized_keys' < ~/.ssh/atlas_deploy.pub
 gh secret set ATLAS_SSH_KEY  < ~/.ssh/atlas_deploy
@@ -93,34 +112,11 @@ gh secret set ATLAS_SSH_USER -b deploy
 ```
 
 Until all three secrets exist the deploy step prints a skip message and exits 0,
-so an unconfigured repo stays green.
-
-## Step 5: Prove it
-
-Every one of these is a number or a byte count, not an impression.
-
-```bash
-# 1. TLS and status
-curl -sI https://atlas.returnspace.net/ | head -1                 # HTTP/2 200
-
-# 2. the live copy is this commit, file by file
-for f in index.html app.js style.css graph.json; do
-  a=$(shasum -a 256 "dist/$f" | cut -d' ' -f1)
-  b=$(curl -s "https://atlas.returnspace.net/$f?cb=$RANDOM" | shasum -a 256 | cut -d' ' -f1)
-  [ "$a" = "$b" ] && echo "ok   $f" || echo "DIFF $f"
-done
-
-# 3. cache policy by path
-curl -sI https://atlas.returnspace.net/graph.json | grep -i cache-control   # max-age=60
-curl -sI https://atlas.returnspace.net/app.js     | grep -i cache-control   # max-age=86400
-
-# 4. the app runs against the live data
-#    load it in a browser and check the badge reads the current node and edge count
-```
+so an unconfigured repo stays green. The deploy key is project-specific on
+purpose; do not reuse a personal key.
 
 ## Rollback
 
-The atlas is a directory of static files. To take the hostname out of service,
-delete the `atlas.returnspace.net` block (or the `import` line) and
-`docker compose up -d caddy`. Nothing else on the droplet depends on it, and
-`/srv/returnspace/public` is untouched.
+Delete the `import Caddyfile.atlas` line (or the file), then
+`docker compose up -d caddy`. The atlas directory and the blog are independent;
+`/srv/returnspace/public` is untouched, and the certificate is simply orphaned.

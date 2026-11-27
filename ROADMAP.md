@@ -29,41 +29,28 @@ Recorded so they are not relitigated in three weeks.
 
 ## Phase 1: Ship it
 
-Prepared on 2026-11-27. `docs/DEPLOY.md` holds the exact commands, and
-`deploy/Caddyfile.atlas` validates against the droplet's own `caddy:2` image
-(`caddy validate` returns "Valid configuration"). What is left is DNS, one root
-command, and the repo.
+**Live at https://atlas.returnspace.net since 2026-11-27.** Deployed without
+root: the build lives at `/srv/returnspace/atlas`, which `deploy` already owns,
+and is mounted into the existing caddy container at `/srv/atlas`. That turned out
+to matter, because the droplet console has no usable login: `PermitRootLogin no`,
+`PasswordAuthentication no`, and neither root nor `deploy` has a password.
 
-Order is fixed, because Caddy starts certificate issuance the moment a hostname
-appears in its config:
+Done: the DNS record, two compose mounts, `import Caddyfile.atlas`, a certificate
+issued by TLS-ALPN-01, and the bundle rsynced. `docs/DEPLOY.md` is the record.
 
-1. **DNS, in the Cloudflare dashboard.** Add `A atlas` to `143.110.130.232` with
-   the proxy off. The zone is on Cloudflare and there is no API token on this
-   machine, so this is the one step that needs somebody to log in. No wildcard
-   record exists, so `atlas` does not resolve today.
-2. **Document root, in the DigitalOcean console, once.**
-   `mkdir -p /srv/atlas && chown deploy:deploy /srv/atlas`. `deploy` is in the
-   sudo group but sudo is password-protected, so this is the only root step.
-3. **Serve it.** Add `- /srv/atlas:/srv/atlas:ro` to the caddy service, append
-   `import Caddyfile.atlas` to `/srv/returnspace/Caddyfile`, then
-   `docker compose up -d caddy`. A restart is not enough; a new bind mount needs
-   `up -d`.
-4. **Repo and deploy.** Create `vacuumboots/atlas`, add a project-specific
+Verified: 200 over TLS, sha256 identical per file between local `dist/` and the
+live host, `graph.json` at `max-age=60, must-revalidate`, JS and CSS at
+`max-age=86400`, `/.env` answering 404, and 29 nodes with 84 edges rendering in
+Chrome over HTTPS with a working inspector and hash deep link.
+
+Remaining in this phase:
+
+1. **Repo and secrets.** Create `vacuumboots/atlas`, add a project-specific
    ed25519 key to the deploy account, set `ATLAS_SSH_KEY`, `ATLAS_SSH_HOST` and
-   `ATLAS_SSH_USER`. The workflow prints a skip message while those are absent,
-   so the repo stays green before it is wired.
-5. **Pin D3** to an exact version with an integrity hash. It currently loads
-   major version 7 from a CDN, which is a floating dependency on a public site.
-
-**Acceptance**
-
-- `dig +short A atlas.returnspace.net` returns `143.110.130.232`.
-- `curl -sI https://atlas.returnspace.net/` returns 200 over TLS.
-- `sha256sum` of `index.html`, `app.js`, `style.css` and `graph.json` matches
-  between the local `dist/` and the live host after a deploy.
-- `graph.json` comes back with `max-age=60, must-revalidate`; the JS and CSS come
-  back with `max-age=86400`.
-- A node click on the live URL opens the inspector and the URL hash changes.
+   `ATLAS_SSH_USER`. The workflow prints a skip message until then, so the repo
+   stays green before it is wired.
+2. **Pin D3** to an exact version with an integrity hash. It currently loads
+   major version 7 from a CDN, which is a floating dependency on a live site.
 
 **Risk:** the droplet has 458 MB of RAM and no swap. Do not put a build step on
 it. Build on the runner, ship four files.

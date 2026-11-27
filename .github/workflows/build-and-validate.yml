@@ -64,4 +64,4 @@ jobs:
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
           rsync -az --delete \
             -e "ssh -i ~/.ssh/atlas_deploy -o StrictHostKeyChecking=yes" \
-            dist/ "$SSH_USER@$SSH_HOST:/srv/atlas/"
+            dist/ "$SSH_USER@$SSH_HOST:/srv/returnspace/atlas/"
