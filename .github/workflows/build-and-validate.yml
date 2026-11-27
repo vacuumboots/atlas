@@ -67,7 +67,8 @@ jobs:
       - name: Assemble the static bundle
         run: |
           mkdir -p dist
-          cp -R web/. dist/
+          python scripts/bundle.py
+          grep -q 'app.js?v=' dist/index.html && echo "asset URLs are content-hashed"
 
       - uses: actions/upload-artifact@v4
         with:
