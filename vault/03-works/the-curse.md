@@ -12,25 +12,32 @@ edges:
   uses_mechanism: [ontological-layer-shift]
   prefigures: [you-can-see-everything]
 sources:
-  - https://a24films.com/films/you-can-see-everything
+  - https://en.wikipedia.org/wiki/The_Curse_%28American_TV_series%29
+  - https://en.wikipedia.org/wiki/Nathan_Fielder
 ---
 
 ## Premise vs. reality
 
-Asher and Whitney Siegel make a show about passive homes for people in Española,
-New Mexico, and the camera in their own living room is doing the same thing to
-them. The series is fiction, but it is the only place in the graph where the
-documentary ethics are stated as an accusation rather than implied.
+Whitney and Asher Siegel, played by [[emma-stone]] and [[nathan-fielder]], are
+working on the pilot for an HGTV show about passive homes in Española, New Mexico,
+and the camera in their own living room is doing the same thing to them
+([Wikipedia](https://en.wikipedia.org/wiki/The_Curse_%28American_TV_series%29)).
+
+The series is fiction, but it is the only place in the graph where the documentary
+ethics are stated as an accusation rather than implied. It is also the first thing
+here co-created by somebody else, with [[benny-safdie]] writing it alongside Fielder
+and Carrie Kemper
+([Wikipedia](https://en.wikipedia.org/wiki/Nathan_Fielder)).
 
 ## Structural mechanics
 
-Ten episodes of escalating discomfort, ending in a sequence that abandons realism
-entirely. The tonal shift is the argument: once you accept that other people are
-material, the world stops behaving like a place where consequences are physical.
+Escalating discomfort, ending in a sequence that abandons realism entirely. The tonal
+shift is the argument: once you accept that other people are material, the world stops
+behaving like a place where consequences are physical.
 
 ## Connections across the universe
 
-- Co-created by [[nathan-fielder]] and [[benny-safdie]], the first time another
+- Co-created by [[nathan-fielder]] and [[benny-safdie]]: the first time another
   filmmaker sets the terms.
 - Casts [[emma-stone]], whose friendship with [[amanda-seyfried]] later produces
   [[you-can-see-everything]].

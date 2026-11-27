@@ -90,6 +90,24 @@ Two rules that keep the graph readable at scale:
 2. If a fact needs a sentence in prose, use a wikilink. If it needs to be
    filterable, use a typed edge. The graph shows the second kind by default.
 
+## Provenance
+
+A note is a claim with evidence attached, and the build treats the two halves as one
+object.
+
+- At least two distinct `sources:` per note. One page cannot defend a note, and the
+  compiler warns below two.
+- Every factual sentence carries an inline citation link, written as a normal Markdown
+  link with the publication as its text: `([Wikipedia](https://...))`.
+- The check runs in both directions. A body link that is missing from the frontmatter
+  is an error; a frontmatter source that is never cited in the body is a warning. Under
+  `--strict` both fail.
+- A claim you cannot source is rewritten as an observation about the work, or cut. The
+  history of a cut-and-reinstated claim belongs in the note, not in a private memory.
+
+Wikilinks (`[[id]]`) are the exception: they are internal, they become `mentions` edges,
+and they need no citation because the linked note carries its own.
+
 ## Who earns a node
 
 Producers, directors and performers: the people who set the creative terms or

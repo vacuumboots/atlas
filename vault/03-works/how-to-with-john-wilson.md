@@ -12,27 +12,32 @@ edges:
   uses_mechanism: []
   prefigures: [you-can-see-everything]
 sources:
-  - https://a24films.com/films/you-can-see-everything
+  - https://en.wikipedia.org/wiki/How_To_with_John_Wilson
+  - https://www.hbo.com/how-to-with-john-wilson
 ---
 
 ## Premise vs. reality
 
-Each episode answers a mundane question (how to cover furniture, how to watch
-birds) and drifts into something else entirely. The drifting is not a failure of
-structure. It is the structure, and it depends on the filmmaker having no ability
-to arrange what happens next.
+Created by [[john-wilson]], ordered by HBO in 2019 and premiered on October 23, 2020
+([Wikipedia](https://en.wikipedia.org/wiki/How_To_with_John_Wilson)); it is an HBO
+series, not an independent production
+([HBO](https://www.hbo.com/how-to-with-john-wilson)). Each episode answers a mundane
+question and drifts into something else entirely. The drifting is not a failure of
+structure. It is the structure, and it depends on the filmmaker having no ability to
+arrange what happens next.
 
 ## Structural mechanics
 
-First person narration over footage shot alone with a small camera. Strangers
-approach him more often than he approaches them. The show is the graph's proof
-that a documentary can be compelling without a single engineered condition, which
-is also the standard that makes [[the-rehearsal]] a provocation rather than a
-neutral experiment.
+First-person narration over footage shot alone with a small camera. Strangers
+approach him more often than he approaches them. The show is the graph's proof that a
+documentary can be compelling with no engineered condition at all, which is also the
+standard that makes [[the-rehearsal]] a provocation rather than a neutral experiment.
 
 ## Connections across the universe
 
-- Executive produced by [[nathan-fielder]], which puts the unscripted pole of his
-  taste on the record.
+- Executive produced by [[nathan-fielder]] with Michael Koman and Clark Reinking
+  ([Wikipedia](https://en.wikipedia.org/wiki/How_To_with_John_Wilson)), which puts the
+  unscripted pole of his taste on the record, and is the one place in this graph where
+  his role is support rather than control.
 - The observational access in Act I of [[you-can-see-everything]] belongs to this
   lineage rather than to the rehearsal lineage.

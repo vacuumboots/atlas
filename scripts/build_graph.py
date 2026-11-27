@@ -85,6 +85,16 @@ ALLOWED_PREDICATES = {
 }
 
 WIKILINK_RE = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
+URL_RE = re.compile(r"https?://[^\s\)\]\"'<>]+")
+
+
+def normalise_url(url: str) -> str:
+    """Compare URLs without trailing slashes or trailing punctuation."""
+    return url.strip().rstrip("/").rstrip(".,;:")
+
+
+def extract_urls(text: str) -> set[str]:
+    return {normalise_url(m.group(0)) for m in URL_RE.finditer(text)}
 
 
 def split_frontmatter(raw_text: str, filepath: Path) -> tuple[dict[str, Any], str]:
@@ -264,7 +274,15 @@ def build(strict: bool = False) -> int:
 
         processed = WIKILINK_RE.sub(replace, body)
         converter.reset()
-        nodes[source_id]["html"] = converter.convert(processed)
+        # External citations open in a new tab; internal wikilinks stay in the app.
+        html_out = converter.convert(processed)
+        html_out = re.sub(
+            r'<a href="(https?://[^"]+)"',
+            r'<a href="\1" target="_blank" rel="noopener"',
+            html_out,
+        )
+        nodes[source_id]["html"] = html_out
+        nodes[source_id]["cited_urls"] = extract_urls(body)
 
         for target_id in sorted(mentioned):
             if target_id == source_id:
@@ -294,6 +312,26 @@ def build(strict: bool = False) -> int:
             warnings.append(f"{node['source_path']}: orphan node (no edges either way)")
         if not node["sources"]:
             warnings.append(f"{node['source_path']}: no sources listed")
+        else:
+            listed = {
+                normalise_url(s) for s in node["sources"] if isinstance(s, str)
+            }
+            cited = node.get("cited_urls", set())
+            for url in sorted(cited - listed):
+                errors.append(
+                    f"{node['source_path']}: body cites {url} "
+                    f"but it is not in the frontmatter sources"
+                )
+            for url in sorted(listed - cited):
+                warnings.append(
+                    f"{node['source_path']}: source listed but never cited in the body: {url}"
+                )
+            if len(listed) < 2:
+                warnings.append(
+                    f"{node['source_path']}: only one source; a single page cannot "
+                    f"defend a whole note"
+                )
+        node.pop("cited_urls", None)
 
     if errors:
         print(f"Build failed with {len(errors)} error(s):", file=sys.stderr)

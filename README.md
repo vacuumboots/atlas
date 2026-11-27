@@ -14,7 +14,7 @@ beyond one script.
 
 ## What is in the graph
 
-Twenty-nine entities across five types, 2003 to 2026:
+Thirty entities across five types, 2003 to 2026:
 
 - **people**: Fielder, Holmes, Seyfried, Stone, Oppenheim, Evans, Abbott, Wilson,
   Safdie
@@ -24,7 +24,8 @@ Twenty-nine entities across five types, 2003 to 2026:
   Frances, How To, The Dropout, The Rehearsal, The Curse, You Can See Everything
 - **mechanisms**: the Fielder Method, surrogate casting, premise derailment,
   ontological layer shift
-- **artifacts**: the black turtleneck, the chest laptop harness
+- **artifacts**: the black turtleneck, the chest laptop harness, the five-factor
+  script app
 
 ## Quick start
 
@@ -82,12 +83,15 @@ Nathan the on-screen foil, and Asher Siegel the fictional mirror are three nodes
 not one. The same for Holmes, Deep-Voice Elizabeth, and Dropout Holmes. The
 ontology is the argument.
 
-**Sources are data.** Each note carries a `sources:` list. The build warns on
-notes without one, and `--strict` refuses to pass while any note is uncited. CI
-runs strict, so a note that asserts something cannot cite does not merge. The
-fourth artifact this project started with, a script-delivery app, was cut for
-exactly this reason: it traced back to the design conversation and to nothing
-else.
+**Sources are data, and the build polices them.** Each note carries at least two
+`sources:` entries, and every factual claim in the body carries an inline citation
+link. The compiler enforces this in both directions: a body link that is not in the
+frontmatter is an error, and a listed source that is never cited is a warning. Under
+`--strict` both fail the build, so a claim cannot outlive its evidence.
+
+The one artifact that started this rule was cut and later reinstated: a
+script-delivery app that had no source until a Guardian interview supplied one. The
+note records that history rather than hiding it.
 
 **Subdomain, not subpath.** A root-relative `./graph.json` fetch and clean hash
 routing are worth more than shared domain authority. `atlas.returnspace.net` is

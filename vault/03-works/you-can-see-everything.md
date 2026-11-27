@@ -10,42 +10,56 @@ summary: "A 174 minute film that begins as access documentary inside Elizabeth H
 tags: [a24, feature, synthesis, telluride, documentary]
 edges:
   uses_mechanism: [the-fielder-method, surrogate-casting, premise-derailment, ontological-layer-shift]
-  featured_artifact: [black-turtleneck]
+  featured_artifact: [black-turtleneck, five-factor-script-app]
 sources:
   - https://a24films.com/films/you-can-see-everything
+  - https://en.wikipedia.org/wiki/You_Can_See_Everything
   - https://www.theguardian.com/film/2026/nov/27/you-can-see-all-what-you-need-to-know-elizabeth-holmes
+  - https://deadline.com/2026/09/you-can-see-everything-review-elizabeth-holmes-documentary-1237070024/
+  - https://www.hollywoodreporter.com/movies/movie-news/you-can-see-everything-nathan-fielder-lance-oppenheim-1236741967/
 ---
 
 ## Premise vs. reality
 
-Thirty-four days before Elizabeth Holmes reports to prison, she lets a crew film
-her at home with Billy Evans and their children. The pitch is access. What the
-film does with that access is refuse to end when the access does: once Holmes is
-incarcerated, [[amanda-seyfried]] is brought in to watch the footage, react to it,
-and then play the missing half opposite [[christopher-abbott]] as Evans.
+Thirty-four days before [[elizabeth-holmes]] reports to prison in April 2023, she and
+[[billy-evans]] invite [[nathan-fielder]] and [[lance-oppenheim]] to film them at a
+rented house in Del Mar, California
+([Wikipedia](https://en.wikipedia.org/wiki/You_Can_See_Everything)). A24's synopsis
+sells it as access: a crew documents a felon's every move, and what begins as a
+portrait becomes a three-year journey
+([A24](https://a24films.com/films/you-can-see-everything)).
 
-The subject's own account is that her public self was a character. The film takes
-her at her word and hires someone to continue the character, which is either the
-most respectful or the most invasive thing in this graph depending on the scene.
+What the film does with that access is refuse to end when the access does. Filming
+stops, Holmes goes to Bryan, Texas, and the crew stays with Evans. Two years later
+they resume around his new company, and once the story needs scenes that were never
+shot, [[amanda-seyfried]] is brought in to play them opposite
+[[christopher-abbott]]
+([Wikipedia](https://en.wikipedia.org/wiki/You_Can_See_Everything)).
 
 ## Structural mechanics
 
-- Act I: observational, domestic, ordinary in the way that only long access is.
-- Act II: the surrogate layer, built on the same apparatus as
-  [[the-rehearsal]].
-- The cut between them is where the film's argument lives. It is an editing
-  decision as much as a directorial one, and the seam is the reason the film
-  keeps being described as two films arguing inside one running time.
+- Act I: domestic observation, and a subject who denies misleading anyone, saying her
+  words were semantically misinterpreted
+  ([Wikipedia](https://en.wikipedia.org/wiki/You_Can_See_Everything)).
+- Act II: the surrogate layer, same apparatus as [[the-rehearsal]].
+- The cut between them is the argument. Deadline describes the film as unlike anything
+  in its blend of documentary and acting, and singles out the sequence where the pair
+  get Holmes and Evans to retrieve the Theranos machines from storage to prove the
+  device worked
+  ([Deadline](https://deadline.com/2026/09/you-can-see-everything-review-elizabeth-holmes-documentary-1237070024/)).
 
-Premiered at Telluride in September 2026, released by A24 in October, and became
-a box office event for a three hour documentary, which is itself part of the
-story.
+Premiered at Telluride on September 6, 2026, released in the United States on
+October 16, and runs 174 minutes
+([Wikipedia](https://en.wikipedia.org/wiki/You_Can_See_Everything)). By late
+November it had grossed more than 100 million dollars and was being described as the
+third most successful documentary in box office history
+([Guardian](https://www.theguardian.com/film/2026/nov/27/you-can-see-all-what-you-need-to-know-elizabeth-holmes)).
 
 ## Connections across the universe
 
-- Synthesises every prior era: observational access from
-  [[how-to-with-john-wilson]], surrogacy from [[finding-frances]] and
-  [[the-rehearsal]], Hollywood casting from [[the-dropout]], derailment from
-  [[love-and-cameras-in-america]].
-- Directed by [[nathan-fielder]] and [[lance-oppenheim]].
-- The Emma Stone bridge runs through [[emma-stone]] and lands here.
+- Directed and produced by [[nathan-fielder]] and [[lance-oppenheim]].
+- The [[emma-stone]] bridge lands here: she made the introduction to Seyfried,
+  confirmed by both Fielder and Stone at the Telluride Q&A
+  ([THR](https://www.hollywoodreporter.com/movies/movie-news/you-can-see-everything-nathan-fielder-lance-oppenheim-1236741967/)).
+- The film ends by making its own ethics the subject: Fielder's sympathy for Holmes
+  comes under attack from inside the reenactment, by the actor playing her.

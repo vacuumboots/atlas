@@ -7,25 +7,36 @@ summary: "The moment a film's register changes under the viewer, from observatio
 tags: [method, structure, meta, reality]
 edges: {}
 sources:
-  - https://a24films.com/films/you-can-see-everything
+  - https://en.wikipedia.org/wiki/You_Can_See_Everything
+  - https://en.wikipedia.org/wiki/The_Rehearsal_%28TV_series%29
+  - https://en.wikipedia.org/wiki/The_Curse_%28American_TV_series%29
 ---
 
 ## Definition
 
-A shift in what kind of thing you are watching. Not a plot twist: a change in the
-rules of the world. Footage that was documentary becomes evidence in a
-reenactment. A person becomes a character who is then played by an actor who is
-then interviewed as herself.
+A shift in what kind of thing you are watching. Not a plot twist: a change in the rules
+of the world. Footage that was documentary becomes evidence in a reenactment. A person
+becomes a character who is then played by an actor who is then interviewed as herself.
 
 ## Where it appears
 
-- [[love-and-cameras-in-america]]: flirtation that may or may not be performed.
-- [[the-rehearsal]]: the construction crew becomes part of the subject's family.
-- [[the-curse]]: a realist satire ends somewhere realism cannot follow.
-- [[you-can-see-everything]]: real Holmes, then Seyfried playing Holmes, in one
-  continuous argument.
+- [[the-rehearsal]]: participants and production become one household, and the
+  experiment keeps running on the people who built it
+  ([Wikipedia](https://en.wikipedia.org/wiki/The_Rehearsal_%28TV_series%29)).
+- [[the-curse]]: a realist satire about an HGTV pilot ends somewhere realism cannot
+  follow
+  ([Wikipedia](https://en.wikipedia.org/wiki/The_Curse_%28American_TV_series%29)).
+- [[you-can-see-everything]]: the strongest case, and the one to measure the mechanism
+  against. Real Holmes in the first half; then Seyfried as herself watching that
+  footage; then Seyfried as Holmes in scenes that were never filmed; then Holmes in
+  prison responding to the series Seyfried made about her
+  ([Wikipedia](https://en.wikipedia.org/wiki/You_Can_See_Everything)).
 
 ## What it costs the subject
 
-Each shift moves the person one step further from being able to say what happened
-to them, because the film now contains their reaction to a version of themselves.
+Each shift moves the person one step further from being able to say what happened to
+them, because the film now contains their reaction to a version of themselves. The
+film is unusually honest about the bill: it records Holmes saying she is being bullied
+in prison over the dramatisation, and records Seyfried defending her right to dramatic
+licence
+([Wikipedia](https://en.wikipedia.org/wiki/You_Can_See_Everything)).

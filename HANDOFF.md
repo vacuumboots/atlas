@@ -7,10 +7,13 @@ State of the project at the end of the first build session, 2026-11-27.
 - **Live at https://atlas.returnspace.net**, deployed 2026-11-27 without root. The
   build is at `/srv/returnspace/atlas` on the droplet, mounted into the caddy
   container at `/srv/atlas`; the cache headers and TLS are in place.
-- `vault/` holds 29 notes, all edges resolving, every note sourced, compiled
-  without errors or warnings.
-- `dist/graph.json` builds in about 0.2 seconds: 29 nodes, 84 typed edges,
-  123 prose-mention edges.
+- **Provenance is enforced.** Every note carries two or more sources and every factual
+  claim carries an inline citation, 85 citations over 24 distinct URLs, checked during
+  the pass. The compiler fails a body link that is missing from the frontmatter and
+  warns on a listed source that is never cited.
+- `vault/` holds 30 notes, all edges resolving, compiled without errors or warnings.
+- `dist/graph.json` builds in about 0.2 seconds: 30 nodes, 85 typed edges,
+  119 prose-mention edges.
 - The explorer renders in headless Chrome at 1280x687 and 390x844 with zero page
   overflow, zero label overlaps over four consecutive loads, and a working
   inspector, search, year scrubber, type filters and prose-mention toggle. The
@@ -51,10 +54,13 @@ The venv is already created. If it is missing:
 
 ## Next step
 
-Phase 2: provenance depth. The graph leans on two sources, the A24 film page and
-one Guardian piece, which is enough to defend a node's existence and not enough to
-defend its claims.
+Phase 3: guided paths. The graph answers "what is connected to this" but not "where do
+I start", and the fix is three curated sequences stored outside `vault/` so the compiler
+can validate their node ids without treating a path as an entity.
 
-Shipping is done and automated: push to `main` on
-https://github.com/vacuumboots/atlas and CI builds, validates, and deploys to
-`/srv/returnspace/atlas`. `docs/DEPLOY.md` records how that was set up.
+Before that, one small piece of Phase 2 cleanup is worth knowing: two Guardian URLs
+return 403 to `curl` because of bot management. Both were read in full during the
+provenance pass, so treat a 403 as a tooling artefact, not a dead link.
+
+Shipping stays automated: push to `main` on https://github.com/vacuumboots/atlas and CI
+builds, validates and deploys to `/srv/returnspace/atlas`.

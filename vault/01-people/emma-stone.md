@@ -4,31 +4,35 @@ type: person
 era: a24-meta
 year_start: 2023
 year_end: 2026
-summary: "Co-star of The Curse and the social bridge that connected Fielder to Seyfried."
+summary: "Co-star of The Curse and the documented introduction between Fielder and Seyfried."
 tags: [actor, connector, a24, showtime]
 edges:
   appeared_in: [the-curse]
   bridges: [nathan-fielder, amanda-seyfried]
 sources:
-  - https://a24films.com/films/you-can-see-everything
+  - https://www.hollywoodreporter.com/movies/movie-news/you-can-see-everything-nathan-fielder-lance-oppenheim-1236741967/
+  - https://www.theguardian.com/film/2026/nov/26/amanda-seyfried-you-can-see-everything-elizabeth-holmes-the-dropout
+  - https://en.wikipedia.org/wiki/The_Curse_%28American_TV_series%29
 ---
 
-## Overview
+## Why she is a node
 
-Stone plays Whitney Siegel in [[the-curse]] and is the reason the second half of
-[[you-can-see-everything]] exists. This graph treats her as infrastructure: no
-performance of her own is the point, the introduction is.
+Not for the filmography. Because she is the clearest edge in this graph that exists
+for a documented reason rather than an inferred one.
 
-## Ontological role in the universe
+- 2023 to 2024: appears in [[the-curse]], the series [[nathan-fielder]] created with
+  [[benny-safdie]]
+  ([Wikipedia](https://en.wikipedia.org/wiki/The_Curse_%28American_TV_series%29)).
+- 2026: makes the introduction between Fielder and [[amanda-seyfried]], which is
+  what puts Seyfried into [[you-can-see-everything]]. Fielder and Stone confirmed
+  it themselves at the Telluride Q&A
+  ([THR](https://www.hollywoodreporter.com/movies/movie-news/you-can-see-everything-nathan-fielder-lance-oppenheim-1236741967/)),
+  and Seyfried has repeated it on the record
+  ([Guardian](https://www.theguardian.com/film/2026/nov/26/amanda-seyfried-you-can-see-everything-elizabeth-holmes-the-dropout)).
 
-The bridge. Fielder needed someone who had already inhabited Holmes's cadence, and
-Stone's friendship with [[amanda-seyfried]] made the ask possible. A single
-personal relationship between two actors is what converts a stalled documentary
-into a finished film, which is the least cinematic and most accurate explanation
-of how most films get made.
+## What the edge means
 
-## Key moments and connections
-
-- 2023: co-leads [[the-curse]] with [[nathan-fielder]] and [[benny-safdie]].
-- 2026: introduces Fielder to Seyfried during the [[you-can-see-everything]]
-  production.
+Without it the film has a first half with a subject who leaves and no second half at
+all. That is the argument for treating `bridges` as a first-class relationship
+instead of a line in somebody's biography: a single introduction between two actors
+is the load-bearing event in a three-hour film, and no credit list would record it.

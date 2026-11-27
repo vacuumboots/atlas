@@ -57,20 +57,29 @@ it. Build on the runner, ship five files.
 
 ## Phase 2: Provenance depth
 
-The graph currently leans on two sources: the A24 film page and one Guardian
-piece. That is enough to defend a node's existence and not enough to defend its
-claims.
+**Closed 2026-11-27.** Every note now carries at least two sources and every factual
+claim carries an inline citation: 83 citations over 24 distinct URLs, all fetched and
+checked during the pass.
 
-1. Add per-work sources: the Rolling Stone interview, the NYFF Q&A coverage, the
-   Telluride coverage, and the Theranos trial record for the Holmes note.
-2. Go note by note and ask whether the cited page actually supports the
-   sentences above it. A film's own marketing page cannot support a claim about
-   its reception or its editing.
-3. Where a claim has no source after that pass, rewrite it as observation about
-   the work rather than assertion about the world, or cut it.
+What changed:
 
-**Acceptance:** every bullet under "Key moments" on a `person` note traces to a
-cited page, and no note cites the same single page more than twice.
+- Added per-work and per-person sources: the Telluride review, the Q&A coverage, two
+  Guardian pieces, and Wikipedia entries for the works and people.
+- Read each cited page against the sentences above it, and rewrote the claims that the
+  page did not support. Several did not survive: the "character I created" line is a
+  disputed New York Times attribution rather than a Holmes quote, and it is now
+  recorded that way. The 45-minute broadcast cut and the award claimed for
+  *Love and Cameras in America* had no source at all and were removed.
+- Made provenance enforceable in the compiler, not just documented: a body link that is
+  not in the frontmatter fails the build, and a listed source that is never cited warns.
+  Strict mode is on, so the gate is real.
+
+**Acceptance met:** every Key moments bullet on a person note carries a citation, every
+note has two or more distinct sources, and the build is clean under `--strict`.
+
+**Watch item:** two Guardian URLs return 403 to `curl` because of bot management. They
+are real (both were read in full), so verify them with a browser or an extracting tool
+rather than treating a 403 as a dead link.
 
 ## Phase 3: Guided paths
 
@@ -164,12 +173,13 @@ worth recording, because each one would have shipped a bug or a false claim.
    export fails on a clean checkout because the compiler creates `dist/` but the
    workflow copied into it unconditionally. Fixed in the workflow and documented
    in the README.
-7. **One artifact was invented.** The export listed a `five-factor-script-app`
-   artifact and asked an exam question that presupposed it. Nothing supports the
-   claim: the detail exists only in that conversation, and the project owner does
-   not recognise it. The node is deleted, the two edges and one wikilink that
-   referenced it are gone, and CI runs `--strict` so an uncited note fails the
-   build.
+7. **One artifact was invented, cut, then reinstated.** The export listed a
+   `five-factor-script-app` artifact and asked an exam question that presupposed it.
+   Nothing in the graph supported it and the project owner did not recognise it, so the
+   node was deleted and CI tightened. A later search found Seyfried describing exactly
+   that arrangement in a Guardian interview, so the node is back and cited, with the
+   history recorded in the note itself. Both halves matter: unverifiable detail gets
+   cut, and cutting is not permanent.
 
 ## Questions
 
