@@ -12,7 +12,7 @@ beyond one script.
 
 ## What is in the graph
 
-Thirty entities across five types, 2003 to 2026:
+Twenty-nine entities across five types, 2003 to 2026:
 
 - **people**: Fielder, Holmes, Seyfried, Stone, Oppenheim, Evans, Abbott, Wilson,
   Safdie
@@ -22,7 +22,7 @@ Thirty entities across five types, 2003 to 2026:
   Frances, How To, The Dropout, The Rehearsal, The Curse, You Can See Everything
 - **mechanisms**: the Fielder Method, surrogate casting, premise derailment,
   ontological layer shift
-- **artifacts**: the black turtleneck, the chest laptop harness, the script app
+- **artifacts**: the black turtleneck, the chest laptop harness
 
 ## Quick start
 
@@ -81,8 +81,11 @@ not one. The same for Holmes, Deep-Voice Elizabeth, and Dropout Holmes. The
 ontology is the argument.
 
 **Sources are data.** Each note carries a `sources:` list. The build warns on
-notes without one, and `--strict` refuses to pass while any note is uncited. That
-warning list is the research backlog, and two notes are on it right now.
+notes without one, and `--strict` refuses to pass while any note is uncited. CI
+runs strict, so a note that asserts something cannot cite does not merge. The
+fourth artifact this project started with, a script-delivery app, was cut for
+exactly this reason: it traced back to the design conversation and to nothing
+else.
 
 **Subdomain, not subpath.** A root-relative `./graph.json` fetch and clean hash
 routing are worth more than shared domain authority. `atlas.returnspace.net` is

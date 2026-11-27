@@ -21,7 +21,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Validate vault and compile graph.json
-        run: python scripts/build_graph.py
+        run: python scripts/build_graph.py --strict
 
       - name: Check the compiled bundle is well formed
         run: |

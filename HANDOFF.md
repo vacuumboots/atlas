@@ -4,9 +4,10 @@ State of the project at the end of the first build session, 2026-11-27.
 
 ## What works
 
-- `vault/` holds 30 notes, all edges resolving, compiled without errors.
-- `dist/graph.json` builds in about 0.2 seconds: 30 nodes, 85 typed edges,
-  127 prose-mention edges.
+- `vault/` holds 29 notes, all edges resolving, every note sourced, compiled
+  without errors or warnings.
+- `dist/graph.json` builds in about 0.2 seconds: 29 nodes, 84 typed edges,
+  123 prose-mention edges.
 - The explorer renders in headless Chrome at 1280x687 and 390x844 with zero page
   overflow, zero label overlaps over four consecutive loads, and a working
   inspector, search, year scrubber, type filters and prose-mention toggle.
@@ -39,9 +40,10 @@ The venv is already created. If it is missing:
 - Scope rule from the 2026-11-27 decisions: producers, directors and performers
   get nodes. No editor or DP nodes, no episode type. Studios stay in
   `network_or_studio`. See `SCHEMA.md`.
-- One note still emits "no sources listed": the five-factor script app, which
-  describes a detail from the design conversation with no citation. Do not flip
-  CI to `--strict` until it is cited or the specific claim is cut.
+- CI runs `--strict`, so a note with no `sources:` fails the build. That is
+  deliberate: an unsourced claim gets cut rather than hedged. The
+  five-factor script app node was removed for exactly that reason, because the
+  detail traced back to the design conversation and nothing else.
 
 ## Next step
 

@@ -10,7 +10,7 @@ summary: "A 174 minute film that begins as access documentary inside Elizabeth H
 tags: [a24, feature, synthesis, telluride, documentary]
 edges:
   uses_mechanism: [the-fielder-method, surrogate-casting, premise-derailment, ontological-layer-shift]
-  featured_artifact: [black-turtleneck, five-factor-script-app]
+  featured_artifact: [black-turtleneck]
 sources:
   - https://a24films.com/films/you-can-see-everything
   - https://www.theguardian.com/film/2026/nov/27/you-can-see-all-what-you-need-to-know-elizabeth-holmes

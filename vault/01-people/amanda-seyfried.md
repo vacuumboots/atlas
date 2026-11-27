@@ -40,4 +40,5 @@ married her.
 
 - 2022: cast in [[the-dropout]], studies depositions and vocal recordings.
 - 2026: introduced to [[nathan-fielder]] by [[emma-stone]].
-- 2026: reads each night's reenactment pages off a [[five-factor-script-app]].
+- 2026: reenacts Holmes opposite [[christopher-abbott]] as [[billy-evans]] in the
+  unfilmed half of [[you-can-see-everything]].

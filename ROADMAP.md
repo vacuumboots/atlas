@@ -2,37 +2,36 @@
 
 ## Done
 
-- Schema: six node types, ten predicates, five eras, folder-to-type enforcement.
-- Vault: 31 seed notes spanning 2003 to 2026, every edge resolving.
+- Schema: six node types, nine predicates, five eras, folder-to-type enforcement,
+  and a written rule for who earns a node.
+- Vault: 29 seed notes spanning 2003 to 2026, every edge resolving, every note
+  carrying at least one source.
 - Compiler: `scripts/build_graph.py`, four passes, deterministic output,
   `--strict` mode, orphan and uncited-note warnings.
 - Front end: `web/`, D3 force graph, typed edge colours, parallel-edge arcs,
   type chips, year scrubber, search, prose-mention toggle, hash deep links,
   inspector with rendered note, relation pills, source list.
-- CI: `.github/workflows/build-and-validate.yml`.
+- CI: `.github/workflows/build-and-validate.yml`, running strict.
 
 ## Next, in order
 
 1. **Deploy.** Pick the hostname (`atlas.returnspace.net` is the default), create
    the DNS record, decide the document root given the droplet's no-sudo deploy
    user, then add a deploy job. The Caddy block is written but untested.
-2. **Provenance pass.** Two notes are uncited (chest laptop harness, five-factor
-   script app). Either cite them or cut the specific claim. Then flip CI to
-   `--strict`.
-3. **Second source per core claim.** The A24 film page and one Guardian piece
+2. **Second source per core claim.** The A24 film page and one Guardian piece
    currently carry most of the graph. Add the Rolling Stone interview, the NYFF
    Q&A, and the Telluride coverage, and cite per note rather than globally.
-4. **Guided paths.** Curated sequences ("the surrogate casting arc", "the Emma
+3. **Guided paths.** Curated sequences ("the surrogate casting arc", "the Emma
    Stone bridge") so a first-time visitor is walked through the argument instead
    of dropped into a hairball.
-5. **Scale-out ingestion.** TMDB for cast, directors and producers, more works
+4. **Scale-out ingestion.** TMDB for cast, directors and producers, more works
    per era, and a second pass over the True Crime and meta-documentary ancestors
    (F for Fake, The Act of Killing, Close-Up, Inventing Anna). People who set the
    creative terms or appear on camera only, per the scope rule in `SCHEMA.md`.
 
 ## Deliberate departures from the source conversation
 
-The Gemini export proposed the architecture. Implementing it exposed six things
+The Gemini export proposed the architecture. Implementing it exposed seven things
 worth recording, because each one would have shipped a bug or a false claim.
 
 1. **Predicate vocabulary.** `bridged_by` was used in both directions on different
@@ -58,6 +57,12 @@ worth recording, because each one would have shipped a bug or a false claim.
    export fails on a clean checkout because the compiler creates `dist/` but the
    workflow copied into it unconditionally. Fixed in the workflow and documented
    in the README.
+7. **One artifact was invented.** The export listed a `five-factor-script-app`
+   artifact and asked an exam question that presupposed it. Nothing supports the
+   claim: the detail exists only in that conversation, and the project owner does
+   not recognise it. The node is deleted, the two edges and one wikilink that
+   referenced it are gone, and CI now runs `--strict` so an uncited note fails the
+   build. Unverifiable detail gets cut, not hedged.
 
 ## Closed questions
 
