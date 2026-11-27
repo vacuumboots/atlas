@@ -29,24 +29,35 @@ Recorded so they are not relitigated in three weeks.
 
 ## Phase 1: Ship it
 
-The only phase with an external dependency. Everything else can proceed without
-it, but the project is not real until the URL resolves.
+Prepared on 2026-11-27. `docs/DEPLOY.md` holds the exact commands, and
+`deploy/Caddyfile.atlas` validates against the droplet's own `caddy:2` image
+(`caddy validate` returns "Valid configuration"). What is left is DNS, one root
+command, and the repo.
 
-1. Create the DNS record for `atlas` pointing at the DigitalOcean droplet.
-2. Decide the document root. The droplet runs a no-sudo `deploy` user, so
-   `/var/www/graph` in the Caddy example will not be writable. Pick a path under
-   the deploy user's home or ask root to create `/srv/atlas` with the right owner
-   once.
-3. Install `deploy/Caddyfile.atlas` as a site block, reload Caddy, confirm the
-   certificate issues.
-4. Create the GitHub repository, push, add `DO_HOST`, `DO_USER`, `DO_SSH_KEY`,
-   and a deploy job that rsyncs `dist/` after the build.
-5. Pin the D3 script tag to an exact version with an integrity hash. It currently
-   loads major version 7 from a CDN, which is a floating dependency on a public
-   site.
+Order is fixed, because Caddy starts certificate issuance the moment a hostname
+appears in its config:
+
+1. **DNS, in the Cloudflare dashboard.** Add `A atlas` to `143.110.130.232` with
+   the proxy off. The zone is on Cloudflare and there is no API token on this
+   machine, so this is the one step that needs somebody to log in. No wildcard
+   record exists, so `atlas` does not resolve today.
+2. **Document root, in the DigitalOcean console, once.**
+   `mkdir -p /srv/atlas && chown deploy:deploy /srv/atlas`. `deploy` is in the
+   sudo group but sudo is password-protected, so this is the only root step.
+3. **Serve it.** Add `- /srv/atlas:/srv/atlas:ro` to the caddy service, append
+   `import Caddyfile.atlas` to `/srv/returnspace/Caddyfile`, then
+   `docker compose up -d caddy`. A restart is not enough; a new bind mount needs
+   `up -d`.
+4. **Repo and deploy.** Create `vacuumboots/atlas`, add a project-specific
+   ed25519 key to the deploy account, set `ATLAS_SSH_KEY`, `ATLAS_SSH_HOST` and
+   `ATLAS_SSH_USER`. The workflow prints a skip message while those are absent,
+   so the repo stays green before it is wired.
+5. **Pin D3** to an exact version with an integrity hash. It currently loads
+   major version 7 from a CDN, which is a floating dependency on a public site.
 
 **Acceptance**
 
+- `dig +short A atlas.returnspace.net` returns `143.110.130.232`.
 - `curl -sI https://atlas.returnspace.net/` returns 200 over TLS.
 - `sha256sum` of `index.html`, `app.js`, `style.css` and `graph.json` matches
   between the local `dist/` and the live host after a deploy.
@@ -54,8 +65,8 @@ it, but the project is not real until the URL resolves.
   back with `max-age=86400`.
 - A node click on the live URL opens the inspector and the URL hash changes.
 
-**Risk:** the droplet is 1 vCPU / 512 MB with no swap. Do not put a build step
-on it. Build on the runner, ship files.
+**Risk:** the droplet has 458 MB of RAM and no swap. Do not put a build step on
+it. Build on the runner, ship four files.
 
 ## Phase 2: Provenance depth
 

@@ -1,4 +1,4 @@
-name: Validate and build the graph
+name: Validate, build and deploy
 
 on:
   push:
@@ -44,3 +44,24 @@ jobs:
         with:
           name: atlas-build
           path: dist/
+
+      # Skips cleanly until the three secrets exist, so an unconfigured repo
+      # stays green instead of going red on every push.
+      - name: Deploy to the droplet
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        env:
+          SSH_KEY: ${{ secrets.ATLAS_SSH_KEY }}
+          SSH_HOST: ${{ secrets.ATLAS_SSH_HOST }}
+          SSH_USER: ${{ secrets.ATLAS_SSH_USER }}
+        run: |
+          if [ -z "$SSH_KEY" ] || [ -z "$SSH_HOST" ] || [ -z "$SSH_USER" ]; then
+            echo "Deploy secrets are not set yet. See docs/DEPLOY.md. Skipping."
+            exit 0
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/atlas_deploy
+          chmod 600 ~/.ssh/atlas_deploy
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/atlas_deploy -o StrictHostKeyChecking=yes" \
+            dist/ "$SSH_USER@$SSH_HOST:/srv/atlas/"

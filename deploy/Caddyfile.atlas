@@ -1,23 +1,33 @@
-# Caddy block for the atlas.
+# Caddy server block for Atlas.
 #
-# Not deployed yet. This file records the intended shape so the decision is
-# written down before anyone touches the droplet.
+# Install as its own file at /srv/returnspace/Caddyfile.atlas and import it from
+# the main Caddyfile, or append the block to /srv/returnspace/Caddyfile. The
+# static build is mounted read-only into the existing caddy container at
+# /srv/atlas, which needs one root-owned directory plus one compose volume line.
+# See docs/DEPLOY.md.
 #
-# Prerequisite: an A or CNAME record for the chosen hostname, and a document
-# root the deploy user can actually write to. The returnspace droplet runs as a
-# no-sudo deploy user, so /var/www/graph will need its ownership set by root
-# once, or the static bundle needs to live under the deploy user's home.
+# Order matters: create the DNS record first. Caddy starts certificate issuance
+# for a hostname the moment the block loads, and retries with backoff against a
+# name that does not resolve yet, filling the logs with ACME failures.
 
 atlas.returnspace.net {
 	root * /srv/atlas
 	encode zstd gzip
 
-	# graph.json changes on every deploy; never cache it long.
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	# graph.json is rebuilt on every deploy and must not be served stale.
 	@data path /graph.json
 	header @data Cache-Control "public, max-age=60, must-revalidate"
 
 	@assets path *.js *.css
 	header @assets Cache-Control "public, max-age=86400"
+
+	@dotfiles path /.*
+	respond @dotfiles 404
 
 	file_server
 }

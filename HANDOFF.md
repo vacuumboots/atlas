@@ -47,6 +47,8 @@ The venv is already created. If it is missing:
 
 ## Next step
 
-Deployment. The Caddy block in `deploy/Caddyfile.atlas` is written but untested,
-and the returnspace droplet runs a no-sudo `deploy` user, so the document root
-needs deciding before the first push. Everything before that point is done.
+Deployment, and `docs/DEPLOY.md` is the runbook. It was written against the live
+host: DNS is on Cloudflare with no API token here, `atlas` has no record, the
+`deploy` account has password-protected sudo, `/srv` is root-owned, and the Caddy
+block validates against the droplet's `caddy:2` image. Two steps need a human (the
+DNS record and one root `mkdir`); the rest is scripted.
