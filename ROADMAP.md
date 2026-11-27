@@ -81,23 +81,31 @@ note has two or more distinct sources, and the build is clean under `--strict`.
 are real (both were read in full), so verify them with a browser or an extracting tool
 rather than treating a 403 as a dead link.
 
-## Phase 3: Guided paths
+## Phase 3: The course layer
 
-The graph answers "what is connected to this". It does not yet answer "where do I
-start". Curated sequences fix that without adding nodes.
+**Closed 2026-11-27.** The graph answered "what is connected to this" and nothing
+answered "where do I start". It now ships as a seven-module course.
 
-1. Put paths outside `vault/` in `paths/*.yml`, so the compiler can validate node
-   ids without treating a path as an entity.
-2. Shape: `id`, `title`, `blurb`, `steps` (ordered node ids with a one-line
-   caption each).
-3. Compiler validates every id in every step and emits paths alongside nodes.
-4. UI: a path mode reached by `#path=<id>`, next and previous controls at 44px or
-   larger, keyboard arrows, and the current step highlighted in the graph.
-5. Ship three: the surrogate casting arc, the Emma Stone bridge, and the
-   Canadian prequel to A24.
+1. `course/syllabus.yml` holds the lessons: code, title, abstract, modules (id,
+   title, year window, node types, readings, optional comparison set, essay) and a
+   seven-question final assessment.
+2. `scripts/build_course.py` resolves every node id against `dist/graph.json` and
+   emits `dist/course.json`. It fails on an unknown id, an answer that is not one of
+   its own options, an answer whose claimed edge does not exist, or a node whose type
+   does not match the claim.
+3. The UI gained a real second mode: a reading rail, module essays, reading chips that
+   open the map, a comparison table generated from graph fields, and a quiz that
+   grades against the compiled answer key and stores progress locally.
+4. `tests/test_artifacts.py` asserts the invariants on the emitted artifacts: edge
+   endpoints, unique ids, two sources per note, sources cited in the HTML, one correct
+   option per question, stable content hashes across rebuilds, no wall-clock fields.
+5. CI runs the suite before the build and `cmp`s both manifests to prove the rebuild
+   is byte-identical.
 
-**Acceptance:** three paths, six to ten steps each, zero validation errors, and
-the back and forward controls work at 390px wide without horizontal overflow.
+**Acceptance met:** 7 modules, 25 readings (23 distinct), 7 questions with 7 answers
+asserted against real edges; every module opens on the map with the right year window
+and exactly its readings lit; no text leaks (`null`, `undefined`) in any module; 390px
+layout has zero horizontal overflow and 72px tap targets.
 
 ## Phase 4: Grow the graph
 

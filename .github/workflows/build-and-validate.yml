@@ -21,8 +21,14 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Run the test suite
+        run: python -m unittest discover -s tests -v
+
       - name: Validate vault and compile graph.json
         run: python scripts/build_graph.py --strict
+
+      - name: Compile the course against the graph
+        run: python scripts/build_course.py
 
       - name: Check the compiled bundle is well formed
         run: |
@@ -33,14 +39,30 @@ jobs:
           ids = {n["id"] for n in data["nodes"]}
           for edge in data["edges"]:
               assert edge["source"] in ids and edge["target"] in ids, edge["id"]
-          print(f'{data["meta"]["node_count"]} nodes, {data["meta"]["edge_count"]} edges')
+          course = json.loads(pathlib.Path("dist/course.json").read_text())
+          assert course["meta"]["module_count"] > 0, "no modules"
+          assert course["meta"]["question_count"] > 0, "no exam questions"
+          for module in course["modules"]:
+              for reading in module["readings"]:
+                  assert reading["id"] in ids, reading["id"]
+          for question in course["exam"]["questions"]:
+              correct = [o for o in question["options"] if o["correct"]]
+              assert len(correct) == 1, question["id"]
+          print(
+              f'{data["meta"]["node_count"]} nodes, {data["meta"]["edge_count"]} edges, '
+              f'{course["meta"]["module_count"]} modules, '
+              f'{course["meta"]["question_count"]} questions'
+          )
           PY
 
       - name: Assert the build is reproducible
         run: |
           cp dist/graph.json /tmp/first.json
+          cp dist/course.json /tmp/first-course.json
           python scripts/build_graph.py --strict
-          cmp /tmp/first.json dist/graph.json && echo "rebuild is byte-identical"
+          python scripts/build_course.py
+          cmp /tmp/first.json dist/graph.json && echo "graph rebuild is byte-identical"
+          cmp /tmp/first-course.json dist/course.json && echo "course rebuild is byte-identical"
 
       - name: Assemble the static bundle
         run: |

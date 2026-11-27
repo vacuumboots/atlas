@@ -54,13 +54,17 @@ The venv is already created. If it is missing:
 
 ## Next step
 
-Phase 3: guided paths. The graph answers "what is connected to this" but not "where do
-I start", and the fix is three curated sequences stored outside `vault/` so the compiler
-can validate their node ids without treating a path as an entity.
-
-Before that, one small piece of Phase 2 cleanup is worth knowing: two Guardian URLs
-return 403 to `curl` because of bot management. Both were read in full during the
-provenance pass, so treat a 403 as a tooling artefact, not a dead link.
+Phase 4: grow the graph. The course is only as good as the readings behind it, and
+thirty nodes is a seminar, not a syllabus with range. The honest gap is 2010 to 2022,
+where nothing sits between the CBC years and The Dropout.
 
 Shipping stays automated: push to `main` on https://github.com/vacuumboots/atlas and CI
-builds, validates and deploys to `/srv/returnspace/atlas`.
+runs the tests, compiles both artifacts, and deploys to `/srv/returnspace/atlas`.
+
+## Course layer
+
+`course/syllabus.yml` holds seven modules and a seven-question assessment.
+`scripts/build_course.py` resolves every reading against `graph.json` and asserts every
+answer against a real edge, emitting `dist/course.json`. `course/README.md` documents
+the format. The UI's Course mode lives in `web/course.js` + `web/course.css`, and talks
+to the map only through `window.atlas` in `app.js`.

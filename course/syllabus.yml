@@ -1,0 +1,239 @@
+# The course.
+#
+# This file is content, not decoration: every node id below is validated against
+# vault/ at build time, and every exam answer is asserted against a real edge or
+# node type in the compiled graph. Edit the vault and a stale answer fails the
+# build instead of quietly teaching something false.
+
+code: "FILM-404 / SOC-312"
+title: "Meta-Performance and the Recursive Fraud"
+subtitle: "The Holmes, Seyfried and Fielder extended universe, 2006 to 2026"
+abstract: >
+  A single case study in three registers: a founder who built a public character,
+  an actor who played that character twice, and a documentarian whose method is
+  to make other people perform. Seven modules, twenty-five readings, and a final
+  assessment that is graded against the same data the map is drawn from.
+
+modules:
+  - id: "00-prequel"
+    title: "Module 0: The Canadian Prequel"
+    years: [2006, 2009]
+    types: [person, persona, work, broadcast-segment, mechanism]
+    readings: [this-hour-has-22-minutes, nathan-on-your-side, love-and-cameras-in-america]
+    essay: |
+      Before the studios, there was a consumer-advocate segment on a CBC satire
+      show, and a feature documentary made by someone who had only made shorts.
+
+      Watch what the 2008 film does with an assignment. A Halifax producer asks for
+      a film about the United States before the presidential election; Fielder
+      interviews voters, the conversations drift, and one interview becomes an
+      experiment with five strangers playing candidates, managers and electorate.
+      The stated subject is still the election. The actual subject is what people
+      will do when a stranger with a camera refuses to move on.
+
+      Everything later in this course is a scaling decision made on top of that
+      discovery. The suit and clipboard survive intact into prime-time television;
+      the mock election becomes an architectural practice; and the drift becomes a
+      documented technique rather than an accident.
+
+      **Question to hold:** if the film never announces that it has changed
+      subjects, who is consenting to the film that is actually being made?
+
+  - id: "01-original"
+    title: "Module I: The Original Performance"
+    years: [2003, 2018]
+    types: [person, persona, artifact]
+    readings: [elizabeth-holmes, deep-voice-elizabeth, black-turtleneck]
+    compare: [elizabeth-holmes, deep-voice-elizabeth]
+    essay: |
+      Holmes is not in this map because she is a fraud story. She is here because
+      she is the clearest documented case of a person who built a character to do
+      the talking.
+
+      The evidence is unusually concrete. She admired Steve Jobs and deliberately
+      copied his style, down to the black turtleneck and a 2007 Issey Miyake look.
+      She spoke in a deep baritone through most public appearances; a former
+      colleague claimed to have heard her ordinary voice, and her family insisted
+      the baritone was real. That disagreement is the persona's whole problem: we
+      cannot tell the costume from the person, and neither, on the evidence, can
+      the people closest to her.
+
+      The most quoted line in this whole universe, "they're not playing me,
+      they're playing a character I created", is reported but disputed. Treat it
+      as an allegation. Note who benefits from each reading: if it is true, the
+      performance is a defence. If it is false, the performance was the crime.
+
+  - id: "02-adaptation"
+    title: "Module II: The Scripted Doubling"
+    years: [2022, 2022]
+    types: [work, persona, person, artifact]
+    readings: [the-dropout, dropout-holmes, amanda-seyfried]
+    compare: [deep-voice-elizabeth, dropout-holmes]
+    essay: |
+      *The Dropout* is an eight-episode dramatisation of a podcast, and it makes a
+      craft decision worth a seminar on its own: it treats the voice as labour
+      rather than costume. The baritone is reproduced and then allowed to crack,
+      because effort is visible at close range.
+
+      This is where the recursion starts. An actor plays a founder who is playing
+      a character, and the performance wins an Emmy. Nothing about that is
+      scandalous. It is just the ordinary business of adaptation, until four years
+      later the same actor is asked to do it inside a documentary.
+
+      **Exercise:** compare how each text handles the moment the voice fails. In
+      the dramatisation it is characterisation. What is it when the footage is real?
+
+  - id: "03-rehearsal"
+    title: "Module III: Building the Room"
+    years: [2013, 2025]
+    types: [work, mechanism, artifact, person]
+    readings: [nathan-for-you, finding-frances, the-rehearsal, chest-laptop-harness]
+    compare: [nathan-for-you, finding-frances, the-rehearsal]
+    essay: |
+      Three stages of one method. In *Nathan for You* a single awkward conversation
+      is rehearsed with a hired actor before the real meeting. In *Finding Frances*
+      the rehearsal becomes the emotional centre of an 84-minute finale, and the
+      show ends there without announcing that it has ended. In *The Rehearsal* the
+      room itself is rebuilt, and then a household.
+
+      The escalation is architectural, and the artifact in this module is the
+      clearest evidence: a laptop in a chest harness, screen up, so the performer
+      can read what to say while standing in an ordinary room. The room does not
+      know. The audience does.
+
+      That gap is the ethics of the whole thing in one prop: preparation is
+      presented as care, and it works by making one party's honesty arrived-at and
+      the other party's honesty ambushed.
+
+  - id: "04-access"
+    title: "Module IV: The Final Thirty-Four Days"
+    years: [2023, 2024]
+    types: [work, person, artifact]
+    readings: [you-can-see-everything, billy-evans, elizabeth-holmes]
+    essay: |
+      April 2023. Thirty-four days before Holmes reports to prison, she and Billy
+      Evans invite two filmmakers to a rented house in Del Mar. The pitch is access,
+      and the footage is domestic in the way that only long access is.
+
+      Read Act I as a negotiation rather than a portrait. Holmes denies misleading
+      anyone and says her words were semantically misinterpreted. Fielder shows the
+      couple a comedy routine about miscommunication and then establishes that she
+      did not understand the joke. Evans explains that this is how she thinks.
+
+      The module's real subject is the exit. When the subject goes to prison, the
+      documentary has no third act, and the filmmakers have to decide whether the
+      film ends with her or continues with the people who stayed.
+
+  - id: "05-pivot"
+    title: "Module V: The Recursive Pivot"
+    years: [2026, 2026]
+    types: [work, person, persona, artifact, mechanism]
+    readings: [amanda-seyfried, christopher-abbott, emma-stone, five-factor-script-app]
+    compare: [amanda-seyfried, christopher-abbott, emma-stone]
+    essay: |
+      The second half of *You Can See Everything* is the most formally aggressive
+      thing in this course, and it is assembled out of ordinary film-industry
+      furniture: an introduction, a casting decision, a locked script.
+
+      Emma Stone introduces Fielder to Seyfried; both confirmed it at Telluride,
+      and Seyfried repeated it on the record. Seyfried watches footage on camera in
+      her own apartment, then plays Holmes in scenes that were never filmed, with
+      Christopher Abbott as Evans. Pages arrived through what she described as
+      five-factor authentication on an app, readable the night before.
+
+      Consider what the secrecy does. If the actor has the script in advance, she
+      is recalling a performance. If she gets it the night before, she is reacting,
+      and the film keeps the reaction. The production designed its own
+      distribution system to protect a performance style.
+
+  - id: "06-cost"
+    title: "Module VI: What It Costs"
+    years: [2023, 2026]
+    types: [mechanism, work, persona]
+    readings: [the-curse, asher-siegel, surrogate-casting, ontological-layer-shift, premise-derailment]
+    compare: [surrogate-casting, ontological-layer-shift, premise-derailment]
+    essay: |
+      *The Curse* is the one text in this universe written by somebody other than
+      its subject. Fielder co-created it with Benny Safdie, and plays a producer
+      making an HGTV pilot about passive homes in Española, New Mexico, whose
+      ethical property show is also an exploitation machine.
+
+      That is the course's argument stated as fiction, and the documentary then
+      supplies the evidence. In *You Can See Everything*, Evans licenses Holmes's
+      image for billboards and a deepfaked model, and the film puts that next to the
+      filmmakers' own profit-sharing negotiation, which it had to reenact because
+      nobody filmed it. On screen, Seyfried tells Fielder that his sympathy for
+      Holmes has compromised his objectivity.
+
+      **Final question:** the film is candid about its own costs. Does candour
+      discharge the debt, or is a confession another form of control?
+
+exam:
+  title: "Final assessment: identify the layer of reality"
+  instructions: >
+    Seven questions. Each answer is checked against the compiled graph, so the
+    assessment cannot drift from the map. Full rationales appear after you answer.
+  questions:
+    - id: q1
+      prompt: "Holmes's public-facing character, the voice and costume rather than the person, is which node?"
+      options: [elizabeth-holmes, deep-voice-elizabeth, dropout-holmes, character-nathan]
+      answer: deep-voice-elizabeth
+      assert_type: {node: deep-voice-elizabeth, type: persona}
+      rationale: >
+        The persona node exists to hold the constructed register. The person node
+        holds Holmes; the persona holds what she wore in public. The graph keeps
+        them separate precisely because the film's argument depends on the
+        distinction being arguable.
+    - id: q2
+      prompt: "Who plays Holmes in the documentary's reenactments?"
+      options: [amanda-seyfried, emma-stone, elizabeth-holmes, billy-evans]
+      answer: amanda-seyfried
+      assert_edge: {source: amanda-seyfried, predicate: reenacts, target: elizabeth-holmes}
+      rationale: >
+        Seyfried had already played Holmes in The Dropout, so the reenactment
+        required no establishing work. That prior performance is why the film could
+        treat her as a continuation rather than a replacement.
+    - id: q3
+      prompt: "Who plays Billy Evans in the reenactments?"
+      options: [christopher-abbott, nathan-fielder, lance-oppenheim, benny-safdie]
+      answer: christopher-abbott
+      assert_edge: {source: christopher-abbott, predicate: reenacts, target: billy-evans}
+      rationale: >
+        Evans is alive and present, so this is the harder half of the surrogate
+        pairing: there is no prior screen character to inherit, only observation.
+    - id: q4
+      prompt: "Which work first puts an actor in the place of a real person as its emotional centre?"
+      options: [finding-frances, the-rehearsal, you-can-see-everything, the-dropout]
+      answer: finding-frances
+      assert_edge: {source: finding-frances, predicate: uses_mechanism, target: surrogate-casting}
+      rationale: >
+        The 2017 finale rehearses a real man's reunion with an actor standing in
+        for him, and the rehearsal is more affecting than the meeting. Everything
+        after this scales the same move.
+    - id: q5
+      prompt: "Which node is the documented personal link between Fielder and Seyfried?"
+      options: [emma-stone, benny-safdie, lance-oppenheim, john-wilson]
+      answer: emma-stone
+      assert_edge: {source: emma-stone, predicate: bridges, target: amanda-seyfried}
+      rationale: >
+        Stone co-starred with Fielder in The Curse and made the introduction. It is
+        the clearest case in the graph of a relationship that exists for a
+        documented reason rather than an inferred one.
+    - id: q6
+      prompt: "Act II changes what kind of thing you are watching. Which mechanism names that?"
+      options: [ontological-layer-shift, premise-derailment, surrogate-casting, the-fielder-method]
+      answer: ontological-layer-shift
+      assert_edge: {source: you-can-see-everything, predicate: uses_mechanism, target: ontological-layer-shift}
+      rationale: >
+        A layer shift is a change in the rules of the world rather than a plot turn:
+        real footage becomes evidence, a person becomes a character, and the actor
+        playing her is then interviewed as herself.
+    - id: q7
+      prompt: "Which artifact delivered script pages the night before shooting, behind five-factor authentication?"
+      options: [five-factor-script-app, chest-laptop-harness, black-turtleneck, surrogate-casting]
+      answer: five-factor-script-app
+      assert_type: {node: five-factor-script-app, type: artifact}
+      rationale: >
+        The app is the mechanism behind the performance style: pages arrive late
+        enough that the actor reacts instead of recalling. The note records that
+        this node was once cut for lack of a source and reinstated when one appeared.

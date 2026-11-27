@@ -42,9 +42,11 @@ const state = {
   showMentions: false,
   minYear: 2003,
   maxYear: 2026,
+  yearFrom: 2003,
   year: 2026,
   query: "",
   selected: null,
+  focusSet: null,
 };
 
 const positions = new Map();
@@ -75,6 +77,20 @@ function idOf(endpoint) {
   return typeof endpoint === "object" && endpoint !== null ? endpoint.id : endpoint;
 }
 
+// A course module focuses a subset of the map: everything it does not teach stays
+// present but recedes, so the shape of the argument is visible without deleting
+// the context that makes it an argument.
+function dimmedNode(node) {
+  return Boolean(state.focusSet) && !state.focusSet.has(node.id);
+}
+
+function dimmedEdge(edge) {
+  if (!state.focusSet) return false;
+  return !(
+    state.focusSet.has(idOf(edge.source)) && state.focusSet.has(idOf(edge.target))
+  );
+}
+
 async function init() {
   const res = await fetch("./graph.json", { cache: "no-cache" });
   if (!res.ok) throw new Error(`graph.json returned ${res.status}`);
@@ -86,6 +102,7 @@ async function init() {
 
   state.minYear = data.meta.year_min || 2003;
   state.maxYear = data.meta.year_max || 2026;
+  state.yearFrom = state.minYear;
   state.year = state.maxYear;
 
   state.types = (data.meta.types || []).filter((type) => TYPE_COLORS[type]);
@@ -98,7 +115,7 @@ async function init() {
   slider.min = state.minYear;
   slider.max = state.maxYear;
   slider.value = state.maxYear;
-  document.getElementById("year-label").textContent = state.maxYear;
+  updateYearLabel();
 
   buildChips();
   buildLegend();
@@ -129,6 +146,22 @@ function buildChips() {
     });
     container.appendChild(btn);
   }
+}
+
+// Chips are the visible form of state.activeTypes, so anything that sets the set
+// programmatically (a course module) has to bring the buttons back into sync.
+function syncChips() {
+  document.querySelectorAll(".type-chip").forEach((chip) => {
+    chip.classList.toggle("inactive", !state.activeTypes.has(chip.dataset.type));
+  });
+}
+
+function updateYearLabel() {
+  const label = document.getElementById("year-label");
+  label.textContent =
+    state.yearFrom > state.minYear
+      ? `${state.yearFrom}–${state.year}`
+      : String(state.year);
 }
 
 function predicateColor(predicate) {
@@ -199,7 +232,7 @@ function bindControls() {
 
   document.getElementById("year-slider").addEventListener("input", (e) => {
     state.year = Number(e.target.value);
-    document.getElementById("year-label").textContent = state.year;
+    updateYearLabel();
     render();
   });
 
@@ -220,8 +253,10 @@ function bindControls() {
     state.showMentions = false;
     document.getElementById("toggle-mentions").checked = false;
     state.year = state.maxYear;
+    state.yearFrom = state.minYear;
+    state.focusSet = null;
     document.getElementById("year-slider").value = String(state.maxYear);
-    document.getElementById("year-label").textContent = state.maxYear;
+    updateYearLabel();
     clearSelection();
     svg.transition().duration(250).call(zoomBehavior.transform, d3.zoomIdentity);
     render();
@@ -242,6 +277,7 @@ function filtered() {
   const nodes = state.nodes.filter((node) => {
     if (!state.activeTypes.has(node.type)) return false;
     if (node.year_start && node.year_start > state.year) return false;
+    if (node.year_start && node.year_start < state.yearFrom) return false;
     if (query) {
       const hay = [node.title, node.summary, (node.tags || []).join(" "), node.id]
         .join(" ")
@@ -349,7 +385,8 @@ function render() {
     .attr("stroke-width", (d) => (d.explicit ? 1.7 : 1.05))
     .attr("stroke-dasharray", (d) => (d.explicit ? null : "4,4"))
     .attr("stroke-opacity", (d) => (d.explicit ? 0.72 : 0.45))
-    .attr("marker-end", (d) => `url(#arrow-${d.predicate})`);
+    .attr("marker-end", (d) => `url(#arrow-${d.predicate})`)
+    .classed("dimmed", dimmedEdge);
 
   edgeLabelSel = edgeLabelLayer
     .selectAll("text")
@@ -389,6 +426,7 @@ function render() {
     .attr("stroke", "#1d2021")
     .attr("stroke-width", 2)
     .attr("data-node-id", (d) => d.id)
+    .classed("dimmed", dimmedNode)
     .style("cursor", "pointer")
     .on("click", (event, d) => {
       event.stopPropagation();
@@ -418,6 +456,7 @@ function render() {
     .data(nodes, (d) => d.id)
     .join("text")
     .attr("class", (d) => `node-label${d.degree > 5 ? "" : " low-priority"}`)
+    .classed("dimmed", dimmedNode)
     .attr("dx", (d) => nodeRadius(d) + 5)
     .attr("dy", 4)
     .text((d) => d.title);
@@ -720,6 +759,52 @@ function clearSelection() {
     .attr("stroke-width", (d) => (d.explicit ? 1.7 : 1.05));
   edgeLabelSel.classed("visible", false);
 }
+
+// Public surface used by course.js. Kept deliberately small: set a module state,
+// clear it, or open a node. Everything else stays private to this file.
+window.atlas = {
+  applyModule(module) {
+    const years = module.years || [state.minYear, state.maxYear];
+    state.yearFrom = years[0];
+    state.year = years[1];
+
+    const wanted = new Set(
+      (module.types || []).filter((type) => state.types.includes(type))
+    );
+    state.activeTypes = wanted.size ? wanted : new Set(state.types);
+    // course.json resolves readings to objects so the lesson can print titles;
+    // the map only cares about ids.
+    state.focusSet = new Set(
+      (module.readings || []).map((reading) =>
+        typeof reading === "string" ? reading : reading.id
+      )
+    );
+
+    document.getElementById("year-slider").value = String(state.year);
+    updateYearLabel();
+    syncChips();
+    render();
+  },
+
+  clearModule() {
+    state.yearFrom = state.minYear;
+    state.year = state.maxYear;
+    state.activeTypes = new Set(state.types);
+    state.focusSet = null;
+    document.getElementById("year-slider").value = String(state.maxYear);
+    updateYearLabel();
+    syncChips();
+    render();
+  },
+
+  select(nodeId) {
+    if (byId.has(nodeId)) selectNode(nodeId);
+  },
+
+  has(nodeId) {
+    return byId.has(nodeId);
+  },
+};
 
 init().catch((error) => {
   document.getElementById("stats-badge").textContent = "graph failed to load";

@@ -27,6 +27,40 @@ Thirty entities across five types, 2003 to 2026:
 - **artifacts**: the black turtleneck, the chest laptop harness, the five-factor
   script app
 
+## Two ways in
+
+**The map** is for following a thread: click a node, read its note, jump along an
+edge. Thirty nodes, 85 typed edges, six node types, eleven predicates.
+
+**The course** (`#course`) is for being taught: seven modules, twenty-five readings,
+and a final assessment. Each module sets the map's year window and type filter and
+lights only its own readings, so switching between reading and looking is one click.
+
+The course is not a separate write-up. It is YAML compiled against the graph: every
+reading is a node id that must resolve, and every exam answer is asserted against a
+real edge or node type. If the vault changes underneath a lesson, the build fails
+instead of teaching something the evidence no longer supports.
+
+## How it is built
+
+```
+vault/          30 Obsidian notes, YAML frontmatter, sources per note
+course/         syllabus.yml: modules, readings, exam; compiled, never hand-rendered
+scripts/
+  build_graph.py   parse → validate → resolve edges → render markdown → graph.json
+  build_course.py  resolve readings → assert answers → course.json
+web/            index.html, app.js (map), course.js (lessons), CSS, vendored d3
+tests/          invariants asserted against the emitted artifacts
+dist/           graph.json + course.json + the static bundle; never committed
+```
+
+Both compilers are deterministic: no timestamps, a content hash over the payload, and
+CI rebuilds each artifact and `cmp`s it to prove the bytes are identical. `--strict`
+turns every provenance warning into a failure. `python -m unittest discover -s tests`
+checks edge endpoints, unique ids, two sources per note, sources actually cited in the
+rendered HTML, exactly one correct option per question, and stable hashes across
+rebuilds.
+
 ## Quick start
 
 ```bash

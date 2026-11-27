@@ -1,0 +1,506 @@
+/* Course view and the map state a module imposes. */
+
+#map-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+#map-view.hidden,
+#course-view.hidden {
+  display: none;
+}
+
+/* Mode switch in the top bar */
+.mode-switch {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.mode-btn {
+  background: transparent;
+  color: var(--text-muted);
+  border: 0;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.mode-btn:hover {
+  color: var(--text);
+  background: var(--surface-elevated);
+}
+
+.mode-btn.active {
+  background: var(--surface-elevated);
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* Nodes a module does not teach stay in place but recede. */
+circle.dimmed {
+  opacity: 0.16;
+}
+
+path.dimmed {
+  stroke-opacity: 0.06 !important;
+}
+
+text.dimmed {
+  opacity: 0.12;
+}
+
+/* Course shell */
+#course-view {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#course-rail {
+  width: 268px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  padding: 18px 12px;
+  overflow-y: auto;
+}
+
+.rail-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0 8px 10px;
+}
+
+.rail-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-left: 2px solid transparent;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  padding: 9px 10px;
+  cursor: pointer;
+  border-radius: 0 4px 4px 0;
+}
+
+.rail-item:hover {
+  color: var(--text);
+  background: var(--surface-elevated);
+}
+
+.rail-item.active {
+  color: var(--text);
+  border-left-color: var(--accent);
+  background: var(--surface-elevated);
+}
+
+.rail-exam {
+  margin-top: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+.rail-meta {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  line-height: 1.5;
+  padding: 16px 10px 0;
+}
+
+#course-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 36px 44px 140px;
+  outline: none;
+}
+
+.course-article {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.course-code {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.course-article h1 {
+  font-size: 1.9rem;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.course-subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 26px;
+}
+
+.course-prose {
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.course-prose p {
+  margin-bottom: 16px;
+}
+
+.course-prose strong {
+  color: var(--text);
+}
+
+.course-section {
+  margin-top: 38px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.course-section h2 {
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.course-note {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin-bottom: 14px;
+}
+
+/* Readings */
+.reading-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reading-chip {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.reading-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.reading-type {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Comparison table */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.compare-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  font-weight: 500;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-table td {
+  padding: 9px 8px;
+  border-bottom: 1px solid rgba(60, 56, 54, 0.6);
+  color: var(--text);
+}
+
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+}
+
+.link-btn:hover {
+  border-bottom-color: var(--accent);
+}
+
+/* Actions */
+.course-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 34px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #1d2021;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 11px 18px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+/* Overview module list */
+.module-list {
+  list-style: none;
+  counter-reset: module;
+}
+
+.module-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(60, 56, 54, 0.6);
+}
+
+.module-years {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-left: 10px;
+}
+
+.module-blurb {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  margin-top: 4px;
+}
+
+/* Exam */
+.exam-score {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent);
+  margin: 20px 0 6px;
+}
+
+.question-list {
+  list-style: none;
+  counter-reset: question;
+}
+
+.question {
+  counter-increment: question;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(60, 56, 54, 0.6);
+}
+
+.question-prompt {
+  font-size: 0.98rem;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+
+.question-prompt::before {
+  content: counter(question) ". ";
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.option-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.option-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 10px 14px;
+  cursor: pointer;
+  min-width: 160px;
+  text-align: left;
+}
+
+.option-btn:hover {
+  border-color: var(--accent);
+}
+
+.option-btn.chosen {
+  border-color: var(--accent);
+  background: var(--surface-elevated);
+}
+
+.option-btn.is-correct {
+  border-color: #8ec07c;
+}
+
+.option-btn.is-wrong {
+  border-color: #fb4934;
+}
+
+.option-btn.reveal-correct {
+  border-style: dashed;
+  border-color: #8ec07c;
+}
+
+.option-title {
+  font-size: 0.86rem;
+}
+
+.option-type {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.rationale {
+  display: none;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-left: 2px solid var(--border);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.rationale.visible {
+  display: block;
+}
+
+.rationale.correct {
+  border-left-color: #8ec07c;
+}
+
+.rationale.wrong {
+  border-left-color: #fb4934;
+}
+
+.rationale-head {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+/* Mobile: the rail becomes a horizontal strip. */
+@media (max-width: 780px) {
+  #course-view {
+    flex-direction: column;
+  }
+
+  #course-rail {
+    width: 100%;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 8px 10px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rail-title,
+  .rail-meta,
+  .rail-exam {
+    display: none;
+  }
+
+  .rail-item {
+    width: auto;
+    white-space: nowrap;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 4px 4px 0 0;
+    padding: 8px 12px;
+  }
+
+  .rail-item.active {
+    border-left-color: transparent;
+    border-bottom-color: var(--accent);
+  }
+
+  #course-main {
+    padding: 22px 18px 120px;
+  }
+
+  .course-article h1 {
+    font-size: 1.45rem;
+  }
+
+  /* Touch targets, not hover targets: the primary interactions here are taps. */
+  .option-btn {
+    min-height: 72px;
+    padding: 14px 16px;
+    flex: 1 1 100%;
+  }
+
+  .reading-chip {
+    min-height: 52px;
+    padding: 12px 18px;
+  }
+
+  .rail-item {
+    min-height: 48px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    min-height: 56px;
+    flex: 1 1 100%;
+  }
+
+  .compare-table {
+    font-size: 0.74rem;
+  }
+
+  .compare-table th:nth-child(5),
+  .compare-table td:nth-child(5) {
+    display: none;
+  }
+}
