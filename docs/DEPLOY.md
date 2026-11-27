@@ -97,23 +97,37 @@ resolve host" while the site is perfectly up. `dig @1.1.1.1 atlas.returnspace.ne
 is the honest check, and a browser on another network is unaffected. To clear it
 locally: `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder`.
 
-## Remaining: automatic deploys
+## Automatic deploys
 
-The repo is local, on branch `main`. Once it exists on GitHub:
+Wired 2026-11-27. Repo: **https://github.com/vacuumboots/atlas** (public).
+
+- Deploy key: `~/.ssh/atlas_deploy`, project-specific and passphrase-free, public
+  half appended to `deploy@143.110.130.232:~/.ssh/authorized_keys`. Not a personal
+  key, so it can be revoked without touching anything else.
+- Secrets: `ATLAS_SSH_HOST`, `ATLAS_SSH_USER`, `ATLAS_SSH_KEY`.
+- A push to `main` builds, validates, asserts reproducibility, and rsyncs
+  `dist/` to `/srv/returnspace/atlas/`. `workflow_dispatch` deploys too, which is
+  how the first run was triggered.
+
+Verified end to end: run `46081319297` deployed, and the live sha256 matched the
+local build for all five files.
+
+Rotation is two commands plus one secret update:
 
 ```bash
-gh repo create vacuumboots/atlas --public --source=. --remote=origin --push
-
-ssh-keygen -t ed25519 -C "atlas-deploy" -N '' -f ~/.ssh/atlas_deploy
+ssh-keygen -q -t ed25519 -C "atlas-deploy" -N '' -f ~/.ssh/atlas_deploy
+ssh deploy@143.110.130.232 'sed -i "/atlas-deploy/d" ~/.ssh/authorized_keys'
 ssh deploy@143.110.130.232 'cat >> ~/.ssh/authorized_keys' < ~/.ssh/atlas_deploy.pub
-gh secret set ATLAS_SSH_KEY  < ~/.ssh/atlas_deploy
-gh secret set ATLAS_SSH_HOST -b 143.110.130.232
-gh secret set ATLAS_SSH_USER -b deploy
+gh secret set ATLAS_SSH_KEY < ~/.ssh/atlas_deploy
 ```
 
-Until all three secrets exist the deploy step prints a skip message and exits 0,
-so an unconfigured repo stays green. The deploy key is project-specific on
-purpose; do not reuse a personal key.
+## Reproducibility
+
+`graph.json` is byte-identical on any machine: the payload carries no timestamp,
+`meta.content_hash` identifies the dataset, and `SOURCE_DATE_EPOCH` adds an opt-in
+build stamp without changing the bytes. CI rebuilds the file and `cmp`s it against
+the first build, so a reintroduced timestamp fails the run rather than quietly
+breaking every future hash check.
 
 ## Rollback
 

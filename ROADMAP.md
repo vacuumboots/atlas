@@ -43,15 +43,14 @@ live host, `graph.json` at `max-age=60, must-revalidate`, JS and CSS at
 `max-age=86400`, `/.env` answering 404, and 29 nodes with 84 edges rendering in
 Chrome over HTTPS with a working inspector and hash deep link.
 
-Remaining in this phase:
+Phase 1 is closed. Everything the phase set out to do is done:
 
-1. **Repo and secrets.** Create `vacuumboots/atlas`, add a project-specific
-   ed25519 key to the deploy account, set `ATLAS_SSH_KEY`, `ATLAS_SSH_HOST` and
-   `ATLAS_SSH_USER`. The workflow prints a skip message until then, so the repo
-   stays green before it is wired.
-2. **Vendored D3.** Done 2026-11-27: `web/vendor/d3.v7.min.js` (7.9.0, 280 KB) is
-   committed and the page no longer touches a CDN, so the build has no floating
-   dependency and no third-party runtime.
+1. **Repo and CI deploy.** `vacuumboots/atlas` is public, a project-specific
+   ed25519 key is authorised on the deploy account, the three secrets exist, and a
+   push to `main` builds and rsyncs to `/srv/returnspace/atlas/`. Verified by
+   matching live and local sha256 for all five files.
+2. **Vendored D3.** `web/vendor/d3.v7.min.js` (7.9.0, 280 KB) is committed, so the
+   build has no floating dependency and the site has no third-party runtime.
 
 **Risk:** the droplet has 458 MB of RAM and no swap. Do not put a build step on
 it. Build on the runner, ship five files.

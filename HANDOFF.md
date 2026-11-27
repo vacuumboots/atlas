@@ -51,14 +51,10 @@ The venv is already created. If it is missing:
 
 ## Next step
 
-Two things, both small, then Phase 2 of the roadmap.
+Phase 2: provenance depth. The graph leans on two sources, the A24 film page and
+one Guardian piece, which is enough to defend a node's existence and not enough to
+defend its claims.
 
-1. Put the repo on GitHub and wire automatic deploys: create `vacuumboots/atlas`,
-   generate a project ed25519 key, append it to the droplet's
-   `~/.ssh/authorized_keys`, set `ATLAS_SSH_KEY`, `ATLAS_SSH_HOST`,
-   `ATLAS_SSH_USER`. The workflow skips deployment until those exist.
-2. Pin D3 to an exact version with an integrity hash.
-
-`docs/DEPLOY.md` records exactly how the live copy was built, including the
-`--resolve` trick needed because this Mac cached the DNS NXDOMAIN from before the
-record existed.
+Shipping is done and automated: push to `main` on
+https://github.com/vacuumboots/atlas and CI builds, validates, and deploys to
+`/srv/returnspace/atlas`. `docs/DEPLOY.md` records how that was set up.
