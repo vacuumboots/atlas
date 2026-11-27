@@ -14,6 +14,6 @@ if [[ ! -x "$PYTHON" ]]; then
 fi
 
 "$PYTHON" scripts/build_graph.py
-cp web/index.html web/style.css web/app.js dist/
+cp -R web/. dist/
 echo "Serving dist/ at http://127.0.0.1:${PORT}/  (Ctrl-C to stop)"
 python3 -m http.server "$PORT" --bind 127.0.0.1 --directory dist

@@ -84,7 +84,7 @@ Reproduce:
 ```bash
 R="--resolve atlas.returnspace.net:443:143.110.130.232"
 curl -sI $R https://atlas.returnspace.net/ | head -1
-for f in index.html app.js style.css graph.json; do
+for f in index.html app.js style.css graph.json vendor/d3.v7.min.js; do
   a=$(shasum -a 256 "dist/$f" | cut -d' ' -f1)
   b=$(curl -s $R "https://atlas.returnspace.net/$f?cb=$RANDOM" | shasum -a 256 | cut -d' ' -f1)
   [ "$a" = "$b" ] && echo "ok   $f" || echo "DIFF $f"

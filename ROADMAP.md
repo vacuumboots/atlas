@@ -49,11 +49,12 @@ Remaining in this phase:
    ed25519 key to the deploy account, set `ATLAS_SSH_KEY`, `ATLAS_SSH_HOST` and
    `ATLAS_SSH_USER`. The workflow prints a skip message until then, so the repo
    stays green before it is wired.
-2. **Pin D3** to an exact version with an integrity hash. It currently loads
-   major version 7 from a CDN, which is a floating dependency on a live site.
+2. **Vendored D3.** Done 2026-11-27: `web/vendor/d3.v7.min.js` (7.9.0, 280 KB) is
+   committed and the page no longer touches a CDN, so the build has no floating
+   dependency and no third-party runtime.
 
 **Risk:** the droplet has 458 MB of RAM and no swap. Do not put a build step on
-it. Build on the runner, ship four files.
+it. Build on the runner, ship five files.
 
 ## Phase 2: Provenance depth
 
