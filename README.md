@@ -93,8 +93,9 @@ the intended home.
 
 ## Status
 
-Phase 1 and 2 are done: schema, vault, compiler, CI gate, front end. Deployment
-is not. See `ROADMAP.md` for the exact next step and the open questions.
+Schema, vault, compiler, CI gate and the explorer are built and verified.
+Deployment has not started: nothing is live, and Phase 1 in `ROADMAP.md` is the
+next real step.
 
 ## The source conversation
 
