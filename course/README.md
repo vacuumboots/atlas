@@ -50,6 +50,20 @@ An answer can be asserted with `assert_edge` (the edge must exist) or `assert_ty
 (the node must have that type). A question with neither still compiles but warns,
 because an unasserted answer is a hand-typed claim wearing a data structure.
 
+## Filter semantics, and the bug that taught us this
+
+`years` narrows the **context** around a module; it never hides the module's own
+readings. That distinction is not cosmetic. The first implementation applied the
+window to everything, so Module V (2026 to 2026) lit two of its four readings:
+Seyfried's node starts in 2022, so a 2026 window excluded the actor the module is
+about.
+
+The map now exempts `readings` from the year window and keeps them lit even when they
+began decades earlier, because a module about 2026 can legitimately be reading a
+mechanism that starts in 2008. If you want to check a module's filter behaviour, the
+rule is simple: the number of lit nodes in the map must equal the number of readings
+in the module.
+
 ## Adding a module
 
 1. Pick node ids that already exist in `vault/`. If the reading does not exist, write

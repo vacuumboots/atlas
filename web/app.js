@@ -276,8 +276,14 @@ function filtered() {
   const query = state.query;
   const nodes = state.nodes.filter((node) => {
     if (!state.activeTypes.has(node.type)) return false;
-    if (node.year_start && node.year_start > state.year) return false;
-    if (node.year_start && node.year_start < state.yearFrom) return false;
+    // A course module's own readings are always present: the year window exists
+    // to trim context, not to hide the things the module is about. Without this,
+    // a 2026 module loses every subject whose story began earlier.
+    const inFocus = Boolean(state.focusSet) && state.focusSet.has(node.id);
+    if (!inFocus) {
+      if (node.year_start && node.year_start > state.year) return false;
+      if (node.year_start && node.year_start < state.yearFrom) return false;
+    }
     if (query) {
       const hay = [node.title, node.summary, (node.tags || []).join(" "), node.id]
         .join(" ")
