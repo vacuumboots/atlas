@@ -1,0 +1,100 @@
+# The Fielder-Seyfried-Holmes Universe
+
+A relational map of one of the stranger loops in recent culture: a documentary
+filmmaker who rehearses reality, a founder who says her public self was a
+character, and the actor who has played that character twice, once in a drama and
+once in the documentary that outlived its subject.
+
+The vault is plain Markdown with typed YAML edges, authored in Obsidian. A
+Python script compiles it into a single `graph.json`, and a static page renders
+it as an explorable map. No framework, no build tooling beyond one script.
+
+## What is in the graph
+
+Thirty-one entities across five types, 2003 to 2026:
+
+- **people**: Fielder, Holmes, Seyfried, Stone, Oppenheim, Evans, Abbott, Wilson,
+  Safdie, Locke-Norton
+- **personas**: Nathan On Your Side, Character Nathan, Asher Siegel,
+  Deep-Voice Elizabeth, Dropout Holmes
+- **works**: 22 Minutes, Love and Cameras in America, Nathan for You, Finding
+  Frances, How To, The Dropout, The Rehearsal, The Curse, You Can See Everything
+- **mechanisms**: the Fielder Method, surrogate casting, premise derailment,
+  ontological layer shift
+- **artifacts**: the black turtleneck, the chest laptop harness, the script app
+
+## Quick start
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/build_graph.py
+cp web/index.html web/style.css web/app.js dist/
+python3 -m http.server 8080 --directory dist
+```
+
+Open http://localhost:8080. Serve it over `127.0.0.1` or `localhost` rather than
+opening the file directly, because the page fetches `graph.json`.
+
+## Layout
+
+```text
+fielder/
+  vault/                 published notes, one entity per file
+    01-people/           person
+    02-personas/         persona
+    03-works/            work, broadcast-segment
+    04-mechanisms/       mechanism
+    05-artifacts/        artifact
+  _templates/            Obsidian templates, one per node type
+  _drafts/               not compiled; scratch notes live here
+  scripts/build_graph.py compiler and validator
+  web/                   index.html, style.css, app.js
+  dist/                  build output, gitignored
+  deploy/Caddyfile.atlas intended Caddy block, not deployed
+  SCHEMA.md              node types, predicates, eras, rules
+  ROADMAP.md             what is done and what is next
+```
+
+## Adding an entity
+
+1. Copy the matching template from `_templates/` into the right vault folder.
+2. Name the file with the kebab-case id you want in the URL, e.g.
+   `spermworld.md` becomes `#node=spermworld`.
+3. Fill the frontmatter. Every id you reference in `edges:` must already exist.
+4. Link in prose with `[[wikilink]]` for relationships you do not need to filter.
+5. Run `.venv/bin/python scripts/build_graph.py`. It fails on unknown predicates,
+   missing fields, a type in the wrong folder, or any broken link, and names the
+   file and the line's owner.
+
+## Design decisions
+
+**Typed edges, not a hairball.** A plain `[[link]]` graph becomes a cloud of dots
+past a few hundred notes. Every relationship here carries a predicate from a
+fixed list, so the map can be filtered and coloured by *why* two things connect.
+Prose links still register, but as a secondary dashed layer you can switch off.
+
+**One entity per note, split on layer shifts.** Fielder the director, Character
+Nathan the on-screen foil, and Asher Siegel the fictional mirror are three nodes,
+not one. The same for Holmes, Deep-Voice Elizabeth, and Dropout Holmes. The
+ontology is the argument.
+
+**Sources are data.** Each note carries a `sources:` list. The build warns on
+notes without one, and `--strict` refuses to pass while any note is uncited. That
+warning list is the research backlog, and two notes are on it right now.
+
+**Subdomain, not subpath.** A root-relative `./graph.json` fetch and clean hash
+routing are worth more than shared domain authority. `atlas.returnspace.net` is
+the intended home.
+
+## Status
+
+Phase 1 and 2 are done: schema, vault, compiler, CI gate, front end. Deployment
+is not. See `ROADMAP.md` for the exact next step and the open questions.
+
+## The source conversation
+
+This repository began as a Gemini conversation, kept verbatim at
+`docs/source-conversation/gemini-session-2026-11-27.md`. It is the design record.
+Where this implementation differs from it, the differences are deliberate and
+listed in `ROADMAP.md`.

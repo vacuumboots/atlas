@@ -1,0 +1,346 @@
+#!/usr/bin/env python3
+"""
+Compile an Obsidian Markdown vault with typed YAML edges into a validated
+graph.json bundle for static web visualization.
+
+Four passes:
+  1. Discovery and schema validation.
+  2. Explicit typed edge resolution against the node index.
+  3. Body wikilink extraction (secondary 'mentions' edges) plus HTML rendering.
+  4. Degree metrics and deterministic output.
+
+Exit code 0 on success, 1 on any validation error.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import markdown
+import yaml
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+VAULT_DIR = ROOT_DIR / "vault"
+DIST_DIR = ROOT_DIR / "dist"
+OUTPUT_FILE = DIST_DIR / "graph.json"
+
+REQUIRED_FIELDS = {"title", "type", "summary"}
+ALLOWED_TYPES = {
+    "person",
+    "persona",
+    "work",
+    "broadcast-segment",
+    "mechanism",
+    "artifact",
+}
+
+# Folder -> node types allowed inside it. Keeps the tree readable and stops a
+# persona from quietly living in 01-people.
+FOLDER_TYPES = {
+    "01-people": {"person"},
+    "02-personas": {"persona"},
+    "03-works": {"work", "broadcast-segment"},
+    "04-mechanisms": {"mechanism"},
+    "05-artifacts": {"artifact"},
+}
+
+ALLOWED_ERAS = {
+    "theranos",
+    "canadian-prequel",
+    "comedy-central",
+    "streaming-synthesis",
+    "a24-meta",
+}
+
+# Direction of every predicate, so the schema is learnable:
+#   created_persona        person -> persona
+#   portrayed_by           person|persona -> person
+#   reenacts               person -> person|persona
+#   appeared_in            person|persona -> work
+#   directed_or_created    person -> work
+#   worked_on              person -> work (crew credit: editor, DP, producer)
+#   bridges                person -> person
+#   uses_mechanism         work -> mechanism
+#   prefigures             work|mechanism -> work|mechanism
+#   featured_artifact      work|persona -> artifact
+ALLOWED_PREDICATES = {
+    "created_persona",
+    "portrayed_by",
+    "reenacts",
+    "appeared_in",
+    "directed_or_created",
+    "worked_on",
+    "bridges",
+    "uses_mechanism",
+    "prefigures",
+    "featured_artifact",
+}
+
+WIKILINK_RE = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
+
+
+def split_frontmatter(raw_text: str, filepath: Path) -> tuple[dict[str, Any], str]:
+    """Split YAML frontmatter from the Markdown body."""
+    if not raw_text.startswith("---"):
+        raise ValueError(f"{filepath}: missing YAML frontmatter block")
+    parts = raw_text.split("---", 2)
+    if len(parts) < 3:
+        raise ValueError(f"{filepath}: malformed YAML frontmatter delimiters")
+    meta = yaml.safe_load(parts[1]) or {}
+    if not isinstance(meta, dict):
+        raise ValueError(f"{filepath}: frontmatter must parse to a YAML mapping")
+    return meta, parts[2].strip()
+
+
+def slugify_target(raw_target: str) -> str:
+    """Normalise a wikilink target: drop folder prefix, heading anchor, .md."""
+    target = raw_target.split("#", 1)[0].strip()
+    if "/" in target:
+        target = target.rsplit("/", 1)[-1]
+    if target.endswith(".md"):
+        target = target[: -len(".md")]
+    return target.strip().lower()
+
+
+def expected_type(md_path: Path) -> set[str] | None:
+    try:
+        folder = md_path.parent.name
+    except IndexError:
+        return None
+    return FOLDER_TYPES.get(folder)
+
+
+def build(strict: bool = False) -> int:
+    errors: list[str] = []
+    warnings: list[str] = []
+    nodes: dict[str, dict[str, Any]] = {}
+    bodies: dict[str, str] = {}
+
+    if not VAULT_DIR.exists():
+        print(f"ERROR: vault directory not found at {VAULT_DIR}", file=sys.stderr)
+        return 1
+
+    md_files = sorted(VAULT_DIR.rglob("*.md"))
+    if not md_files:
+        print(f"ERROR: no Markdown files found in {VAULT_DIR}", file=sys.stderr)
+        return 1
+
+    # Pass 1: load and validate nodes
+    for md_path in md_files:
+        slug = md_path.stem.lower()
+        rel_path = md_path.relative_to(ROOT_DIR).as_posix()
+
+        if slug in nodes:
+            errors.append(f"{rel_path}: duplicate node slug '{slug}'")
+            continue
+
+        try:
+            meta, body = split_frontmatter(md_path.read_text(encoding="utf-8"), md_path)
+        except Exception as exc:  # noqa: BLE001 - report, keep scanning
+            errors.append(str(exc))
+            continue
+
+        missing = REQUIRED_FIELDS - set(meta.keys())
+        if missing:
+            errors.append(f"{rel_path}: missing required fields {sorted(missing)}")
+
+        node_type = meta.get("type", "")
+        if node_type not in ALLOWED_TYPES:
+            errors.append(
+                f"{rel_path}: invalid type '{node_type}'. Allowed: {sorted(ALLOWED_TYPES)}"
+            )
+
+        allowed_here = expected_type(md_path)
+        if allowed_here and node_type not in allowed_here:
+            errors.append(
+                f"{rel_path}: type '{node_type}' does not belong in "
+                f"{md_path.parent.name}/ (allowed: {sorted(allowed_here)})"
+            )
+
+        era = meta.get("era")
+        if era and era not in ALLOWED_ERAS:
+            errors.append(
+                f"{rel_path}: unknown era '{era}'. Allowed: {sorted(ALLOWED_ERAS)}"
+            )
+
+        edges_field = meta.get("edges") or {}
+        if not isinstance(edges_field, dict):
+            errors.append(f"{rel_path}: 'edges' must be a YAML mapping")
+            edges_field = {}
+
+        nodes[slug] = {
+            "id": slug,
+            "title": meta.get("title", slug),
+            "type": node_type,
+            "medium": meta.get("medium"),
+            "network_or_studio": meta.get("network_or_studio"),
+            "era": era or "unknown",
+            "year_start": meta.get("year_start"),
+            "year_end": meta.get("year_end"),
+            "summary": meta.get("summary", ""),
+            "tags": meta.get("tags") or [],
+            "sources": meta.get("sources") or [],
+            "source_path": rel_path,
+            "raw_edges": edges_field,
+            "in_degree": 0,
+            "out_degree": 0,
+            "degree": 0,
+        }
+        bodies[slug] = body
+
+    # Pass 2: resolve explicit typed edges
+    edges: list[dict[str, Any]] = []
+    explicit_pairs: set[tuple[str, str]] = set()
+
+    for source_id, node in nodes.items():
+        rel_path = node["source_path"]
+        raw_edges: dict[str, Any] = node.pop("raw_edges")
+
+        for predicate, targets in raw_edges.items():
+            if predicate not in ALLOWED_PREDICATES:
+                errors.append(
+                    f"{rel_path}: unknown predicate '{predicate}'. "
+                    f"Allowed: {sorted(ALLOWED_PREDICATES)}"
+                )
+                continue
+            if targets is None:
+                continue
+            if not isinstance(targets, list):
+                errors.append(f"{rel_path}: predicate '{predicate}' must map to a list")
+                continue
+            for raw_target in targets:
+                target_id = slugify_target(str(raw_target))
+                if target_id not in nodes:
+                    errors.append(
+                        f"{rel_path}: broken edge '{predicate}' -> '{target_id}' "
+                        f"(no such node)"
+                    )
+                    continue
+                if (source_id, predicate, target_id) in explicit_pairs:
+                    warnings.append(
+                        f"{rel_path}: duplicate edge {predicate} -> {target_id}"
+                    )
+                    continue
+                edges.append(
+                    {
+                        "id": f"{source_id}--{predicate}--{target_id}",
+                        "source": source_id,
+                        "target": target_id,
+                        "predicate": predicate,
+                        "explicit": True,
+                    }
+                )
+                explicit_pairs.add((source_id, predicate, target_id))
+
+    # Pass 3: body wikilinks become 'mentions' edges and clickable HTML
+    converter = markdown.Markdown(extensions=["fenced_code", "tables", "sane_lists"])
+    mentioned_pairs: set[tuple[str, str]] = set()
+
+    for source_id, body in bodies.items():
+        rel_path = nodes[source_id]["source_path"]
+        mentioned: set[str] = set()
+
+        def replace(match: re.Match[str], rel_path: str = rel_path) -> str:
+            raw_target = match.group(1)
+            alias = match.group(2)
+            target_id = slugify_target(raw_target)
+            if target_id not in nodes:
+                errors.append(f"{rel_path}: broken body wikilink [[{raw_target}]]")
+                return alias or raw_target
+            mentioned.add(target_id)
+            label = alias.strip() if alias else nodes[target_id]["title"]
+            return (
+                f'<a href="#node={target_id}" class="wikilink" '
+                f'data-node-id="{target_id}">{label}</a>'
+            )
+
+        processed = WIKILINK_RE.sub(replace, body)
+        converter.reset()
+        nodes[source_id]["html"] = converter.convert(processed)
+
+        for target_id in sorted(mentioned):
+            if target_id == source_id:
+                continue
+            if (source_id, "mentions", target_id) in explicit_pairs:
+                continue
+            if (source_id, target_id) in mentioned_pairs:
+                continue
+            mentioned_pairs.add((source_id, target_id))
+            edges.append(
+                {
+                    "id": f"{source_id}--mentions--{target_id}",
+                    "source": source_id,
+                    "target": target_id,
+                    "predicate": "mentions",
+                    "explicit": False,
+                }
+            )
+
+    # Pass 4: degree metrics
+    for edge in edges:
+        nodes[edge["source"]]["out_degree"] += 1
+        nodes[edge["target"]]["in_degree"] += 1
+    for node in nodes.values():
+        node["degree"] = node["in_degree"] + node["out_degree"]
+        if node["degree"] == 0:
+            warnings.append(f"{node['source_path']}: orphan node (no edges either way)")
+        if not node["sources"]:
+            warnings.append(f"{node['source_path']}: no sources listed")
+
+    if errors:
+        print(f"Build failed with {len(errors)} error(s):", file=sys.stderr)
+        for err in errors:
+            print(f"  - {err}", file=sys.stderr)
+        if warnings:
+            print(f"\n{len(warnings)} warning(s):", file=sys.stderr)
+            for warn in warnings:
+                print(f"  - {warn}", file=sys.stderr)
+        return 1
+
+    for warn in warnings:
+        print(f"warning: {warn}", file=sys.stderr)
+    if strict and warnings:
+        print("Strict mode: warnings are errors.", file=sys.stderr)
+        return 1
+
+    payload = {
+        "meta": {
+            "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "node_count": len(nodes),
+            "edge_count": len(edges),
+            "types": sorted({n["type"] for n in nodes.values()}),
+            "eras": sorted({n["era"] for n in nodes.values()}),
+            "predicates": sorted(Counter(e["predicate"] for e in edges)),
+            "year_min": min(
+                (n["year_start"] for n in nodes.values() if n["year_start"]), default=0
+            ),
+            "year_max": max(
+                (n["year_start"] for n in nodes.values() if n["year_start"]), default=0
+            ),
+        },
+        "nodes": [nodes[k] for k in sorted(nodes)],
+        "edges": sorted(edges, key=lambda e: e["id"]),
+    }
+
+    DIST_DIR.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    print(
+        f"Built {payload['meta']['node_count']} nodes, "
+        f"{payload['meta']['edge_count']} edges "
+        f"({sum(1 for e in edges if e['explicit'])} typed, "
+        f"{sum(1 for e in edges if not e['explicit'])} mentions) -> "
+        f"{OUTPUT_FILE.relative_to(ROOT_DIR)}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(build(strict="--strict" in sys.argv[1:]))

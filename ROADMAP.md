@@ -1,0 +1,64 @@
+# Roadmap
+
+## Done
+
+- Schema: six node types, ten predicates, five eras, folder-to-type enforcement.
+- Vault: 31 seed notes spanning 2003 to 2026, every edge resolving.
+- Compiler: `scripts/build_graph.py`, four passes, deterministic output,
+  `--strict` mode, orphan and uncited-note warnings.
+- Front end: `web/`, D3 force graph, typed edge colours, parallel-edge arcs,
+  type chips, year scrubber, search, prose-mention toggle, hash deep links,
+  inspector with rendered note, relation pills, source list.
+- CI: `.github/workflows/build-and-validate.yml`.
+
+## Next, in order
+
+1. **Deploy.** Pick the hostname (`atlas.returnspace.net` is the default), create
+   the DNS record, decide the document root given the droplet's no-sudo deploy
+   user, then add a deploy job. The Caddy block is written but untested.
+2. **Provenance pass.** Two notes are uncited (chest laptop harness, five-factor
+   script app). Either cite them or cut the specific claim. Then flip CI to
+   `--strict`.
+3. **Second source per core claim.** The A24 film page and one Guardian piece
+   currently carry most of the graph. Add the Rolling Stone interview, the NYFF
+   Q&A, and the Telluride coverage, and cite per note rather than globally.
+4. **Guided paths.** Curated sequences ("the surrogate casting arc", "the Emma
+   Stone bridge") so a first-time visitor is walked through the argument instead
+   of dropped into a hairball.
+5. **Scale-out ingestion.** TMDB for cast and crew, episode-level nodes for The
+   Rehearsal and Nathan for You, and a crew-bridge pass (editors, DPs, producers)
+   which is where the next hundred nodes actually are.
+
+## Deliberate departures from the source conversation
+
+The Gemini export proposed the architecture. Implementing it exposed six things
+worth recording, because each one would have shipped a bug or a false claim.
+
+1. **Predicate vocabulary.** `bridged_by` was used in both directions on different
+   notes, which makes it unauthorable. Replaced with `bridges` (person to person,
+   "this person brokered the introduction") and added `worked_on` for crew
+   credits, which is the predicate that makes a crew-bridge feature possible.
+2. **Era was doing two jobs.** Some notes carried `era: "2007-2026"`, mixing a
+   controlled tag with a year range. Era is now a closed list of five periods and
+   the range lives in `year_start` and `year_end`.
+3. **The front end lost its edges on re-render.** Cloning an edge with spread
+   syntax copies the endpoints D3 mutated into node objects on the previous
+   render, so a filter change drew links to last frame's coordinates. Edges are
+   now re-normalised to string ids on every render, and layout is cached per node
+   id so filtering does not reshuffle the map.
+4. **Zoom reset on every render.** The export rebuilt the whole SVG on each
+   filter change, which discards the transform. The SVG structure is now built
+   once and only data is joined; the zoom transform survives.
+5. **The build had no provenance and no folder check.** Added `sources:` and a
+   warning for uncited notes, plus a folder-to-type rule so a persona cannot
+   quietly live in `01-people/`.
+6. **`cp -r web/* dist/` before `dist/` exists.** The local preview command in the
+   export fails on a clean checkout because the compiler creates `dist/` but the
+   workflow copied into it unconditionally. Fixed in the workflow and documented
+   in the README.
+
+## Open questions
+
+- Do episodes deserve their own node type, or stay as `work` with a parent link?
+- How much of the crew belongs in the graph before it becomes a credits database?
+- Does the atlas share visual chrome with returnspace.net, or stand alone?
