@@ -11,7 +11,7 @@ tags: [hbo, series, simulation, architecture, aviation]
 edges:
   uses_mechanism: [the-fielder-method, surrogate-casting, ontological-layer-shift]
   prefigures: [you-can-see-everything]
-  featured_artifact: [chest-laptop-harness, airport-terminal-replica]
+  featured_artifact: [chest-laptop-harness, alligator-lounge-replica, airport-terminal-replica]
 sources:
   - https://en.wikipedia.org/wiki/The_Rehearsal_%28TV_series%29
   - https://www.hbo.com/the-rehearsal
