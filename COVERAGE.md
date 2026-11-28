@@ -7,9 +7,9 @@ artifacts. Do not edit by hand; edit the checklist.
 
 ## Teaching
 
-34 of 34 nodes are readings in a module. A core item must be one; an important item may be one click away; anything else has to be reachable at all. Hop counts are undirected over the typed edges.
+35 of 35 nodes are readings in a module. A core item must be one; an important item may be one click away; anything else has to be reachable at all. Hop counts are undirected over the typed edges.
 
-- Not on the checklist (1): `jon-benjamin-has-a-van`
+- Not on the checklist (2): `jon-benjamin-has-a-van`, `smokers-allowed`
 - Every node can be reached from a reading; the furthest is 0 hop(s) away.
 
 ## Core (8/33 covered)
