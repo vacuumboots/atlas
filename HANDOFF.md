@@ -1,6 +1,19 @@
 # Handoff
 
-State of the project at the end of the first build session, 2026-11-27.
+State of the project at the end of the build session, 2026-11-27.
+
+## Session start
+
+Read these three before touching anything:
+
+1. `COVERAGE.md` for what is covered well, thin, or missing. It is generated from
+   `pipeline/core.yml`; regenerate with `scripts/coverage.py`.
+2. `pipeline/PARALLEL.md` for how to run three targets at once. The short version:
+   `scripts/pipeline.py batch 3`, dispatch one agent per target, gate once at the end.
+3. `pipeline/backlog.yml` status: `scripts/pipeline.py status`.
+
+The weekly-cadence question is settled: cron `8e157c86aef9` runs every 2 hours, one
+target, delivering locally (failures still reach chat).
 
 ## What works
 
@@ -8,12 +21,13 @@ State of the project at the end of the first build session, 2026-11-27.
   build is at `/srv/returnspace/atlas` on the droplet, mounted into the caddy
   container at `/srv/atlas`; the cache headers and TLS are in place.
 - **Provenance is enforced.** Every note carries two or more sources and every factual
-  claim carries an inline citation, 85 citations over 24 distinct URLs, checked during
-  the pass. The compiler fails a body link that is missing from the frontmatter and
-  warns on a listed source that is never cited.
-- `vault/` holds 30 notes, all edges resolving, compiled without errors or warnings.
-- `dist/graph.json` builds in about 0.2 seconds: 30 nodes, 85 typed edges,
-  119 prose-mention edges.
+  claim carries an inline citation, checked during the pass. The compiler fails a body
+  link that is missing from the frontmatter and warns on a listed source that is never
+  cited.
+- `vault/` holds 31 notes, all edges resolving, compiled without errors or warnings.
+- `dist/graph.json` builds in about 0.2 seconds: 31 nodes, 87 typed edges.
+- **The course has twelve modules** (52 readings, every node taught, one module with
+  full session notes) and a compiled coverage checklist of 52 items.
 - The explorer renders in headless Chrome at 1280x687 and 390x844 with zero page
   overflow, zero label overlaps over four consecutive loads, and a working
   inspector, search, year scrubber, type filters and prose-mention toggle. The

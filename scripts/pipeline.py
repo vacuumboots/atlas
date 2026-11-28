@@ -203,6 +203,73 @@ def cmd_validate(args: argparse.Namespace) -> int:
     return 0 if not failed else 1
 
 
+def write_set(item: dict) -> str:
+    """The file a target will write. Used to keep a parallel batch collision-free.
+
+    Children never edit notes other than their own target, so one target is one
+    file, except a lesson, which edits the shared syllabus.
+    """
+    if item.get("kind") == "lesson":
+        return "course/syllabus.yml"
+    if item.get("kind") == "deepen":
+        return f"vault/{item['target']}.md"
+    return f"vault/{item['id']}.md"
+
+
+def cmd_batch(args: argparse.Namespace) -> int:
+    backlog = load_backlog()
+    state = load_state()["targets"]
+    existing = node_ids()
+    order = {
+        "deepen": 0,
+        "gap": 1,
+        "decomposition": 2,
+        "crew-bridge": 3,
+        "lineage": 4,
+        "lesson": 5,
+    }
+    candidates = [
+        item
+        for item in backlog
+        if item["id"] not in existing
+        and state.get(item["id"], {}).get("status", "open") == "open"
+    ]
+    candidates.sort(
+        key=lambda item: (
+            order.get(item["strategy"], 9),
+            int(item.get("priority") or 99),
+            item["id"],
+        )
+    )
+
+    chosen: list[dict] = []
+    used: set[str] = set()
+    for item in candidates:
+        key = write_set(item)
+        if key in used:
+            continue
+        used.add(key)
+        chosen.append(item)
+        if len(chosen) >= args.n:
+            break
+
+    if not chosen:
+        print("no open targets", file=sys.stderr)
+        return 1
+
+    if args.claim:
+        for item in chosen:
+            state[item["id"]] = {
+                "status": "claimed",
+                "agent": args.agent,
+                "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            }
+        save_state({"targets": state})
+
+    print(json.dumps(chosen, indent=2, ensure_ascii=False))
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -230,6 +297,14 @@ def main() -> int:
     validate = sub.add_parser("validate", help="run the full gate")
     validate.add_argument("--refresh", action="store_true", help="re-fetch every source URL")
     validate.set_defaults(func=cmd_validate)
+
+    batch = sub.add_parser(
+        "batch", help="print N targets whose write sets do not collide"
+    )
+    batch.add_argument("n", nargs="?", type=int, default=3)
+    batch.add_argument("--claim", action="store_true")
+    batch.add_argument("--agent", default="hermes")
+    batch.set_defaults(func=cmd_batch)
 
     args = parser.parse_args()
     return args.func(args)

@@ -81,7 +81,7 @@ well-formed, entirely fictional URL, and no amount of prose quality catches it.
 ```
 vault/          31 Obsidian notes, YAML frontmatter, sources per note
 course/         syllabus.yml: modules, readings; compiled, never hand-rendered
-pipeline/       backlog.yml, AGENT_BRIEF.md, state.json: agent work queue
+pipeline/       backlog.yml, core.yml, AGENT_BRIEF.md, PARALLEL.md, state.json
 scripts/
   build_graph.py   parse → validate → resolve edges → render markdown → graph.json
   build_course.py  resolve readings → course.json
