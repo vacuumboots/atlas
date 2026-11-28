@@ -76,6 +76,11 @@ BLOCKING_HOSTS = (
     # loads normally through the extractor. Verified 2026-11-28 on the essay and
     # the film page below.
     "criterion.com",
+    # Both answer urllib with 403 through Cloudflare and load normally through the
+    # extractor. Verified 2026-11-28 on the Some Kind of Heaven review and interview
+    # cited in vault/03-works/some-kind-of-heaven.md.
+    "rogerebert.com",
+    "filmmakermagazine.com",
 )
 
 

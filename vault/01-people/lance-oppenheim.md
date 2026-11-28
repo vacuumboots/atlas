@@ -7,7 +7,7 @@ year_end: 2026
 summary: "Documentary director who carried the Holmes idea to Fielder and co-directed the result."
 tags: [director, documentary, a24]
 edges:
-  directed_or_created: [you-can-see-everything]
+  directed_or_created: [some-kind-of-heaven, you-can-see-everything]
   bridges: [elizabeth-holmes, nathan-fielder]
 sources:
   - https://en.wikipedia.org/wiki/Lance_Oppenheim
