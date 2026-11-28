@@ -461,3 +461,40 @@
   tier: important
   requires: {sources: 3, note_words: 500, taught: true}
   why: "The document that decides the whole argument and is never shown. What a participant signs, what it covers, and what the show does that the form did not anticipate."
+
+- id: rehearsal-s02e01-gotta-have-fun
+  title: "Gotta Have Fun"
+  kind: work
+  tier: important
+  requires: {sources: 4, note_words: 900, taught: true}
+  why: "Black box transcripts, a first officer who cannot say the thing to the captain, and the season's founding problem: silence inside a hierarchy."
+- id: rehearsal-s02e02-star-potential
+  title: "Star Potential"
+  kind: work
+  tier: important
+  requires: {sources: 4, note_words: 900, taught: true}
+  why: "The show admits its own origin. A fake singing competition built from the job Fielder had as a junior producer, which is where the method was learned."
+- id: rehearsal-s02e03-pilots-code
+  title: "Pilot's Code"
+  kind: work
+  tier: important
+  requires: {sources: 4, note_words: 900, taught: true}
+  why: "The cloned dog and the heroic pilot. The first time the series asks whether a rebuilt childhood produces a person, using itself as the subject."
+- id: rehearsal-s02e04-kissme
+  title: "Kissme"
+  kind: work
+  tier: important
+  requires: {sources: 4, note_words: 900, taught: true}
+  why: "The pack of actors around one man. Mimicry as a kindness and as a pressure, and the participant who said afterwards what it cost him."
+- id: rehearsal-s02e05-washington
+  title: "Washington"
+  kind: work
+  tier: important
+  requires: {sources: 4, note_words: 900, taught: true}
+  why: "The congressional hearing. A comedian trying to be taken seriously, and the autism discourse of season one turned into evidence."
+- id: rehearsal-s02e06-my-controls
+  title: "My Controls"
+  kind: work
+  tier: important
+  requires: {sources: 4, note_words: 900, taught: true}
+  why: "Two years of training for a licence that still will not let him fly the plane. The finale where competence is the last thing that cannot be simulated."

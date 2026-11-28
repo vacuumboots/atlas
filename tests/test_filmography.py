@@ -20,11 +20,13 @@ EXEMPT = {
     "the-dropout": "not a Fielder credit; in the vault because the course argues with it",
     "finding-frances": "the Nathan for You finale, listed under its parent",
     "smokers-allowed": "a Nathan for You segment, listed under its parent",
-    "rehearsal-s01e01-orange-juice-no-pulp": "episode of The Rehearsal",
-    "rehearsal-s01e02-scion": "episode of The Rehearsal",
-    "rehearsal-s01e03-gold-digger": "episode of The Rehearsal",
-    "rehearsal-s01e04-the-fielder-method": "episode of The Rehearsal",
 }
+
+# Episodes are listed under their series, so the exemption is a pattern rather than a
+# growing list of ids: every season of every show will arrive this way.
+EXEMPT_PATTERNS = (
+    re.compile(r"^rehearsal-s\d{2}e\d{2}-"),  # episodes of The Rehearsal
+)
 
 ROW_RE = re.compile(r"^\|\s*([0-9]{4}(?:-[0-9]{4})?(?:-present)?)\s*\|([^|]*)\|([^|]*)\|([^|]*)\|", re.M)
 
@@ -65,6 +67,8 @@ class FilmographyLedger(unittest.TestCase):
         for path in sorted(WORKS.glob("*.md")):
             stem = path.stem
             if stem in listed or stem in EXEMPT:
+                continue
+            if any(pattern.match(stem) for pattern in EXEMPT_PATTERNS):
                 continue
             self.fail(
                 f"vault/03-works/{stem}.md is not in docs/FILMOGRAPHY.md and is not exempt; "

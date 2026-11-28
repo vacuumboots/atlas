@@ -69,6 +69,9 @@ BLOCKING_HOSTS = (
     "tvtropes.org",
     "voicemag.uk",
     "themoviedb.org",
+    "podscan.fm",
+    "thehill.com",
+    "commercialappeal.com",
 )
 
 
