@@ -32,9 +32,9 @@ One note per entity, filed by type, 2003 to 2026:
 **The map** is for following a thread: click a node, read its note, jump along an
 edge.
 
-<!-- facts:scale -->33 notes, 33 nodes, 93 typed edges, 129 wikilink mentions, 6 node types, 11 predicates.<!-- /facts -->
+<!-- facts:scale -->34 notes, 34 nodes, 95 typed edges, 134 wikilink mentions, 6 node types, 11 predicates.<!-- /facts -->
 
-**The course** (`#course`) is for being taught: <!-- facts:module_count -->12<!-- /facts --> modules and <!-- facts:reading_count -->54<!-- /facts -->
+**The course** (`#course`) is for being taught: <!-- facts:module_count -->12<!-- /facts --> modules and <!-- facts:reading_count -->55<!-- /facts -->
 readings, arranged as an argument rather than a release calendar. Each module sets the
 map's year window and type filter and lights only its own readings, so switching
 between reading and looking is one click.
