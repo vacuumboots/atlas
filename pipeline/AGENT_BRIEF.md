@@ -57,13 +57,13 @@ Repo: `~/Git/fielder`. Read `SCHEMA.md` and `course/README.md` before writing.
 
 `python scripts/pipeline.py validate` runs, in order:
 
-- `build_graph.py --strict` — schema, folder/type, era, edges, broken wikilinks,
+- `build_graph.py --strict`: schema, folder/type, era, edges, broken wikilinks,
   two-way provenance (body citation without a source entry, or a listed source never
   cited, both fail)
-- `build_course.py` — every reading in `course/syllabus.yml` still resolves
-- `check_sources.py` — every cited URL in the vault answers (429 retried, 403 from a
+- `build_course.py`: every reading in `course/syllabus.yml` still resolves
+- `check_sources.py`: every cited URL in the vault answers (429 retried, 403 from a
   bot-filtering host treated as blocked rather than dead)
-- `unittest discover -s tests` — artifacts, determinism, invariants
+- `unittest discover -s tests`: artifacts, determinism, invariants
 
 Green gate or no commit. If a check is wrong rather than the note, fix the check in
 the same change and say so in the report.
