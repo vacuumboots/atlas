@@ -39,7 +39,10 @@ VAULT = ROOT / "vault"
 CACHE = ROOT / ".cache" / "sources.json"
 NOTES_CACHE = ROOT / ".cache" / "sources-notes.json"
 
-URL_RE = re.compile(r"https?://[^\s\)\]\"'<>]+")
+# The graph builder already knows how to pull a URL out of prose without
+# cutting Wikipedia titles at the first closing paren; one extractor, one
+# answer, so the checker and the gate never disagree about what is cited.
+from build_graph import extract_urls as _extract_urls  # noqa: E402
 UA = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -57,6 +60,15 @@ BLOCKING_HOSTS = (
     # page normally to a browser or to the extractor. Verified by reading them.
     "tvshowtranscripts.ourboard.org",
     "kark.com",
+    # Same pattern: Cloudflare or an edge rule answers 403 to urllib and the
+    # page loads normally in a browser and through the extractor. Verified by
+    # fetching each one before adding it.
+    "ew.com",
+    "letterboxd.com",
+    "thewalrus.ca",
+    "tvtropes.org",
+    "voicemag.uk",
+    "themoviedb.org",
 )
 
 
@@ -66,7 +78,7 @@ def normalise(url: str) -> str:
 
 def note_urls(path: Path) -> set[str]:
     text = path.read_text(encoding="utf-8")
-    return {normalise(m.group(0)) for m in URL_RE.finditer(text)}
+    return {normalise(u) for u in _extract_urls(text)}
 
 
 def collect(only: list[Path] | None) -> dict[str, set[str]]:

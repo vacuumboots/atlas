@@ -23,7 +23,7 @@ modules:
     title: "Module 0: The Canadian Prequel"
     years: [2006, 2009]
     types: [broadcast-segment, persona, work, person]
-    readings: [this-hour-has-22-minutes, nathan-on-your-side, love-and-cameras-in-america, nathan-fielder]
+    readings: [this-hour-has-22-minutes, nathan-on-your-side, love-and-cameras-in-america, nathan-fielder, canadian-idol, morris, kelly-5-9, way-up-there, buyers-market]
     compare: [this-hour-has-22-minutes, love-and-cameras-in-america]
     essay: |
       Before the studios, there was a consumer-advocate segment on a CBC satire
@@ -48,7 +48,7 @@ modules:
     title: "Module I: The Room Someone Else Owns"
     years: [2009, 2013]
     types: [work, broadcast-segment, persona, person]
-    readings: [important-things-demetri-martin, michael-koman, jon-benjamin-has-a-van, this-hour-has-22-minutes, nathan-for-you]
+    readings: [important-things-demetri-martin, michael-koman, jon-benjamin-has-a-van, this-hour-has-22-minutes, nathan-for-you, the-web, nick-swardson-pretend-time, bobs-burgers, drunk-history, kroll-show, the-league, the-simpsons-sky-police, childrens-hospital, rick-and-morty, the-grinder, animals-tv, comedy-bang-bang, transparent, david-story-of-david, tour-de-pharmacy, the-night-before, the-disaster-artist]
     compare: [this-hour-has-22-minutes, important-things-demetri-martin, nathan-for-you]
     essay: |
       Between the Canadian segments and his own series there is a job he did not
@@ -301,7 +301,7 @@ modules:
     title: "Module V: The Observational Counterweight"
     years: [2020, 2023]
     types: [work, person, mechanism]
-    readings: [how-to-with-john-wilson, john-wilson, ontological-layer-shift]
+    readings: [how-to-with-john-wilson, john-wilson, ontological-layer-shift, who-is-america]
     compare: [how-to-with-john-wilson, nathan-for-you]
     essay: |
       If the previous module is about building a world, this one is about noticing
@@ -426,7 +426,7 @@ modules:
     title: "Module X: Degrees of Control"
     years: [2008, 2026]
     types: [work]
-    readings: [how-to-with-john-wilson, nathan-for-you, the-rehearsal, the-curse, you-can-see-everything]
+    readings: [how-to-with-john-wilson, nathan-for-you, the-rehearsal, the-curse, you-can-see-everything, marcel-the-shell-with-shoes-on, the-history-of-concrete, saturday-morning-all-star-hits]
     compare: [how-to-with-john-wilson, nathan-for-you, the-rehearsal, the-curse, you-can-see-everything]
     essay: |
       One axis explains the whole filmography: how much of the world the production

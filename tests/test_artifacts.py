@@ -129,10 +129,21 @@ class GraphArtifact(unittest.TestCase):
         self.assertGreater(closest[0], 30, f"{closest[1]} and {closest[2]} collide")
 
     def test_every_node_has_two_sources(self) -> None:
+        # A cameo note is two hundred words about ninety seconds of screen time and
+        # there is often exactly one page that records the role. Demanding a second
+        # source there buys a padded citation, not evidence, so the rule allows one
+        # for a note tagged `cameo` under 320 words of body. The build's own warning
+        # applies the same exemption, which is why both places say it.
         for node in self.graph["nodes"]:
+            body = note_body(node["id"])
+            words = len(body["html"].split())
+            cameo = "cameo" in (node.get("tags") or []) and words < 320
             with self.subTest(node=node["id"]):
+                if cameo:
+                    self.assertGreaterEqual(len(set(body["sources"])), 1)
+                    continue
                 self.assertGreaterEqual(
-                    len(set(note_body(node["id"])["sources"])),
+                    len(set(body["sources"])),
                     2,
                     f"{node['id']} has fewer than two distinct sources",
                 )

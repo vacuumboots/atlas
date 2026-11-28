@@ -7,9 +7,9 @@ artifacts. Do not edit by hand; edit the checklist.
 
 ## Teaching
 
-44 of 44 nodes are readings in a module. A core item must be one; an important item may be one click away; anything else has to be reachable at all. Hop counts are undirected over the typed edges.
+70 of 70 nodes are readings in a module. A core item must be one; an important item may be one click away; anything else has to be reachable at all. Hop counts are undirected over the typed edges.
 
-- Not on the checklist (2): `jon-benjamin-has-a-van`, `smokers-allowed`
+- Not on the checklist (28): `animals-tv`, `bobs-burgers`, `buyers-market`, `canadian-idol`, `childrens-hospital`, `comedy-bang-bang`, `david-story-of-david`, `drunk-history`, `jon-benjamin-has-a-van`, `kelly-5-9`, `kroll-show`, `marcel-the-shell-with-shoes-on`, `morris`, `nick-swardson-pretend-time`, `rick-and-morty`, `saturday-morning-all-star-hits`, `smokers-allowed`, `the-disaster-artist`, `the-grinder`, `the-history-of-concrete`, `the-league`, `the-night-before`, `the-simpsons-sky-police`, `the-web`, `tour-de-pharmacy`, `transparent`, `way-up-there`, `who-is-america`
 - Every node can be reached from a reading; the furthest is 0 hop(s) away.
 
 ## Core (8/33 covered)

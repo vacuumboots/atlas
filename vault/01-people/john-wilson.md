@@ -7,7 +7,7 @@ year_end: 2023
 summary: "New York filmmaker whose street-level docuseries is the unscripted counterweight to Fielder's engineered sets."
 tags: [director, documentary, hbo, new-york]
 edges:
-  directed_or_created: [how-to-with-john-wilson]
+  directed_or_created: [how-to-with-john-wilson, the-history-of-concrete]
   appeared_in: [how-to-with-john-wilson]
 sources:
   - https://en.wikipedia.org/wiki/How_To_with_John_Wilson

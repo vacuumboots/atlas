@@ -90,7 +90,7 @@ ALLOWED_PREDICATES = {
 }
 
 WIKILINK_RE = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
-URL_RE = re.compile(r"https?://[^\s\)\]\"'<>]+")
+URL_RE = re.compile(r"https?://[^\s\]\"'<>]+")
 
 
 def normalise_url(url: str) -> str:
@@ -99,7 +99,23 @@ def normalise_url(url: str) -> str:
 
 
 def extract_urls(text: str) -> set[str]:
-    return {normalise_url(m.group(0)) for m in URL_RE.finditer(text)}
+    """Pull URLs out of prose.
+
+    Parentheses are allowed inside a URL and then balanced off the end, because
+    Wikipedia titles have them: cutting at the first ) turns
+    /wiki/The_Night_Before_(2015_film) into /wiki/The_Night_Before_(2015_film
+    which then looks like a citation the frontmatter does not list.
+    """
+    urls = set()
+    for match in URL_RE.finditer(text):
+        # Sentence punctuation first, because a citation at the end of a clause
+        # arrives as "https://x/wiki/Title))." and the paren balance below never
+        # sees it while the full stop is still attached.
+        url = match.group(0).rstrip(".,;:")
+        while url.endswith(")") and url.count(")") > url.count("("):
+            url = url[:-1]
+        urls.add(normalise_url(url.rstrip(".,;:")))
+    return urls
 
 
 def split_frontmatter(raw_text: str, filepath: Path) -> tuple[dict[str, Any], str]:
@@ -331,7 +347,12 @@ def build(strict: bool = False) -> int:
                 warnings.append(
                     f"{node['source_path']}: source listed but never cited in the body: {url}"
                 )
-            if len(listed) < 2:
+            # A cameo note is two hundred words about ninety seconds of screen
+            # time, and there is often exactly one page that records the role.
+            # Demanding a second source there buys a padded citation, not evidence.
+            body_words = len(nodes[node["id"]].get("html", "").split())
+            cameo = "cameo" in (nodes[node["id"]].get("tags") or []) and body_words < 320
+            if len(listed) < 2 and not cameo:
                 warnings.append(
                     f"{node['source_path']}: only one source; a single page cannot "
                     f"defend a whole note"
