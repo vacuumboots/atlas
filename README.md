@@ -14,7 +14,7 @@ beyond one script.
 
 ## What is in the graph
 
-Thirty entities across five types, 2003 to 2026:
+One note per entity, filed by type, 2003 to 2026:
 
 - **people**: Fielder, Holmes, Seyfried, Stone, Oppenheim, Evans, Abbott, Wilson,
   Safdie
@@ -30,16 +30,18 @@ Thirty entities across five types, 2003 to 2026:
 ## Three levels
 
 **The map** is for following a thread: click a node, read its note, jump along an
-edge. Thirty-one nodes, 87 typed edges, six node types, eleven predicates.
+edge.
 
-**The course** (`#course`) is for being taught: twelve modules and fifty-two
+<!-- facts:scale -->32 notes, 32 nodes, 90 typed edges, 126 wikilink mentions, 6 node types, 11 predicates.<!-- /facts -->
+
+**The course** (`#course`) is for being taught: <!-- facts:module_count -->12<!-- /facts --> modules and <!-- facts:reading_count -->53<!-- /facts -->
 readings, arranged as an argument rather than a release calendar. Each module sets the
 map's year window and type filter and lights only its own readings, so switching
 between reading and looking is one click.
 
 **A taught module** is the deepest level: objectives, two 90-minute sessions with
 prose lectures, a seminar list, definitions, and a written assignment with criteria.
-One of twelve is written that way so far. The overview page states the count rather
+<!-- facts:authored_count -->1<!-- /facts --> of <!-- facts:module_count -->12<!-- /facts --> is written that way so far. The overview page states the count rather
 than implying the rest are finished.
 
 The course is not a separate write-up. It is YAML compiled against the graph: every
@@ -69,7 +71,7 @@ gate.
 it needs (sources, note length, taught, taught in a session). `scripts/coverage.py`
 measures the vault and the course against it and writes `COVERAGE.md`. It is advisory
 by default because it started at zero covered, and a gate that is red from day one gets
-ignored. Today it says 0 covered, 31 thin, 21 missing, which is the honest state of a
+ignored. Today it says <!-- facts:coverage -->3 covered, 29 thin, 20 missing of 52 core-checklist items<!-- /facts -->, which is the honest state of a
 graph built as seeds rather than essays.
 
 `leads` in the backlog are where to start looking, never citations. The fetcher exists
@@ -88,6 +90,7 @@ scripts/
   bundle.py        content-hash asset URLs into dist/
   pipeline.py      claim / release / validate
   check_sources.py fetch every citation, fail on dead URLs
+  docs_facts.py    fill the fact slots in README, course/README, web/index.html
 web/            index.html, app.js (map), course.js (lessons), CSS, vendored d3
 tests/          invariants asserted against the emitted artifacts
 dist/           graph.json + course.json + the static bundle; never committed
@@ -96,9 +99,15 @@ dist/           graph.json + course.json + the static bundle; never committed
 Both compilers are deterministic: no timestamps, a content hash over the payload, and
 CI rebuilds each artifact and `cmp`s it to prove the bytes are identical. `--strict`
 turns every provenance warning into a failure. `python -m unittest discover -s tests`
-checks edge endpoints, unique ids, two sources per note, sources actually cited in the
-rendered HTML, exactly one correct option per question, and stable hashes across
-rebuilds.
+checks the invariants the artifacts promise: edge endpoints, unique ids, two sources
+per note, sources actually cited in the rendered HTML, every reading resolving to a
+node, every module's type filter covering its own readings, the teaching bar for any
+module that claims sessions, and stable hashes across rebuilds. The authoritative list
+is `tests/test_artifacts.py`; this paragraph is a summary of it, not a substitute.
+
+Numbers in these documents are not hand-maintained either. Every count above lives in
+a slot filled by `scripts/docs_facts.py` from `dist/`, and CI fails when a slot no
+longer matches the build, so a stale figure is a red gate rather than a wrong sentence.
 
 ## Quick start
 
@@ -172,9 +181,11 @@ the intended home.
 
 ## Status
 
-Schema, vault, compiler, CI gate and the explorer are built and verified.
-Deployment has not started: nothing is live, and Phase 1 in `ROADMAP.md` is the
-next real step.
+Schema, vault, compiler, CI gate and the explorer are built and verified, and the
+site is live at `https://atlas.returnspace.net` with the map and the compiled course
+served from the same build. What remains is depth rather than plumbing: `COVERAGE.md`
+measures how much of the core checklist is actually written, and `ROADMAP.md` says
+what comes next.
 
 ## The source conversation
 

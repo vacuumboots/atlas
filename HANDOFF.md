@@ -24,10 +24,12 @@ target, delivering locally (failures still reach chat).
   claim carries an inline citation, checked during the pass. The compiler fails a body
   link that is missing from the frontmatter and warns on a listed source that is never
   cited.
-- `vault/` holds 31 notes, all edges resolving, compiled without errors or warnings.
-- `dist/graph.json` builds in about 0.2 seconds: 31 nodes, 87 typed edges.
-- **The course has twelve modules** (52 readings, every node taught, one module with
-  full session notes) and a compiled coverage checklist of 52 items.
+- `vault/` holds <!-- facts:note_count -->32<!-- /facts --> notes, all edges resolving, compiled without errors or warnings.
+- `dist/graph.json` builds in about 0.2 seconds: <!-- facts:node_count -->32<!-- /facts --> nodes,
+  <!-- facts:typed_edges -->90<!-- /facts --> typed edges, <!-- facts:mention_edges -->126<!-- /facts --> wikilink mentions.
+- **The course has <!-- facts:module_count -->12<!-- /facts --> modules** (<!-- facts:reading_count -->53<!-- /facts --> readings, every node taught,
+  <!-- facts:authored_count -->1<!-- /facts --> with full session notes) and a compiled coverage checklist of
+  <!-- facts:core_items -->52<!-- /facts --> items.
 - The explorer renders in headless Chrome at 1280x687 and 390x844 with zero page
   overflow, zero label overlaps over four consecutive loads, and a working
   inspector, search, year scrubber, type filters and prose-mention toggle. The
@@ -41,6 +43,9 @@ target, delivering locally (failures still reach chat).
 
 # build, bundle, serve on 127.0.0.1:8080
 ./scripts/preview.sh
+
+# refresh the counts in README / course/README / HANDOFF / index.html meta
+.venv/bin/python scripts/docs_facts.py --write    # --check is what CI runs
 
 # inspect the compiled data
 python3 -c "import json;d=json.load(open('dist/graph.json'));print(d['meta'])"
@@ -77,7 +82,7 @@ runs the tests, compiles both artifacts, and deploys to `/srv/returnspace/atlas`
 
 ## Course layer
 
-`course/syllabus.yml` holds twelve modules and fifty-two readings.
+`course/syllabus.yml` holds <!-- facts:module_count -->12<!-- /facts --> modules and <!-- facts:reading_count -->53<!-- /facts --> readings.
 `scripts/build_course.py` resolves every reading against `graph.json` and emits
 `dist/course.json`. `course/README.md` documents the format. The UI's Course mode lives
 in `web/course.js` + `web/course.css`, and talks to the map only through `window.atlas`

@@ -41,15 +41,15 @@ def note_words(node_id: str) -> int | None:
     return None
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--strict", action="store_true", help="fail on core gaps")
-    args = parser.parse_args()
+def measure() -> tuple[list[dict], dict[str, int]]:
+    """Return the coverage rows and the status counts.
 
+    Split out of main() so scripts/docs_facts.py can quote the same numbers the
+    report prints, instead of recounting them and disagreeing later.
+    """
     for path in (CORE, GRAPH, COURSE):
         if not path.exists():
-            print(f"missing {path.relative_to(ROOT)}", file=sys.stderr)
-            return 2
+            raise FileNotFoundError(f"missing {path.relative_to(ROOT)}")
 
     items = yaml.safe_load(CORE.read_text(encoding="utf-8")) or []
     graph = json.loads(GRAPH.read_text(encoding="utf-8"))
@@ -117,6 +117,20 @@ def main() -> int:
     counts = {"covered": 0, "thin": 0, "missing": 0}
     for row in rows:
         counts[row["status"]] += 1
+
+    return rows, counts
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--strict", action="store_true", help="fail on core gaps")
+    args = parser.parse_args()
+
+    try:
+        rows, counts = measure()
+    except FileNotFoundError as error:
+        print(error, file=sys.stderr)
+        return 2
 
     lines = [
         "# Coverage",

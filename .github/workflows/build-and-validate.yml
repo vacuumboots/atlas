@@ -30,6 +30,15 @@ jobs:
       - name: Compile the course against the graph
         run: python scripts/build_course.py
 
+      - name: Assert the documents match the build
+        run: |
+          python scripts/docs_facts.py --check
+          python scripts/coverage.py
+          git diff --exit-code COVERAGE.md || {
+            echo "COVERAGE.md is stale; regenerate and commit it." >&2
+            exit 1
+          }
+
       - name: Check the compiled bundle is well formed
         run: |
           python - <<'PY'

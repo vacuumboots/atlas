@@ -84,7 +84,7 @@ rather than treating a 403 as a dead link.
 ## Phase 3: The course layer
 
 **Closed 2026-11-27.** The graph answered "what is connected to this" and nothing
-answered "where do I start". It now ships as a seven-module course.
+answered "where do I start". It shipped at that point as a seven-module course.
 
 1. `course/syllabus.yml` holds the lessons: code, title, abstract, modules (id,
    title, year window, node types, readings, optional comparison set, essay) and a
