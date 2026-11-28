@@ -120,6 +120,27 @@ class CourseArtifact(unittest.TestCase):
                 with self.subTest(module=module["id"], reading=reading["id"]):
                     self.assertIn(reading["id"], self.ids)
 
+    def test_module_types_cover_their_readings(self) -> None:
+        # The map filters by type before it exempts readings from the year window,
+        # so a reading whose type is missing from `types` silently disappears.
+        for module in self.course["modules"]:
+            for reading in module["readings"]:
+                with self.subTest(module=module["id"], reading=reading["id"]):
+                    self.assertIn(
+                        reading["type"],
+                        module["types"],
+                        f"{reading['id']} is a {reading['type']} but the module "
+                        f"does not filter for that type",
+                    )
+
+    def test_every_node_is_taught(self) -> None:
+        taught = {
+            reading["id"]
+            for module in self.course["modules"]
+            for reading in module["readings"]
+        }
+        self.assertEqual(sorted(self.ids - taught), [], "nodes no module reads")
+
     def test_module_windows_are_ordered(self) -> None:
         for module in self.course["modules"]:
             with self.subTest(module=module["id"]):

@@ -166,9 +166,14 @@ text.dimmed {
 }
 
 .course-section {
-  margin-top: 38px;
-  padding-top: 22px;
+  margin-top: 46px;
+  padding-top: 24px;
   border-top: 1px solid var(--border);
+}
+
+/* The readings block ends in a tight flex row; give the next section air. */
+.course-section + .course-section {
+  margin-top: 54px;
 }
 
 .course-section h2 {

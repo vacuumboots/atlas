@@ -32,9 +32,10 @@ Thirty entities across five types, 2003 to 2026:
 **The map** is for following a thread: click a node, read its note, jump along an
 edge. Thirty-one nodes, 87 typed edges, six node types, eleven predicates.
 
-**The course** (`#course`) is for being taught: seven modules and twenty-five
-readings. Each module sets the map's year window and type filter and lights only its
-own readings, so switching between reading and looking is one click.
+**The course** (`#course`) is for being taught: twelve modules and fifty-two
+readings, arranged as an argument rather than a release calendar. Each module sets the
+map's year window and type filter and lights only its own readings, so switching
+between reading and looking is one click.
 
 The course is not a separate write-up. It is YAML compiled against the graph: every
 reading is a node id that must resolve, so a lesson cannot outlive its evidence. There

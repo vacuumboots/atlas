@@ -102,10 +102,10 @@ answered "where do I start". It now ships as a seven-module course.
 5. CI runs the suite before the build and `cmp`s both manifests to prove the rebuild
    is byte-identical.
 
-**Acceptance met:** 7 modules, 25 readings (23 distinct); every module opens on the map
-with the right year window and exactly its readings lit; no text leaks (`null`,
-`undefined`) in any module; 390px layout has zero horizontal overflow and 72px tap
-targets.
+**Acceptance met:** 12 modules, 52 readings (31 distinct, so every node in the graph is
+taught), every module opens on the map with the right year window and exactly its
+readings lit; no text leaks (`null`, `undefined`) in any module; 390px layout has zero
+horizontal overflow and 72px tap targets.
 
 **Cut after review:** the seven-question final assessment. A quiz on top of a map
 invents a second dataset (options, correct answers, rationales) and grades the reader

@@ -63,11 +63,12 @@ runs the tests, compiles both artifacts, and deploys to `/srv/returnspace/atlas`
 
 ## Course layer
 
-`course/syllabus.yml` holds seven modules and twenty-five readings.
+`course/syllabus.yml` holds twelve modules and fifty-two readings.
 `scripts/build_course.py` resolves every reading against `graph.json` and emits
 `dist/course.json`. `course/README.md` documents the format. The UI's Course mode lives
 in `web/course.js` + `web/course.css`, and talks to the map only through `window.atlas`
-in `app.js`.
+in `app.js`. Two tests guard the curriculum: every node must be a reading somewhere, and
+each module's `types` must cover its own readings or the map silently hides them.
 
 ## Content pipeline
 

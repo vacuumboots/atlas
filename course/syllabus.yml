@@ -1,25 +1,29 @@
 # The course.
 #
 # This file is content, not decoration: every node id below is validated against
-# vault/ at build time, and every exam answer is asserted against a real edge or
-# node type in the compiled graph. Edit the vault and a stale answer fails the
-# build instead of quietly teaching something false.
+# vault/ at build time, so a stale reading fails the build instead of quietly
+# teaching something false. The order follows the argument, not the release
+# calendar: the prequel, the apprenticeship, the two registers seen separately,
+# the escalation, the point where the registers meet, then the method, the axis,
+# and the viewing order.
 
 code: "FILM-404 / SOC-312"
 title: "Meta-Performance and the Recursive Fraud"
 subtitle: "The Holmes, Seyfried and Fielder extended universe, 2006 to 2026"
 abstract: >
   A single case study in three registers: a founder who built a public character,
-  an actor who played that character twice, and a documentarian whose method is
-  to make other people perform. Seven modules, twenty-five readings, and a final
-  assessment that is graded against the same data the map is drawn from.
+  an actor who played that character three times, and a documentarian whose method
+  is to make other people perform. Twelve modules, fifty-two readings, and one map
+  that every reading opens onto. Every node in the graph is taught somewhere in
+  here; the build fails if one falls out of the syllabus.
 
 modules:
   - id: "00-prequel"
     title: "Module 0: The Canadian Prequel"
     years: [2006, 2009]
-    types: [person, persona, work, broadcast-segment, mechanism]
-    readings: [this-hour-has-22-minutes, nathan-on-your-side, love-and-cameras-in-america]
+    types: [broadcast-segment, persona, work, person]
+    readings: [this-hour-has-22-minutes, nathan-on-your-side, love-and-cameras-in-america, nathan-fielder]
+    compare: [this-hour-has-22-minutes, love-and-cameras-in-america]
     essay: |
       Before the studios, there was a consumer-advocate segment on a CBC satire
       show, and a feature documentary made by someone who had only made shorts.
@@ -39,8 +43,38 @@ modules:
       **Question to hold:** if the film never announces that it has changed
       subjects, who is consenting to the film that is actually being made?
 
+  - id: "01-apprenticeship"
+    title: "Module I: The Room Someone Else Owns"
+    years: [2009, 2013]
+    types: [work, broadcast-segment, persona]
+    readings: [important-things-demetri-martin, this-hour-has-22-minutes, nathan-for-you]
+    compare: [this-hour-has-22-minutes, important-things-demetri-martin, nathan-for-you]
+    essay: |
+      Between the Canadian segments and his own series there is a job he did not
+      control: writing for a sketch show built around another comedian.
+
+      This is the only place in the graph where the subject is a subordinate. He
+      pitches, he writes, he appears when asked, and the format belongs to someone
+      else. The room also supplies the people who staff his own show for the next
+      decade, which is the ordinary way television careers work and the reason the
+      later credits read like a repertory company.
+
+      The dates are worth noticing because the record disagrees with itself. The
+      series page puts the show in 2009 and 2010; his own biography page says 2011.
+      Neither the graph nor this module chooses. What both agree on is the position
+      in the sequence: after the CBC segments, before the series.
+
+      Read against the prequel, the apprenticeship explains a change of register. A
+      correspondent performs a character inside someone else's broadcast; a sketch
+      writer supplies material for someone else's voice. Neither is authorship, and
+      both teach the constraint that authorship later removes.
+
+      When the series arrives it arrives with a premise that looks like the old
+      segment and a production that answers to him. The gap between those two facts
+      is where the rest of this course happens.
+
   - id: "01-original"
-    title: "Module I: The Original Performance"
+    title: "Module II: The Original Performance"
     years: [2003, 2018]
     types: [person, persona, artifact]
     readings: [elizabeth-holmes, deep-voice-elizabeth, black-turtleneck]
@@ -64,9 +98,9 @@ modules:
       performance is a defence. If it is false, the performance was the crime.
 
   - id: "02-adaptation"
-    title: "Module II: The Scripted Doubling"
+    title: "Module III: The Scripted Doubling"
     years: [2022, 2022]
-    types: [work, persona, person, artifact]
+    types: [work, persona, person]
     readings: [the-dropout, dropout-holmes, amanda-seyfried]
     compare: [deep-voice-elizabeth, dropout-holmes]
     essay: |
@@ -84,10 +118,10 @@ modules:
       the dramatisation it is characterisation. What is it when the footage is real?
 
   - id: "03-rehearsal"
-    title: "Module III: Building the Room"
+    title: "Module IV: Building the Room"
     years: [2013, 2025]
-    types: [work, mechanism, artifact, person]
-    readings: [nathan-for-you, finding-frances, the-rehearsal, chest-laptop-harness]
+    types: [work, mechanism, artifact, persona]
+    readings: [nathan-for-you, finding-frances, the-rehearsal, chest-laptop-harness, character-nathan, the-fielder-method]
     compare: [nathan-for-you, finding-frances, the-rehearsal]
     essay: |
       Three stages of one method. In *Nathan for You* a single awkward conversation
@@ -105,11 +139,43 @@ modules:
       presented as care, and it works by making one party's honesty arrived-at and
       the other party's honesty ambushed.
 
+      The persona node belongs here too, because the consultant is not the
+      filmmaker. A man who takes an instruction literally for as long as it takes
+      is a performance, and naming the performance is what lets the next two
+      modules accuse it.
+
+  - id: "03b-counterweight"
+    title: "Module V: The Observational Counterweight"
+    years: [2020, 2023]
+    types: [work, person, mechanism]
+    readings: [how-to-with-john-wilson, john-wilson, ontological-layer-shift]
+    compare: [how-to-with-john-wilson, nathan-for-you]
+    essay: |
+      If the previous module is about building a world, this one is about noticing
+      the world that was already there.
+
+      A first-person essay series walks around New York with a camera and no set,
+      and finds its structure in coincidence. Nothing is engineered. The narrator's
+      voice holds the film together while the footage keeps escaping the subject,
+      which is the opposite of a controlled premise and produces the same unease.
+
+      It belongs in this course for two reasons. First, Fielder produces it, so the
+      two modes sit inside one filmography rather than in opposition. Second, it
+      calibrates the eye: after an hour of watching unplanned encounters pay off,
+      the engineered room in the previous module looks like a decision rather than
+      a default.
+
+      The mechanism node here is the layer shift, the moment a film stops being
+      about its stated subject and becomes about its own production. Watch for it
+      arriving with no set at all, which proves it belongs to the camera rather
+      than to the production design.
+
   - id: "04-access"
-    title: "Module IV: The Final Thirty-Four Days"
+    title: "Module VI: The Final Thirty-Four Days"
     years: [2023, 2024]
-    types: [work, person, artifact]
-    readings: [you-can-see-everything, billy-evans, elizabeth-holmes]
+    types: [work, person]
+    readings: [you-can-see-everything, billy-evans, elizabeth-holmes, lance-oppenheim]
+    compare: [you-can-see-everything, how-to-with-john-wilson]
     essay: |
       April 2023. Thirty-four days before Holmes reports to prison, she and Billy
       Evans invite two filmmakers to a rented house in Del Mar. The pitch is access,
@@ -124,10 +190,14 @@ modules:
       documentary has no third act, and the filmmakers have to decide whether the
       film ends with her or continues with the people who stayed.
 
+      The co-director matters here as much as the on-screen pair. Oppenheim arrives
+      from observational documentary, which is why the house footage reads as
+      patience rather than interrogation, and why the film can afford to wait.
+
   - id: "05-pivot"
-    title: "Module V: The Recursive Pivot"
+    title: "Module VII: The Recursive Pivot"
     years: [2026, 2026]
-    types: [work, person, persona, artifact, mechanism]
+    types: [person, artifact]
     readings: [amanda-seyfried, christopher-abbott, emma-stone, five-factor-script-app]
     compare: [amanda-seyfried, christopher-abbott, emma-stone]
     essay: |
@@ -146,11 +216,14 @@ modules:
       and the film keeps the reaction. The production designed its own
       distribution system to protect a performance style.
 
+      This is the second-order surrogate: not an actor hired to inhabit a real
+      person, but an actor hired to inhabit her own earlier performance of one.
+
   - id: "06-cost"
-    title: "Module VI: What It Costs"
+    title: "Module VIII: What It Costs"
     years: [2023, 2026]
-    types: [mechanism, work, persona]
-    readings: [the-curse, asher-siegel, surrogate-casting, ontological-layer-shift, premise-derailment]
+    types: [work, persona, mechanism, person]
+    readings: [the-curse, asher-siegel, benny-safdie, surrogate-casting, ontological-layer-shift, premise-derailment]
     compare: [surrogate-casting, ontological-layer-shift, premise-derailment]
     essay: |
       *The Curse* is the one text in this universe written by somebody other than
@@ -160,10 +233,91 @@ modules:
 
       That is the course's argument stated as fiction, and the documentary then
       supplies the evidence. In *You Can See Everything*, Evans licenses Holmes's
-      image for billboards and a deepfaked model, and the film puts that next to the
-      filmmakers' own profit-sharing negotiation, which it had to reenact because
-      nobody filmed it. On screen, Seyfried tells Fielder that his sympathy for
-      Holmes has compromised his objectivity.
+      image for billboards and a deepfaked model, and the film puts that next to
+      the filmmakers' own profit-sharing negotiation, which it had to reenact
+      because nobody filmed it. On screen, Seyfried tells Fielder that his sympathy
+      for Holmes has compromised his objectivity.
 
       **Final question:** the film is candid about its own costs. Does candour
       discharge the debt, or is a confession another form of control?
+
+  - id: "07-method"
+    title: "Module IX: The Escalation Ladder"
+    years: [2008, 2026]
+    types: [mechanism, work]
+    readings: [the-fielder-method, surrogate-casting, premise-derailment, ontological-layer-shift, finding-frances]
+    compare: [finding-frances, the-rehearsal, you-can-see-everything]
+    essay: |
+      The four mechanisms in this graph are not themes. They are stages of one
+      procedure, and the order matters.
+
+      Start with a derailment: the stated premise is abandoned for something more
+      charged, and the abandonment is kept in the cut. Add a rehearsal: the charged
+      conversation is run first with someone playing the counterpart, so the real
+      one can be survived. Then hand the counterpart to an actor trained on a
+      specific person, and finally build the room so that nothing about the
+      encounter is accidental.
+
+      Each stage removes a source of unpredictability, and each removal produces a
+      better scene and a worse situation. That trade is the argument. It is also
+      why the works get harder to watch in release order: the apparatus becomes
+      visible at exactly the rate that the participants become less able to refuse
+      it.
+
+      The ladder is why this is a course and not a filmography. Watched as
+      individual titles, the projects are uneven. Watched as stages, each one is
+      doing something the previous one could not, and the last one is only legible
+      because of the first.
+
+  - id: "08-matrix"
+    title: "Module X: Degrees of Control"
+    years: [2008, 2026]
+    types: [work]
+    readings: [how-to-with-john-wilson, nathan-for-you, the-rehearsal, the-curse, you-can-see-everything]
+    compare: [how-to-with-john-wilson, nathan-for-you, the-rehearsal, the-curse, you-can-see-everything]
+    essay: |
+      One axis explains the whole filmography: how much of the world the production
+      builds before the camera rolls.
+
+      At zero, a man walks around a city and films what happens. At the next step, a
+      real business is given rules it cannot satisfy. Further along, a room is
+      rebuilt to the inch and staffed with trained actors. At the far end, an entire
+      town is fictional and everyone in it is performing a script.
+
+      The axis is not a measure of quality. The least controlled work is among the
+      best, and the most controlled one is the most uncomfortable. What the axis
+      measures is how much of the outcome the author is responsible for, which is
+      also a measure of how much he can be blamed for.
+
+      The table below is generated from the graph, so its columns are facts about
+      the nodes rather than a critic's summary. Read it as a gradient, then ask the
+      question the course keeps returning to: at which point does building the
+      world become the thing being criticised?
+
+  - id: "09-descent"
+    title: "Module XI: The Descent"
+    years: [2008, 2026]
+    types: [work, broadcast-segment]
+    readings: [this-hour-has-22-minutes, nathan-for-you, how-to-with-john-wilson, the-rehearsal, the-curse, you-can-see-everything]
+    compare: [this-hour-has-22-minutes, finding-frances, you-can-see-everything]
+    essay: |
+      A viewing order, and the reason for it.
+
+      Begin with the segment. It is four minutes long and contains the entire
+      apparatus at a scale where nothing is at stake, which makes it the cheapest
+      way to learn what the later work is doing.
+
+      Then the series, because it establishes the consent machine in a setting where
+      the subjects can walk away. Then the observational one, deliberately out of
+      chronology, because watching a filmmaker with no control for three hours is
+      what makes the next step feel like a choice rather than a style.
+
+      Then the simulation, which is the hardest to sit through and the most useful
+      to have sat through. Then the fiction, which tells you what you have been
+      watching. Then the film, which assumes you already know and refuses to
+      explain.
+
+      That is the descent: each step removes a support the previous one relied on,
+      and the last one removes the narrator's claim to be outside the frame. If you
+      watch only one, watch the finale of the series. If you watch all six, you will
+      have watched a single argument assembled in public over nineteen years.

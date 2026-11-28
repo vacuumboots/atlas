@@ -1,7 +1,7 @@
 # The course
 
-Seven modules, twenty-five readings. The lesson content lives in `syllabus.yml`;
-everything else about it is derived.
+Twelve modules, fifty-two readings, one node graph. The lesson content lives in
+`syllabus.yml`; everything else about it is derived.
 
 ## Why it is data and not a page
 
