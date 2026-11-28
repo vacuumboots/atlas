@@ -97,8 +97,15 @@ b=$(curl -s $R "https://atlas.returnspace.net/notes/$n.json?cb=$RANDOM" | shasum
 
 The block above it is the run from 2026-11-27, before the index split: `graph.json`
 no longer exists, and the same per-file check now covers `index.json` plus one
-sampled note body. Note bodies live under `/notes/<id>.json` and need the same
-short cache as the index, since a note's URL is stable across edits of its prose.
+sampled note body.
+
+Cache headers, as measured 2026-11-28: only the hashed assets (`app.js`, the CSS,
+d3) send `cache-control: public, max-age=86400`. `index.html`, `index.json`,
+`course.json` and `notes/*.json` send no `Cache-Control` at all, but Caddy sends a
+strong `etag`, and every fetch in the app uses `cache: "no-cache"`, so the browser
+revalidates and gets a 304 when nothing changed. That is why the split needed no
+Caddy change: a stable body URL is safe when the fetch revalidates. If a rule is
+ever added for `/notes/*`, give it `max-age=60, must-revalidate` to match.
 
 The `--resolve` flag is not optional on this Mac: the local resolver cached the
 NXDOMAIN from before the record existed, so plain `curl` fails with "could not

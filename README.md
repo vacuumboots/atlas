@@ -168,13 +168,14 @@ not one. The same for Holmes, Deep-Voice Elizabeth, and Dropout Holmes. The
 ontology is the argument.
 
 **An index and a body per note, not one bundle.** Every rendered note in one file
-is fine at thirty nodes and is the first thing that breaks at a few thousand:
-roughly five kilobytes each means tens of megabytes parsed before the first circle
-appears. The map loads `index.json` with what the canvas, the search and the lesson
-layer need, then fetches `notes/<id>.json` when someone opens a note, and caches it
-for the session. The split is asserted rather than trusted: a test fails if a body
-or a source list creeps back into the index, and the content hash covers both sides,
-so a prose edit still changes the build's identity.
+is fine at thirty nodes and is the first thing that breaks at a few thousand. On a
+generated 2,000-node vault the bundle would have been 10.4 MB; the index is 2.2 MB,
+or 80 KB gzipped, and each note body costs under a kilobyte when someone opens it.
+The map loads `index.json` with what the canvas, the search and the lesson layer
+need, then fetches `notes/<id>.json` on selection and caches it for the session. The
+split is asserted rather than trusted: a test fails if a body or a source list creeps
+back into the index, and the content hash covers both sides, so a prose edit still
+changes the build's identity.
 
 **Sources are data, and the build polices them.** Each note carries at least two
 `sources:` entries, and every factual claim in the body carries an inline citation
