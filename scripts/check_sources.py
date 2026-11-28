@@ -8,6 +8,7 @@ well-formed, entirely fictional source list.
     python scripts/check_sources.py                 # everything in vault/
     python scripts/check_sources.py --only vault/03-works/foo.md
     python scripts/check_sources.py --refresh       # ignore the cache
+    python scripts/check_sources.py --changed       # only notes edited since the last run
     python scripts/check_sources.py --json
 
 Classification:
@@ -21,18 +22,21 @@ Exit code is 1 when anything is dead, so it can gate a pipeline run.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VAULT = ROOT / "vault"
 CACHE = ROOT / ".cache" / "sources.json"
+NOTES_CACHE = ROOT / ".cache" / "sources-notes.json"
 
 URL_RE = re.compile(r"https?://[^\s\)\]\"'<>]+")
 UA = (
@@ -136,37 +140,87 @@ def fetch(url: str, timeout: int, attempts: int = 3) -> dict:
     raise AssertionError("unreachable")
 
 
+def note_key(path: Path) -> str:
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
+def note_digests(paths: list[Path]) -> dict[str, str]:
+    return {note_key(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+
+
+def edited_since_last_run(paths: list[Path], state_path: Path | None = None) -> list[Path]:
+    """Notes whose text changed, or that this script has never seen.
+
+    A full pass over a few thousand notes is thousands of requests, so the gate runs
+    on what changed and a full pass is a weekly job. The record is a digest per note,
+    not a git diff: it works from a tarball, and a reverted edit still counts as one.
+    """
+    record = state_path or NOTES_CACHE
+    previous: dict[str, str] = {}
+    if record.exists():
+        try:
+            previous = json.loads(record.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            previous = {}
+    current = note_digests(paths)
+    changed = [path for path in paths if previous.get(note_key(path)) != current[note_key(path)]]
+    record.parent.mkdir(parents=True, exist_ok=True)
+    record.write_text(json.dumps(current, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return changed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", nargs="*", type=Path, help="specific note files")
     parser.add_argument("--refresh", action="store_true", help="ignore cached results")
     parser.add_argument("--max-age", type=int, default=168, help="cache age in hours")
     parser.add_argument("--timeout", type=int, default=20)
+    parser.add_argument("--changed", action="store_true", help="only notes edited since the last run")
+    parser.add_argument("--jobs", type=int, default=4, help="parallel fetches")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
     only = [p if p.is_absolute() else ROOT / p for p in args.only] if args.only else None
+    if only is None and args.changed:
+        only = edited_since_last_run(sorted(VAULT.rglob("*.md")))
+        if not only:
+            print("no note changed since the last run")
+            return 0
+        print(f"{len(only)} note(s) changed since the last run")
     cited = collect(only)
     cache = load_cache()
     cutoff = datetime.now(timezone.utc) - timedelta(hours=args.max_age)
 
-    results = {}
+    results: dict[str, dict] = {}
+    pending: list[str] = []
     for url in sorted(cited):
         cached = cache.get(url)
         fresh = False
         if cached and not args.refresh:
             try:
-                checked = datetime.fromisoformat(cached["checked_at"])
-                fresh = checked > cutoff
+                fresh = datetime.fromisoformat(cached["checked_at"]) > cutoff
             except (KeyError, ValueError):
                 fresh = False
         if fresh:
             results[url] = cached
-            continue
-        result = fetch(url, args.timeout)
-        result["checked_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-        cache[url] = result
-        results[url] = result
+        else:
+            pending.append(url)
+
+    # Fetch in a small pool. Four connections is polite to the outlets that answer
+    # at all, and a sequential pass over a few thousand URLs is an afternoon.
+    if pending:
+        with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+            for url, result in zip(
+                pending, pool.map(lambda item: fetch(item, args.timeout), pending)
+            ):
+                result["checked_at"] = datetime.now(timezone.utc).isoformat(
+                    timespec="seconds"
+                )
+                cache[url] = result
+                results[url] = result
 
     save_cache(cache)
 

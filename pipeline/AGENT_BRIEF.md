@@ -61,7 +61,8 @@ Repo: `~/Git/fielder`. Read `SCHEMA.md` and `course/README.md` before writing.
   two-way provenance (body citation without a source entry, or a listed source never
   cited, both fail)
 - `build_course.py`: every reading in `course/syllabus.yml` still resolves
-- `check_sources.py`: every cited URL in the vault answers (429 retried, 403 from a
+- `check_sources.py --changed`: every cited URL in the notes you touched answers
+  (a full pass is a weekly job once the vault is large; 429 retried, 403 from a
   bot-filtering host treated as blocked rather than dead)
 - `unittest discover -s tests`: artifacts, determinism, invariants
 
