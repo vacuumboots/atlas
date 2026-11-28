@@ -20,6 +20,7 @@ EXEMPT = {
     "the-dropout": "not a Fielder credit; in the vault because the course argues with it",
     "finding-frances": "the Nathan for You finale, listed under its parent",
     "smokers-allowed": "a Nathan for You segment, listed under its parent",
+    "f-for-fake": "not a Fielder credit; lineage text the course reads against",
 }
 
 # Episodes are listed under their series, so the exemption is a pattern rather than a
