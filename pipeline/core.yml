@@ -426,3 +426,38 @@
   tier: important
   requires: {sources: 3, note_words: 900, taught: true}
   why: "The bill arrives. Written last because it only makes sense against the other five."
+
+- id: kor-skeet
+  title: "Kor Skeet"
+  kind: person
+  tier: important
+  requires: {sources: 3, note_words: 600, taught: true}
+  why: "The first subject. The only person in the season who got exactly what he came for, which makes him the control case for every later consent argument."
+
+- id: angela
+  title: "Angela"
+  kind: person
+  tier: important
+  requires: {sources: 3, note_words: 600, taught: true}
+  why: "The subject who contested the authorship of her own family on camera. The production's most direct resistance, and the one the show kept."
+
+- id: patrick
+  title: "Patrick"
+  kind: person
+  tier: important
+  requires: {sources: 2, note_words: 500, taught: true}
+  why: "The subject who left and never came back. His absence is the strongest evidence in season one and cannot be sourced from a recap."
+
+- id: bill-heath
+  title: "Bill Heath"
+  kind: person
+  tier: important
+  requires: {sources: 3, note_words: 600, taught: true}
+  why: "Found by a documentary and then cast inside one. The clearest case of a real person becoming an actor in his own story."
+
+- id: consent-form
+  title: "The Consent Form"
+  kind: artifact
+  tier: important
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "The document that decides the whole argument and is never shown. What a participant signs, what it covers, and what the show does that the form did not anticipate."

@@ -31,7 +31,7 @@ target, delivering locally (failures still reach chat).
   fetched one at a time when a note is opened.
 - **The course has <!-- facts:module_count -->12<!-- /facts --> modules** and <!-- facts:reading_count -->61<!-- /facts --> readings,
   <!-- facts:authored_count -->1<!-- /facts --> of them taught with full session notes. <!-- facts:teaching_coverage -->40 of 40 nodes are taught<!-- /facts -->,
-  against a coverage checklist of <!-- facts:core_items -->58<!-- /facts --> items (`COVERAGE.md`).
+  against a coverage checklist of <!-- facts:core_items -->63<!-- /facts --> items (`COVERAGE.md`).
 - The explorer renders in headless Chrome at 1280x687 and 390x844 with zero page
   overflow, zero label overlaps over four consecutive loads, and a working
   inspector, search, year scrubber, type filters and prose-mention toggle. The

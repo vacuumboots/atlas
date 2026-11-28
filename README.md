@@ -71,7 +71,7 @@ gate.
 it needs (sources, note length, taught, taught in a session). `scripts/coverage.py`
 measures the vault and the course against it and writes `COVERAGE.md`. It is advisory
 by default because it started at zero covered, and a gate that is red from day one gets
-ignored. Today it says <!-- facts:coverage -->13 covered, 25 thin, 20 missing of 58 core-checklist items<!-- /facts -->, which is the honest state of a
+ignored. Today it says <!-- facts:coverage -->13 covered, 25 thin, 25 missing of 63 core-checklist items<!-- /facts -->, which is the honest state of a
 graph built as seeds rather than essays.
 
 `leads` in the backlog are where to start looking, never citations. The fetcher exists
