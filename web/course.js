@@ -360,7 +360,9 @@ function showOverview() {
       ]),
     ])
   );
-  if (window.location.hash !== "#course") {
+  // The overview owns the pane, but not the URL: a #node= deep link belongs to
+  // the map, and rewriting it here sends the visitor to the course instead.
+  if (window.location.hash !== "#course" && !/^#node=/.test(window.location.hash)) {
     history.replaceState(null, "", "#course");
   }
 }

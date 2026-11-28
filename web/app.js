@@ -422,6 +422,15 @@ function fitToNodes() {
 function render() {
   const { nodes, edges } = filtered();
 
+  // filtered() hands back edges whose endpoints are ids. The force simulation used
+  // to rewrite those into node objects for us; without it, point them at the nodes
+  // this render is drawing, so linkPath reads real coordinates instead of NaN.
+  const drawn = new Map(nodes.map((node) => [node.id, node]));
+  for (const edge of edges) {
+    edge.source = drawn.get(idOf(edge.source)) || edge.source;
+    edge.target = drawn.get(idOf(edge.target)) || edge.target;
+  }
+
   document.getElementById("stats-badge").textContent =
     `${nodes.length} nodes, ${edges.length} edges`;
 
