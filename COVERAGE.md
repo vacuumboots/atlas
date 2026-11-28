@@ -33,7 +33,7 @@ artifacts. Do not edit by hand; edit the checklist.
 | `finding-frances` | covered | 9/4 | 1134/700 | yes | yes |  |
 | `five-factor-script-app` | thin | 2/2 | 302/400 | yes | no | words 302/400 |
 | `how-to-with-john-wilson` | thin | 2/3 | 184/600 | yes | no | sources 2/3, words 184/600 |
-| `important-things-demetri-martin` | thin | 6/3 | 393/500 | yes | no | words 393/500 |
+| `important-things-demetri-martin` | thin | 6/3 | 393/500 | yes | yes | words 393/500 |
 | `john-wilson` | thin | 2/3 | 164/500 | yes | no | sources 2/3, words 164/500 |
 | `lance-oppenheim` | thin | 3/3 | 179/500 | yes | no | words 179/500 |
 | `love-and-cameras-in-america` | thin | 2/3 | 258/600 | yes | yes | sources 2/3, words 258/600 |
@@ -61,7 +61,7 @@ artifacts. Do not edit by hand; edit the checklist.
 | `consent-form` | missing | 0/3 | n/a/500 | no | no | no node, sources 0/3, untaught |
 | `inventing-anna` | covered | 5/3 | 764/500 | yes | no |  |
 | `kor-skeet` | covered | 6/3 | 893/600 | yes | yes |  |
-| `michael-koman` | covered | 8/3 | 498/400 | yes | no |  |
+| `michael-koman` | covered | 8/3 | 498/400 | yes | yes |  |
 | `patrick` | missing | 0/2 | n/a/500 | no | no | no node, sources 0/2, untaught |
 | `primetime` | missing | 0/2 | n/a/400 | no | no | no node, sources 0/2 |
 | `rehearsal-s01e01-orange-juice-no-pulp` | covered | 4/3 | 1046/900 | yes | yes |  |

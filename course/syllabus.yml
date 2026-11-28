@@ -239,6 +239,187 @@ modules:
       When the series arrives it arrives with a premise that looks like the old
       segment and a production that answers to him. The gap between those two facts
       is where the rest of this course happens.
+    objectives:
+      - "Reconstruct the working conditions of the writers' room from the sources, and separate what the room supplied from what the writer supplied."
+      - "Explain the date disagreement about the apprenticeship, and say what it does and does not license."
+      - "Distinguish supplying a voice inside someone else's format from owning a format, using one credit of each kind."
+      - "Identify where authorship first appears in the apprenticeship, and explain why it is a production decision rather than a performance."
+    terms:
+      - term: "Writers' room"
+        gloss: >
+          A staff job where the format, the host and the budget belong to someone
+          else and the writer's contribution is material. It is the only position in
+          this graph where the subject is subordinate without irony.
+      - term: "Theme spine"
+        gloss: >
+          One abstract noun per episode, returned to through every format the show
+          has. The through-line is repetition rather than escalation, so nothing in
+          the episode has to build on what came before it.
+      - term: "Carrying a piece"
+        gloss: >
+          Going off alone and coming back with a finished segment instead of a
+          script for someone else to shoot. The habit separates a writer who
+          supplies material from one who authors an object.
+      - term: "Borrowed format"
+        gloss: >
+          A show whose machinery was built by other people: a host, a camera, a
+          premise, a cast. The performer is a part of the machine rather than the
+          person it answers to, however well the part is played.
+      - term: "Guest part"
+        gloss: >
+          A named character dropped into a world that is already running, used by
+          the plot and then dropped. There is no authorship on either side of the
+          camera, which is what makes it a control rather than a clue.
+      - term: "Contested record"
+        gloss: >
+          A date, a credit or a number the sources disagree about. It is kept
+          visible and argued from rather than resolved by preference, because the
+          disagreement is itself evidence about how the record was made.
+    sessions:
+      - id: "01-apprenticeship-s1"
+        title: "Session 1: The room, and the piece you carry out of it"
+        minutes: 90
+        readings: [important-things-demetri-martin, michael-koman, this-hour-has-22-minutes, nathan-fielder]
+        lecture: |
+          In 2008 Michael Koman became head writer of Important Things with Demetri
+          Martin rather than relocate with the late-night staff to Los Angeles, and
+          Nathan Fielder was among the writers hired into that room. Read the credits
+          of the show before reading anything else about it. The series is created by
+          and stars Demetri Martin, and the executive producers are Martin, Charlie
+          Siskel, Koman and Jon Stewart, with Busboy Productions and Person Global
+          producing. The title, the host, the budget and the final cut belong to
+          somebody else. That is the whole condition of this module.
+
+          What the room is for is legible in its structure. Each episode takes one
+          abstract noun, such as timing, power or chairs, and returns to it through
+          every format the show has: stand-up, taped sketches, animation, studio
+          bits, music. Nothing requires the segments to build, and most do not. The
+          spine is a repeated word rather than a developing argument, which is the
+          opposite of the problem the later series poses, where one real business
+          has to sustain a whole episode. A writer trained here learns to serve a
+          theme. He does not learn to hold a premise open until a stranger walks
+          into it.
+
+          The behaviour that matters is specific, and it comes from Koman rather
+          than from the credits. Fielder would go off alone and return with a
+          finished piece instead of pitching a script for somebody else to shoot.
+          The example is "The General's Raisins", filmed during a long Civil War
+          sketch by breaking away with a camera to shoot a platoon and its raisins.
+          That is a production decision taken inside a writing job. It is also the
+          first appearance in this graph of the figure the course is about: a person
+          who does not stop at supplying material, even when supplying material is
+          what he is paid to do.
+
+          The room is a hiring pool as well as a workshop. Benjamin appeared in
+          eight episodes and had a writing credit on seven. Fielder, Benjamin and
+          Dan Mintz made short videos together that the show did not sanction. When
+          Comedy Central later asked Fielder to develop a pilot, he invited Koman,
+          and the writers' room that followed was joined by Carrie Kemper, Koman's
+          sister-in-law. The apprenticeship is where the repertory company that
+          staffs the next decade is assembled, which is the ordinary way television
+          careers work.
+
+          Then there is the date, and the module should not smooth it. The series
+          page puts the show in 2009 and 2010, and the network's own announcement
+          promotes a return on 4 February 2010. Fielder's biography page says 2011.
+          Two of those describe a commissioned series, one describes a job, and they
+          cannot all be right. Treat the disagreement as a lesson in method rather
+          than a puzzle to win: what all three sources agree on is the position in
+          the sequence, after the CBC segments and before the series that premiered
+          on 28 February 2013. Build the argument on the sequence, not on a year the
+          record fights over.
+
+          The claim to leave with is this. A room that lets you go off alone and
+          come back with a finished object has already taught you the difference
+          between writing a script and making a thing, and a person who has learned
+          that difference will not stay in the room forever. The next session is
+          about what he was still doing outside it.
+        discussion:
+          - "Koman's account has Fielder returning with a finished piece instead of a pitch. Is that a writer doing his job well, or a writer refusing the job he was hired for? Argue it from the account rather than from what he later became."
+          - "The show's spine is one abstract noun per episode, with no requirement that the segments build. What does that structure make possible for a performer, and what does it make impossible to learn?"
+          - "Two sources give three dates for the same job. What is the right thing for a course to do with a disagreement like that, and what would be lost by picking the most likely one?"
+      - id: "01-apprenticeship-s2"
+        title: "Session 2: Supplying a voice, and the credit that owns the format"
+        minutes: 90
+        readings: [jon-benjamin-has-a-van, nick-swardson-pretend-time, drunk-history, bobs-burgers, kroll-show, childrens-hospital, rick-and-morty, david-story-of-david, the-night-before, the-web, nathan-for-you]
+        lecture: |
+          Jon Benjamin Has a Van ran for ten episodes on Comedy Central, from 14 June
+          to 10 August 2011. It was created and written by H. Jon Benjamin, Leo Allen
+          and Andrew Steele, directed by Ben Berman, John Lee and Allen, and its cast
+          was Benjamin, Allen, Fielder and Gary Wilmes. Fielder was in the ensemble,
+          not the author. That single sentence is the module's second position, and
+          it is the one the graph needs a credit for.
+
+          Look at what the format contains, because it will be taken apart and
+          rebuilt later by the man in the ensemble. A host with a camera. A van
+          instead of a set. Members of the public who have not been told what the
+          scene is. Scripted material carrying the story between the encounters with
+          them. Every one of those parts survives into the series that arrives two
+          years after this one was cancelled. What does not survive is the van and
+          the reporter. What survives, promoted from scenery to co-author, is the
+          unsuspecting member of the public.
+
+          The same years hold a cluster of hired parts, and their smallness is the
+          evidence. In the finale of Nick Swardson's Pretend Time he is Dan Hyannis,
+          a name in a cast list for a sketch show that ran fourteen episodes to
+          November 2011. In the premiere of Drunk History he is Bob Woodward, saying
+          another man's drunken sentences as the narrator slurred them, which is
+          authorship running backwards: the job is to put your mouth around someone
+          else's account and let the mistakes stand. In Bob's Burgers he is a small
+          boy running a scheme in somebody else's cartoon, twice, three years apart.
+          Kroll Show gives him three named guests inside a fictional reality show
+          that is already running. Childrens Hospital makes him the patsy and the
+          inside man in a heist pastiche, used by the plot and dropped. Rick and
+          Morty gives him Kyle, the scientist one universe down who discovers whose
+          battery he is living in. None of these is authorship. Most are not writing
+          either.
+
+          That is why the guest parts belong in a course about authored reality. They
+          isolate the register from the construction. The flat voice and the face
+          that gives nothing back are identical in the studio comedy The Night Before,
+          where he is Joshua, a limo driver angling to join the night out. One review
+          calls him a sincere oddball; another calls the same part good for only a
+          chuckle or two. Nothing about the face changed. What changed is who owns
+          the situation, and with the ownership gone the deadpan reads as a quirk
+          rather than a lever. David makes the same point from the other side: a
+          script that was written by someone else, before anyone thought of him, and
+          a performance that is entirely craft with no claim of reality attached.
+
+          The session ends inside his own work, at The Web. Three minutes long,
+          written, directed and produced by Fielder, who plays the manager of a
+          souvenir shop, made inside his own series so that a shop could call itself
+          a film set. When festivals reject it he builds a festival, staffs it with a
+          judge, and has the film take an award there. The credit stack is total and
+          it does not stop at the film; it extends to the distribution and the
+          prize. Set that against the van, where the same ingredients sat in other
+          people's hands. The apprenticeship ends not when he stops appearing in
+          other people's shows, but when the production answers to him.
+        discussion:
+          - "In Jon Benjamin Has a Van the unsuspecting member of the public is scenery for somebody else's bit. Name what has to change for that person to become a co-author, and say whether the change is ethical or merely structural."
+          - "Lip-syncing a drunk narrator and acting a scripted role both mean saying somebody else's words. What distinguishes the two jobs, and does either teach the performer something the other cannot?"
+          - "The Web is authored end to end, including the festival that awards it. Does total authorship make a work more honest, or does it just move the deception one level out?"
+    assignment:
+      title: "Written work: the room, the credit, and the piece that leaves with you"
+      length_words: 1000
+      prompt: |
+        Take one credit from the room and one hired performance. Write an argument
+        about what changes when the same performer stops supplying material and
+        starts owning the object. Do not summarise plots and do not retell the
+        biography. The reader should finish knowing something about the difference
+        between the two positions that a viewer of both would not have said on their
+        own.
+
+        Describe one specific production fact or moment from each rather than
+        characterising it in general: a shoot, a schedule, a line, a credit. Keep the
+        format's owner, the room and the performer as three separate things, and
+        handle the conflicting dates explicitly, saying what the record supports and
+        what you are therefore not claiming.
+      criteria:
+        - "Separates the format's owner, the room and the performer, and assigns each one something specific."
+        - "Names one concrete production fact or moment from each credit rather than characterising the work in general."
+        - "States a claim about authorship that a reader could disagree with."
+        - "Uses at least two readings from this module, cited by title."
+        - "Treats the conflicting dates as evidence and makes no claim the sources do not support."
 
   - id: "01-original"
     title: "Module II: The Original Performance"
