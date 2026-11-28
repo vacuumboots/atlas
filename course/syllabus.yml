@@ -43,6 +43,172 @@ modules:
 
       **Question to hold:** if the film never announces that it has changed
       subjects, who is consenting to the film that is actually being made?
+    objectives:
+      - "Identify the three parts of the segment setup (costume, prop, delivery) and say what each one does in a specific clip."
+      - "Explain why an ordinary official defends a trivial grievance on camera, and why the answer is duration rather than deception."
+      - "Separate what the 2008 feature kept from the broadcast segment from what it changed about the assignment it was given."
+      - "Describe the mock-election sequence and name the later work it prefigures."
+    terms:
+      - term: "Correspondent persona"
+        gloss: >
+          A character performed inside a broadcaster's slot, where the programme
+          owns the format and the correspondent owns only the delivery. It is the
+          thinnest persona in this graph because it barely hides the man performing
+          it.
+      - term: "Duration"
+        gloss: >
+          The silence held past the point where an ordinary interview would move
+          on. The scene is produced by waiting, not by asking a better question.
+      - term: "Unearned authority"
+        gloss: >
+          Authority supplied by a costume and a prop rather than a credential: the
+          suit, the clipboard, the film crew. Nobody in the room checks it, so its
+          form is its warrant.
+      - term: "Assignment as cover"
+        gloss: >
+          A brief accepted from a producer and then quietly used to pursue a
+          different subject, with no scene announcing the switch. The 2008 feature
+          runs on it, and the later series turns it into a format.
+      - term: "Engineered electorate"
+        gloss: >
+          Five people cast as candidates, managers and voters so that an election
+          can be run under controlled conditions. The earliest version of the room
+          the rehearsal series later builds.
+      - term: "Staged report, unscripted reaction"
+        gloss: >
+          The setup is authored and the response is not. The value of the scene
+          lies in the gap between the two, which is why the edit keeps the
+          reaction and the correspondent keeps his face.
+    sessions:
+      - id: "00-prequel-s1"
+        title: "Session 1: The ninety-second setup"
+        minutes: 90
+        readings: [this-hour-has-22-minutes, nathan-on-your-side, nathan-fielder, canadian-idol]
+        lecture: |
+          The segment is short enough that the whole method fits inside it, which
+          is why it belongs at the front of the course. A correspondent on a CBC
+          satirical news programme performed a consumer advocate in a recurring
+          slot, and he wrote the material as well as delivering it. The reports
+          were staged. The reactions were not. That one asymmetry is the engine:
+          because the grievance on the table is trivial and the reporter will not
+          help the conversation along, the only person with anything to lose by
+          continuing is the official sitting opposite him.
+
+          Watch how the authority gets manufactured. A suit and a clipboard make
+          no argument, but they let a stranger walk into an office and be treated
+          as though he belongs there. The graph has already named this trick twice
+          elsewhere: a garment and an object assign an authority that was never
+          earned, in the same way a black turtleneck dressed a founder as a
+          technology executive and in the same way a film crew licenses a visitor
+          to ask questions. Nobody in the room checks the credential. The form of
+          the credential is the credential.
+
+          The second half of the setup is refusal. The correspondent does not
+          laugh, does not explain, and does not soften the question. Flat affect,
+          a slight upward inflection at the end of a question, no visible reaction
+          to being mocked. The refusal is not rudeness; it is the experiment. A
+          performer who breaks gives the person opposite a way out of the scene,
+          and the silence is where the scene lives. It is held past the point
+          where a normal interview would move on, and the person who has to fill
+          it begins to explain himself.
+
+          What the explanation does is the finding. A minor official defends a
+          trivial grievance as though the grievance mattered, which is the
+          sentence every later work in this course reuses at a larger scale. It is
+          also the first place where the method's limit is visible. The persona
+          leaks in one documented direction: when the subject becomes genuinely
+          upset and the correspondent breaks to reassure them, the audience sees
+          the performer and the man in the same shot, and the comedy stops being
+          about the subject. The segment carries its own ethical boundary inside
+          four minutes of a sketch show.
+
+          A counterexample sits in the same period. On a national singing
+          competition the job was segment producer and writer, interviewing
+          contestants for reactions the programme would keep while cutting the
+          interviewer out. Same camera, same raw material, opposite edit. The CBC
+          slot keeps the correspondent in frame and makes the interview itself the
+          product. That decision, more than the outfit, is what makes the format
+          portable to a half-hour show with a premise of its own.
+        discussion:
+          - "Take one segment and mark the exact moment the official stops answering and starts defending. What does the edit do in the three seconds after that moment?"
+          - "The clipboard and the suit are called an unearned authority. Why do ordinary professionals accept that authority in a room where they outrank the person holding it?"
+          - "The persona breaks only when a subject is genuinely upset. Does that break make the segment more honest or does it protect the correspondent from the consequence of his own method?"
+      - id: "00-prequel-s2"
+        title: "Session 2: What the feature did with the assignment"
+        minutes: 90
+        readings: [love-and-cameras-in-america, morris, way-up-there, buyers-market, kelly-5-9]
+        lecture: |
+          In 2008 a Halifax producer asked a filmmaker who had made only shorts to
+          make a feature about the United States before the presidential election.
+          The film that came back runs 101 minutes, premiered at the Atlantic Film
+          Festival in September 2009, and stayed out of public circulation until it
+          was released on YouTube in November 2026. Read it as the moment an
+          assignment becomes cover.
+
+          The accepted brief is legible on screen. There is a road trip, there are
+          voters, and there is an election. What the film never announces is that
+          the interviews have stopped serving the subject. Conversations often
+          stray from the intended subject, and the film keeps the straying instead
+          of correcting the shoot. Because no scene admits the substitution, the
+          audience has to notice it, and noticing it is part of what the film is.
+
+          The sequence that carries the module is the mock election. Five people
+          are assembled: two play presidential candidates, two play campaign
+          managers, and one plays the voting public. Then the election runs.
+          Nothing about the exercise is hidden from the participants, and nothing
+          about it depends on a joke at their expense. It is a small working model
+          of the thing the filmmaker was sent to observe, built because the real
+          thing would not hold still. That is the later architecture at tabletop
+          size: when the world will not supply the conditions, the production
+          supplies them.
+
+          This is what the feature changes about the assignment, and it is more
+          than a change of running time. A ten-minute comedy made for about a
+          hundred dollars proves the filmmaker can work cheaply. A seventeen-minute
+          short about a man returning to Toronto to rescue a friend's comedy career
+          nobody asked him to rescue shows the same unrequested help the
+          correspondent dispenses. A six-minute film about an agent trying to close
+          a sale over a squatter shows a professional defending a dignity he is
+          losing. Each of those is a scene. The feature is an argument about who
+          may change the subject, and it is the first work here where the change is
+          the film rather than a joke inside it.
+
+          The record is unreliable in small ways and the module should say so. One
+          of the shorts is listed by an encyclopedia as directed by the filmmaker
+          while the film's own credits give the direction to someone else. Build no
+          argument on a credit. Build it on what the film does.
+
+          Chronology does the rest of the work. The feature predates everything
+          else in this graph, which is why the author arrives as a director before
+          he arrives as a performer. The suit and the clipboard survive intact into
+          prime-time television. The substitute electorate becomes an architectural
+          practice. The drift becomes a documented technique. Module 0 is the whole
+          course at a scale where nothing is at stake, and that is exactly why it
+          teaches fastest.
+        discussion:
+          - "The film accepts one assignment and delivers another. Who in the film had the standing to object to the second one, and when did they lose it?"
+          - "The mock election is five people and a set of roles. What does it let the film show that a street interview could not, and what does it make impossible to observe?"
+          - "The early shorts each show help that nobody asked for. Is the feature a longer version of that joke, or does it make a different claim about the person giving the help?"
+    assignment:
+      title: "Written work: the ninety seconds and the hundred and one minutes"
+      length_words: 900
+      prompt: |
+        Take one segment of the CBC consumer-advocate slot and one sequence from
+        the 2008 feature. Write an argument about what changes when the assignment
+        stops being a joke format and becomes a film, using the terms from this
+        module. Do not summarise the plots and do not retell the biography. The
+        reader should finish knowing something about the difference between the
+        two situations that a viewer of both would not have said on their own.
+
+        Describe one specific moment from each sequence rather than characterising
+        it in general, and keep the broadcast slot, the correspondent and the
+        filmmaker as three separate things.
+      criteria:
+        - "Names the part of the setup that produces the scene instead of crediting the correspondent's personality."
+        - "States what the feature changed about the assignment in a sentence a reader could disagree with."
+        - "Uses at least two readings from this module, cited by title."
+        - "Keeps the staged report and the unscripted reaction distinct, and says who authored each."
+        - "Makes no claim about a date, a credit or a number that the notes do not support."
 
   - id: "01-apprenticeship"
     title: "Module I: The Room Someone Else Owns"

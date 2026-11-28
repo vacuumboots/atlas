@@ -36,10 +36,10 @@ artifacts. Do not edit by hand; edit the checklist.
 | `important-things-demetri-martin` | thin | 6/3 | 393/500 | yes | no | words 393/500 |
 | `john-wilson` | thin | 2/3 | 164/500 | yes | no | sources 2/3, words 164/500 |
 | `lance-oppenheim` | thin | 3/3 | 179/500 | yes | no | words 179/500 |
-| `love-and-cameras-in-america` | thin | 2/3 | 258/600 | yes | no | sources 2/3, words 258/600, no session |
-| `nathan-fielder` | thin | 4/4 | 280/700 | yes | no | words 280/700 |
+| `love-and-cameras-in-america` | thin | 2/3 | 258/600 | yes | yes | sources 2/3, words 258/600 |
+| `nathan-fielder` | thin | 4/4 | 280/700 | yes | yes | words 280/700 |
 | `nathan-for-you` | covered | 4/4 | 862/700 | yes | yes |  |
-| `nathan-on-your-side` | thin | 2/3 | 196/500 | yes | no | sources 2/3, words 196/500 |
+| `nathan-on-your-side` | thin | 2/3 | 196/500 | yes | yes | sources 2/3, words 196/500 |
 | `ontological-layer-shift` | thin | 4/3 | 245/500 | yes | no | words 245/500 |
 | `premise-derailment` | thin | 3/3 | 196/500 | yes | yes | words 196/500 |
 | `surrogate-casting` | thin | 4/3 | 177/500 | yes | yes | words 177/500 |
@@ -47,7 +47,7 @@ artifacts. Do not edit by hand; edit the checklist.
 | `the-dropout` | thin | 4/3 | 183/600 | yes | no | words 183/600, no session |
 | `the-fielder-method` | thin | 3/3 | 174/600 | yes | yes | words 174/600 |
 | `the-rehearsal` | covered | 9/4 | 994/800 | yes | yes |  |
-| `this-hour-has-22-minutes` | thin | 3/3 | 205/500 | yes | no | words 205/500 |
+| `this-hour-has-22-minutes` | thin | 3/3 | 205/500 | yes | yes | words 205/500 |
 | `you-can-see-everything` | thin | 5/4 | 302/800 | yes | no | words 302/800, no session |
 
 ## Important (17/26 covered)
