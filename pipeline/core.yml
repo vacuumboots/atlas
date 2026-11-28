@@ -384,3 +384,45 @@
   tier: lineage
   requires: {sources: 2, note_words: 400, taught: false}
   why: "The first family filmed until the performance became the subject."
+
+- id: rehearsal-s01e01-orange-juice-no-pulp
+  title: "Orange Juice, No Pulp"
+  kind: work
+  tier: important
+  requires: {sources: 3, note_words: 900, taught: true}
+  why: "Two rehearsals run at once: Kor's confession and Fielder's acquisition of his trust. The episode that sets the vocabulary."
+
+- id: rehearsal-s01e02-scion
+  title: "Scion"
+  kind: work
+  tier: important
+  requires: {sources: 3, note_words: 900, taught: true}
+  why: "Angela rehearses eighteen years of parenthood. The first subject whose problem is not one conversation."
+
+- id: rehearsal-s01e03-gold-digger
+  title: "Gold Digger"
+  kind: work
+  tier: important
+  requires: {sources: 3, note_words: 900, taught: true}
+  why: "The grandson and the difficult conversation. First sign that a subject's own performance worries the production."
+
+- id: rehearsal-s01e04-the-fielder-method
+  title: "The Fielder Method"
+  kind: work
+  tier: important
+  requires: {sources: 3, note_words: 900, taught: true}
+  why: "The actors are trained in the method itself, which makes this the mechanism node wearing an episode's clothes."
+
+- id: rehearsal-s01e05-apocalypto
+  title: "Apocalypto"
+  kind: work
+  tier: important
+  requires: {sources: 3, note_words: 900, taught: true}
+  why: "The largest build of the season, and the point where the participants' reality stops being manageable."
+
+- id: rehearsal-s01e06-pretend-daddy
+  title: "Pretend Daddy"
+  kind: work
+  tier: important
+  requires: {sources: 3, note_words: 900, taught: true}
+  why: "The bill arrives. Written last because it only makes sense against the other five."

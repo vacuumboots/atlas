@@ -74,6 +74,7 @@ ALLOWED_ERAS = {
 #   uses_mechanism         work -> mechanism
 #   prefigures             work|mechanism -> work|mechanism
 #   featured_artifact      work|persona -> artifact
+#   part_of                work -> work (an episode belongs to a series)
 ALLOWED_PREDICATES = {
     "created_persona",
     "portrayed_by",
@@ -85,6 +86,7 @@ ALLOWED_PREDICATES = {
     "uses_mechanism",
     "prefigures",
     "featured_artifact",
+    "part_of",
 }
 
 WIKILINK_RE = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")

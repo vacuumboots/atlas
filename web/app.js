@@ -30,6 +30,7 @@ const PREDICATE_COLORS = {
   uses_mechanism: "#fabd2f",
   prefigures: "#d79921",
   featured_artifact: "#fe8019",
+  part_of: "#928374",
   mentions: "#7c6f64",
 };
 

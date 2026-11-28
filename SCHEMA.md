@@ -78,6 +78,7 @@ direction the sentence reads.
 | `uses_mechanism` | work -> mechanism | The Rehearsal uses surrogate casting |
 | `prefigures` | work or mechanism -> work or mechanism | Finding Frances prefigures You Can See Everything |
 | `featured_artifact` | work or persona -> artifact | The Rehearsal features the chest laptop harness |
+| `part_of` | work -> work | An episode belongs to its series |
 
 `mentions` is not authorable. It is generated from `[[wikilinks]]` in the body so
 prose links show up as dashed secondary edges, and the UI can toggle them off.
