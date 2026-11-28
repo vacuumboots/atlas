@@ -259,3 +259,80 @@
     The closing module is a viewing order, so it needs to be argued rather than
     asserted. One session on order as an argument, one on what each step removes, plus
     the written work that makes the sequence defensible.
+
+# Deepening targets: the note exists but the coverage checklist says it is thin.
+# The target is pipeline/core.yml's `requires` block for that id, not a vibe.
+
+- id: deepen-finding-frances
+  priority: 1
+  kind: deepen
+  target: finding-frances
+  title: "Deepen Finding Frances"
+  strategy: deepen
+  why: >
+    The hinge of the filmography, at 247 words with 2 sources. The checklist asks for
+    700 and 4. Everything in the course points at this node and it currently cannot
+    carry the weight.
+
+- id: deepen-the-rehearsal
+  priority: 1
+  kind: deepen
+  target: the-rehearsal
+  title: "Deepen The Rehearsal"
+  strategy: deepen
+  why: >
+    227 words for the most important series in the graph. Needs the season structure,
+    the replicas, the actor-training method and the airline sequence (Pilot Sully)
+    treated as evidence rather than mentioned.
+
+- id: deepen-elizabeth-holmes
+  kind: deepen
+  target: elizabeth-holmes
+  title: "Deepen Elizabeth Holmes"
+  strategy: deepen
+  why: >
+    The ethical centre of the other register at 249 words with 3 sources. The persona
+    evidence (voice, costume, the disputed quotation) needs room to be presented as
+    contested evidence rather than summary.
+
+- id: deepen-nathan-for-you
+  kind: deepen
+  target: nathan-for-you
+  title: "Deepen Nathan for You"
+  strategy: deepen
+  why: >
+    229 words for the consent machine. Needs the rule structure, the escalation logic
+    and the finale's change of unit, each with a specific example.
+
+- id: deepen-amanda-seyfried
+  kind: deepen
+  target: amanda-seyfried
+  title: "Deepen Amanda Seyfried"
+  strategy: deepen
+  why: >
+    200 words for the person who performs the central doubling twice in four years.
+    The checklist asks for 700 and a session; the casting chain is the argument.
+
+- id: deepen-chest-laptop-harness
+  kind: deepen
+  target: chest-laptop-harness
+  title: "Deepen the chest laptop harness"
+  strategy: deepen
+  why: >
+    242 words, 2 sources, and it is the single prop the whole ethics argument rests on.
+    Needs the photographs, what the screen shows, and what the room can and cannot see.
+
+- id: airport-terminal-replica
+  priority: 2
+  title: "The airport terminal replica"
+  type: artifact
+  era: streaming-synthesis
+  year_start: 2025
+  strategy: decomposition
+  why: >
+    Season two's escalation, missing entirely. Without this node the airline sequence
+    cannot be taught: the set is the argument, and the course keeps referring to a
+    1:1 replica the graph does not contain.
+  leads:
+    - "coverage of The Rehearsal season two production design"
+    - "interviews about building the terminal"

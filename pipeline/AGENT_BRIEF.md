@@ -68,6 +68,24 @@ Repo: `~/Git/fielder`. Read `SCHEMA.md` and `course/README.md` before writing.
 Green gate or no commit. If a check is wrong rather than the note, fix the check in
 the same change and say so in the report.
 
+## Deepening work
+
+The coverage report will tell you which notes are thin. `kind: deepen` means: take an
+existing note from 150 to 250 words up to the checklist bar, without adding a node.
+
+- Read `pipeline/core.yml` for the item's `requires` block. That is the target:
+  source count and body length, not a vibe.
+- Research properly. The point of deepening is to replace a summary with evidence, so
+  expect to add two or three sources and to cut at least one sentence that cannot be
+  supported.
+- Keep the existing structure unless it is wrong. Deepening is not a rewrite of the
+  argument; it is the addition of the specific, checkable detail that makes the
+  argument worth reading.
+- Add sections only when they earn their keep: a chronology, a production detail, a
+  disagreement between sources, a single scene described precisely.
+- Stay inside the scope rule. A deeper note is not a credits dump.
+- Run `scripts/coverage.py` afterwards and quote the new numbers in your report.
+
 ## Lesson work
 
 A second kind of target: `kind: lesson` means writing one module's teaching

@@ -1,0 +1,386 @@
+# The core checklist.
+#
+# Every item the course is supposed to cover, with the depth it needs. The coverage
+# script reports what exists, what is thin, and what is missing, so "have we covered
+# this" is a measurement rather than a feeling.
+#
+# tiers
+#   core       the course does not work without it
+#   important  a serious course should have it
+#   lineage    the influences that make the argument legible
+#
+# requires
+#   sources     distinct cited URLs in the note
+#   note_words  words in the note body, frontmatter excluded
+#   taught      appears as a reading in at least one module
+#   session     appears in a session's readings, not only a module list
+
+- id: finding-frances
+  title: "Finding Frances"
+  kind: work
+  tier: core
+  requires: {sources: 4, note_words: 700, taught: true, session: true}
+  why: >
+    The hinge of the whole filmography: a business-comedy series ends by hiring an
+    actor to replay a real man's memories. If one node gets a deep read, it is this.
+
+- id: the-rehearsal
+  title: "The Rehearsal"
+  kind: work
+  tier: core
+  requires: {sources: 4, note_words: 800, taught: true, session: true}
+  why: >
+    The total-simulation stage. Needs the seasonal split taught, including the airline
+    sequence (Pilot Sully) as its own session rather than a paragraph.
+
+- id: nathan-for-you
+  title: "Nathan for You"
+  kind: work
+  tier: core
+  requires: {sources: 4, note_words: 700, taught: true, session: true}
+  why: "The consent machine that every later work modifies."
+
+- id: you-can-see-everything
+  title: "You Can See Everything"
+  kind: work
+  tier: core
+  requires: {sources: 4, note_words: 800, taught: true, session: true}
+  why: "The synthesis, and the only text where both registers share a frame."
+
+- id: the-curse
+  title: "The Curse"
+  kind: work
+  tier: core
+  requires: {sources: 3, note_words: 600, taught: true, session: true}
+  why: "The fiction that states the thesis the documentaries cannot."
+
+- id: how-to-with-john-wilson
+  title: "How To with John Wilson"
+  kind: work
+  tier: core
+  requires: {sources: 3, note_words: 600, taught: true}
+  why: "The zero-control control group for the whole course."
+
+- id: love-and-cameras-in-america
+  title: "Love and Cameras in America"
+  kind: work
+  tier: core
+  requires: {sources: 3, note_words: 600, taught: true, session: true}
+  why: "The ur-text: premise abandoned for entanglement, in 2008."
+
+- id: this-hour-has-22-minutes
+  title: "This Hour Has 22 Minutes"
+  kind: broadcast-segment
+  tier: core
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "Where the persona is invented, at ninety seconds a time."
+
+- id: important-things-demetri-martin
+  title: "Important Things with Demetri Martin"
+  kind: work
+  tier: core
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "The apprenticeship, and the only subordinate position in the graph."
+
+- id: the-dropout
+  title: "The Dropout"
+  kind: work
+  tier: core
+  requires: {sources: 3, note_words: 600, taught: true, session: true}
+  why: "The first doubling: an actor playing a founder playing a character."
+
+- id: nathan-fielder
+  title: "Nathan Fielder"
+  kind: person
+  tier: core
+  requires: {sources: 4, note_words: 700, taught: true}
+  why: "The author. The node everything else is measured against."
+
+- id: elizabeth-holmes
+  title: "Elizabeth Holmes"
+  kind: person
+  tier: core
+  requires: {sources: 4, note_words: 800, taught: true, session: true}
+  why: "The other register. Needs the persona evidence treated as evidence."
+
+- id: amanda-seyfried
+  title: "Amanda Seyfried"
+  kind: person
+  tier: core
+  requires: {sources: 4, note_words: 700, taught: true, session: true}
+  why: "Two performances of one person, four years apart, in different registers."
+
+- id: emma-stone
+  title: "Emma Stone"
+  kind: person
+  tier: core
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "The bridge that makes the 2026 casting chain possible."
+
+- id: benny-safdie
+  title: "Benny Safdie"
+  kind: person
+  tier: core
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "Co-creator of the one work written by somebody other than its subject."
+
+- id: lance-oppenheim
+  title: "Lance Oppenheim"
+  kind: person
+  tier: core
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "The observational half of the 2026 film."
+
+- id: john-wilson
+  title: "John Wilson"
+  kind: person
+  tier: core
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "The filmmaker whose method is the opposite of the method under study."
+
+- id: christopher-abbott
+  title: "Christopher Abbott"
+  kind: person
+  tier: core
+  requires: {sources: 3, note_words: 400, taught: true}
+  why: "The second surrogate in the 2026 film."
+
+- id: billy-evans
+  title: "Billy Evans"
+  kind: person
+  tier: core
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "Access, licensing and the domestic frame the film inherits."
+
+- id: character-nathan
+  title: "Character Nathan"
+  kind: persona
+  tier: core
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "The performance that makes the ethics legible. Collapsing it into the man is the common error."
+
+- id: nathan-on-your-side
+  title: "Nathan on Your Side"
+  kind: persona
+  tier: core
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "The original costume, before the budget existed."
+
+- id: asher-siegel
+  title: "Asher Siegel"
+  kind: persona
+  tier: core
+  requires: {sources: 3, note_words: 500, taught: true, session: true}
+  why: "The fictional mirror. A separate node from the man playing him, deliberately."
+
+- id: deep-voice-elizabeth
+  title: "Deep-Voice Elizabeth"
+  kind: persona
+  tier: core
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "The built voice, and the disputed evidence about it."
+
+- id: dropout-holmes
+  title: "Dropout Holmes"
+  kind: persona
+  tier: core
+  requires: {sources: 3, note_words: 400, taught: true}
+  why: "The adaptation's version, which is a third entity again."
+
+- id: the-fielder-method
+  title: "The Fielder Method"
+  kind: mechanism
+  tier: core
+  requires: {sources: 3, note_words: 600, taught: true, session: true}
+  why: "The procedure the course is organised around."
+
+- id: surrogate-casting
+  title: "Surrogate casting"
+  kind: mechanism
+  tier: core
+  requires: {sources: 3, note_words: 500, taught: true, session: true}
+  why: "How a person becomes a role, and the ethics that follow."
+
+- id: premise-derailment
+  title: "Premise derailment"
+  kind: mechanism
+  tier: core
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "Abandoning the brief as a finding rather than a failure."
+
+- id: ontological-layer-shift
+  title: "Ontological layer shift"
+  kind: mechanism
+  tier: core
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "The mechanism that makes this a graph rather than a filmography."
+
+- id: black-turtleneck
+  title: "The black turtleneck"
+  kind: artifact
+  tier: core
+  requires: {sources: 2, note_words: 400, taught: true}
+  why: "The costume as an argument about borrowed authority."
+
+- id: chest-laptop-harness
+  title: "The chest laptop harness"
+  kind: artifact
+  tier: core
+  requires: {sources: 3, note_words: 500, taught: true, session: true}
+  why: "Preparation worn on the body, visible to the audience and not the room."
+
+- id: five-factor-script-app
+  title: "The five-factor script app"
+  kind: artifact
+  tier: core
+  requires: {sources: 2, note_words: 400, taught: true}
+  why: "A distribution system built to protect a performance style."
+
+- id: alligator-lounge-replica
+  title: "The Alligator Lounge replica"
+  kind: artifact
+  tier: core
+  requires: {sources: 3, note_words: 500, taught: true, session: true}
+  why: "What '1:1 replica' actually refers to. Missing from the graph today."
+
+- id: airport-terminal-replica
+  title: "The airport terminal replica"
+  kind: artifact
+  tier: core
+  requires: {sources: 3, note_words: 500, taught: true, session: true}
+  why: >
+    Season two's escalation. The set is the argument, and the course has no node for
+    it, so the airline sequence currently cannot be taught properly.
+
+- id: michael-koman
+  title: "Michael Koman"
+  kind: person
+  tier: important
+  requires: {sources: 3, note_words: 400, taught: true}
+  why: "Co-creator of the series and an executive producer on How To. Named in prose, absent from the graph."
+
+- id: carrie-kemper
+  title: "Carrie Kemper"
+  kind: person
+  tier: important
+  requires: {sources: 3, note_words: 400, taught: true}
+  why: "Co-writer of The Curse. The graph currently credits the writing to one person."
+
+- id: some-kind-of-heaven
+  title: "Some Kind of Heaven"
+  kind: work
+  tier: important
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "The film that brought the two directors together."
+
+- id: spermworld
+  title: "Spermworld"
+  kind: work
+  tier: important
+  requires: {sources: 2, note_words: 400, taught: false}
+  why: "Oppenheim's other access documentary, and a useful contrast in consent."
+
+- id: primetime
+  title: "Primetime"
+  kind: work
+  tier: important
+  requires: {sources: 2, note_words: 400, taught: false}
+  why: "Oppenheim's most recent work; keeps the collaborator's side current."
+
+- id: inventing-anna
+  title: "Inventing Anna"
+  kind: work
+  tier: important
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "The lateral case: another streamer dramatising a female fraudster in 2022."
+
+- id: wecrashed
+  title: "WeCrashed"
+  kind: work
+  tier: important
+  requires: {sources: 2, note_words: 400, taught: false}
+  why: "The same year, the same genre, a different founder. Comparison material."
+
+- id: bad-blood
+  title: "Bad Blood"
+  kind: work
+  tier: important
+  requires: {sources: 2, note_words: 400, taught: false}
+  why: "The reporting that made the Theranos story legible before any dramatisation."
+
+- id: the-inventor
+  title: "The Inventor: Out for Blood in Silicon Valley"
+  kind: work
+  tier: important
+  requires: {sources: 2, note_words: 400, taught: false}
+  why: "The documentary that sits between the reporting and the dramas."
+
+- id: f-for-fake
+  title: "F for Fake"
+  kind: work
+  tier: lineage
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "A documentary about a forger that becomes a film about its own making."
+
+- id: symbiopsychotaxiplasm
+  title: "Symbiopsychotaxiplasm: Take One"
+  kind: work
+  tier: lineage
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "A crew filming a crew, with the mutiny left in the film."
+
+- id: the-act-of-killing
+  title: "The Act of Killing"
+  kind: work
+  tier: lineage
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "Reenactment as confession. The strongest precedent for the 2026 film."
+
+- id: close-up
+  title: "Close-Up"
+  kind: work
+  tier: lineage
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "A real person playing himself in a reconstruction of his own deception."
+
+- id: candid-camera
+  title: "Candid Camera"
+  kind: work
+  tier: lineage
+  requires: {sources: 2, note_words: 400, taught: false}
+  why: "The format that invented the consent problem this course studies."
+
+- id: borat
+  title: "Borat"
+  kind: work
+  tier: lineage
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "The most commercially successful version of the same ethical bet."
+
+- id: the-joe-schmo-show
+  title: "The Joe Schmo Show"
+  kind: work
+  tier: lineage
+  requires: {sources: 2, note_words: 400, taught: false}
+  why: "A real person surrounded by actors, twenty years before The Rehearsal."
+
+- id: the-truman-show
+  title: "The Truman Show"
+  kind: work
+  tier: lineage
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "The fiction everyone reaches for. Worth teaching precisely because it is a fiction."
+
+- id: synecdoche-new-york
+  title: "Synecdoche, New York"
+  kind: work
+  tier: lineage
+  requires: {sources: 3, note_words: 500, taught: true}
+  why: "The replica swallowing its author, told as fiction a decade early."
+
+- id: an-american-family
+  title: "An American Family"
+  kind: work
+  tier: lineage
+  requires: {sources: 2, note_words: 400, taught: false}
+  why: "The first family filmed until the performance became the subject."

@@ -214,6 +214,26 @@ function sessionsBlock(module) {
                 session.readings.map((reading) => reading.title).join(", "),
             ])
           : null,
+        session.readings.length
+          ? el(
+              "button",
+              {
+                class: "link-btn session-map",
+                type: "button",
+                onclick: () => {
+                  // A session is the unit of study, so it gets its own map focus
+                  // rather than borrowing the module's.
+                  window.atlas.applyModule({
+                    years: module.years,
+                    types: module.types,
+                    readings: session.readings.map((reading) => reading.id),
+                  });
+                  setMode("map");
+                },
+              },
+              ["Show this session on the map"]
+            )
+          : null,
         el("div", { class: "course-prose", html: session.lecture_html }),
         session.discussion.length
           ? el("div", { class: "session-block" }, [

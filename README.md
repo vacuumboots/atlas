@@ -62,7 +62,15 @@ scripts/check_sources.py  fetches every cited URL; dead citation fails the gate
 A run is: claim a target, open every page you intend to cite, write the note, wire the
 reciprocal edges, then `pipeline.py validate`. The gate is the compiler under
 `--strict` (schema, folder/type, edges, two-way provenance), the course compiler, the
-source fetcher, and the artifact tests. Nothing merges on a red gate.
+source fetcher, the coverage report, and the artifact tests. Nothing merges on a red
+gate.
+
+`pipeline/core.yml` is the checklist: every item the course must cover, with the depth
+it needs (sources, note length, taught, taught in a session). `scripts/coverage.py`
+measures the vault and the course against it and writes `COVERAGE.md`. It is advisory
+by default because it started at zero covered, and a gate that is red from day one gets
+ignored. Today it says 0 covered, 31 thin, 21 missing, which is the honest state of a
+graph built as seeds rather than essays.
 
 `leads` in the backlog are where to start looking, never citations. The fetcher exists
 because the characteristic failure of an agent writing a bibliography is a confident,

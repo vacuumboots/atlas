@@ -38,9 +38,13 @@ def load_backlog() -> list[dict]:
         for key in ("id", "title", "why"):
             if not item.get(key):
                 raise SystemExit(f"{BACKLOG}: {item.get('id', '?')} is missing '{key}'")
-        if item.get("kind") == "lesson":
+        kind = item.get("kind")
+        if kind == "lesson":
             if not item.get("module"):
                 raise SystemExit(f"{BACKLOG}: lesson '{item['id']}' needs a 'module'")
+        elif kind == "deepen":
+            if not item.get("target"):
+                raise SystemExit(f"{BACKLOG}: deepen '{item['id']}' needs a 'target'")
         else:
             for key in ("type", "era", "strategy"):
                 if not item.get(key):
@@ -99,7 +103,16 @@ def cmd_next(args: argparse.Namespace) -> int:
     backlog = load_backlog()
     state = load_state()["targets"]
     existing = node_ids()
-    order = {"gap": 0, "decomposition": 1, "crew-bridge": 2, "lineage": 3, "lesson": 4}
+    # Deepening first: the coverage report says the notes, not the lessons, are the
+    # bottleneck. A lesson written on a 200-word note teaches a summary.
+    order = {
+        "deepen": 0,
+        "gap": 1,
+        "decomposition": 2,
+        "crew-bridge": 3,
+        "lineage": 4,
+        "lesson": 5,
+    }
     candidates = [
         item
         for item in backlog
@@ -109,7 +122,13 @@ def cmd_next(args: argparse.Namespace) -> int:
     if not candidates:
         print("backlog empty: every target is claimed, done, or already in the graph")
         return 1
-    candidates.sort(key=lambda item: (order.get(item["strategy"], 9), item["id"]))
+    candidates.sort(
+        key=lambda item: (
+            order.get(item["strategy"], 9),
+            int(item.get("priority") or 99),
+            item["id"],
+        )
+    )
     target = candidates[0]
     if args.claim:
         state[target["id"]] = {
@@ -173,6 +192,9 @@ def cmd_validate(args: argparse.Namespace) -> int:
         ("graph", [sys.executable, "scripts/build_graph.py", "--strict"]),
         ("course", [sys.executable, "scripts/build_course.py"]),
         ("sources", [sys.executable, "scripts/check_sources.py"] + (["--refresh"] if args.refresh else [])),
+        # Advisory: the checklist starts red, and a gate that is red from day one
+        # gets ignored. It reports, it does not block.
+        ("coverage", [sys.executable, "scripts/coverage.py"]),
         ("tests", [sys.executable, "-m", "unittest", "discover", "-s", "tests"]),
     ]
     results = [(label, run(label, cmd)) for label, cmd in checks]
