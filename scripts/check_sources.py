@@ -28,6 +28,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -51,6 +52,7 @@ BLOCKING_HOSTS = (
     "ft.com",
     "economist.com",
     "wikipedia.org",
+    "forbes.com",
 )
 
 
@@ -88,16 +90,14 @@ def save_cache(cache: dict) -> None:
 
 
 def fetch(url: str, timeout: int, attempts: int = 3) -> dict:
-    request = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": UA,
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-            "Accept-Language": "en-CA,en;q=0.9",
-        },
-    )
+    headers = {
+        "User-Agent": UA,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-CA,en;q=0.9",
+    }
     started = time.time()
     for attempt in range(attempts):
+        request = urllib.request.Request(url, headers=headers)
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 body = response.read(4096)
@@ -115,6 +115,19 @@ def fetch(url: str, timeout: int, attempts: int = 3) -> dict:
             # it blocked rather than dead: a throttled source still exists.
             if error.code == 429 and attempt < attempts - 1:
                 time.sleep(2 * (attempt + 1))
+                continue
+            # urllib follows 301, 302, 303 and 307 but raises on 308, which some
+            # hosts use for a trailing-slash canonical. Follow it once rather than
+            # calling a live page dead.
+            location = error.headers.get("Location") if error.headers else None
+            if error.code in (301, 302, 307, 308) and location and attempt < attempts - 1:
+                url = urllib.parse.urljoin(url, location)
+                continue
+            # A 308 with no usable Location, or one that points at the URL we just
+            # asked for, means the host wants a trailing slash and will not tell a
+            # non-browser client where. Ask once with the slash before calling it dead.
+            if error.code == 308 and attempt < attempts - 1 and not location:
+                url = url.rstrip("/") + "/"
                 continue
             kind = "blocked" if error.code in (401, 403, 429) and blocking else "dead"
             if error.code == 429:

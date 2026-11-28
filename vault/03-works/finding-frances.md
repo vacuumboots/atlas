@@ -28,7 +28,8 @@ sources:
 "Finding Frances" is the eighth episode of season four of [[nathan-for-you]] and
 the 32nd overall, aired on Comedy Central on November 9, 2017, and running 84
 minutes ([Wikipedia](https://en.wikipedia.org/wiki/Finding_Frances)). Fielder
-directed it and wrote it with Leo Allen, Carrie Kemper, Michael Koman, Adam
+directed it and wrote it with Leo Allen, [[carrie-kemper|Carrie Kemper]], Michael
+Koman, Adam
 Locke-Norton and Eric Notarnicola
 ([Wikipedia](https://en.wikipedia.org/wiki/Finding_Frances)). In it
 [[nathan-fielder]] helps Bill Heath, a 78-year-old recurring guest who first

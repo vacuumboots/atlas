@@ -25,9 +25,10 @@ and the camera in their own living room is doing the same thing to them
 
 The series is fiction, but it is the only place in the graph where the documentary
 ethics are stated as an accusation rather than implied. It is also the first thing
-here co-created by somebody else, with [[benny-safdie]] writing it alongside Fielder
-and Carrie Kemper
-([Wikipedia](https://en.wikipedia.org/wiki/Nathan_Fielder)).
+here co-created by somebody else: [[benny-safdie]] created it with Fielder, and
+[[carrie-kemper]] is the third name on the writing credit
+([Wikipedia](https://en.wikipedia.org/wiki/The_Curse_%28American_TV_series%29);
+[Wikipedia](https://en.wikipedia.org/wiki/Nathan_Fielder)).
 
 ## Structural mechanics
 

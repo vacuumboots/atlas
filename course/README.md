@@ -1,6 +1,6 @@
 # The course
 
-<!-- facts:module_count -->12<!-- /facts --> modules, <!-- facts:reading_count -->57<!-- /facts --> readings, one node graph. The lesson content lives in
+<!-- facts:module_count -->12<!-- /facts --> modules, <!-- facts:reading_count -->58<!-- /facts --> readings, one node graph. The lesson content lives in
 `syllabus.yml`; everything else about it is derived.
 
 ## Why it is data and not a page
@@ -90,7 +90,7 @@ must equal the number of readings in the module.
 The build prints counts, not opinions:
 
 <!-- facts:build_line -->```
-Compiled 12 modules, 57 readings (36 distinct) -> dist/course.json
+Compiled 12 modules, 58 readings (37 distinct) -> dist/course.json
 ```<!-- /facts -->
 
 ## What is deliberately absent

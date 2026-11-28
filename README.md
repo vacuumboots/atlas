@@ -32,9 +32,9 @@ One note per entity, filed by type, 2003 to 2026:
 **The map** is for following a thread: click a node, read its note, jump along an
 edge.
 
-<!-- facts:scale -->36 notes, 36 nodes, 103 typed edges, 146 wikilink mentions, 6 node types, 12 predicates.<!-- /facts -->
+<!-- facts:scale -->40 notes, 40 nodes, 112 typed edges, 162 wikilink mentions, 6 node types, 12 predicates.<!-- /facts -->
 
-**The course** (`#course`) is for being taught: <!-- facts:module_count -->12<!-- /facts --> modules and <!-- facts:reading_count -->57<!-- /facts -->
+**The course** (`#course`) is for being taught: <!-- facts:module_count -->12<!-- /facts --> modules and <!-- facts:reading_count -->58<!-- /facts -->
 readings, arranged as an argument rather than a release calendar. Each module sets the
 map's year window and type filter and lights only its own readings, so switching
 between reading and looking is one click.
@@ -71,7 +71,7 @@ gate.
 it needs (sources, note length, taught, taught in a session). `scripts/coverage.py`
 measures the vault and the course against it and writes `COVERAGE.md`. It is advisory
 by default because it started at zero covered, and a gate that is red from day one gets
-ignored. Today it says <!-- facts:coverage -->9 covered, 25 thin, 24 missing of 58 core-checklist items<!-- /facts -->, which is the honest state of a
+ignored. Today it says <!-- facts:coverage -->10 covered, 28 thin, 20 missing of 58 core-checklist items<!-- /facts -->, which is the honest state of a
 graph built as seeds rather than essays.
 
 `leads` in the backlog are where to start looking, never citations. The fetcher exists
