@@ -18,6 +18,7 @@ WORKS = ROOT / "vault" / "03-works"
 # Works in the vault that are deliberately not rows in the ledger, with the reason.
 EXEMPT = {
     "the-dropout": "not a Fielder credit; in the vault because the course argues with it",
+    "inventing-anna": "not a Fielder credit; the lateral comparison the course reads against The Dropout",
     "finding-frances": "the Nathan for You finale, listed under its parent",
     "smokers-allowed": "a Nathan for You segment, listed under its parent",
     "f-for-fake": "not a Fielder credit; lineage text the course reads against",
