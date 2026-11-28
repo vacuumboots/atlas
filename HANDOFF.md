@@ -63,8 +63,19 @@ runs the tests, compiles both artifacts, and deploys to `/srv/returnspace/atlas`
 
 ## Course layer
 
-`course/syllabus.yml` holds seven modules and a seven-question assessment.
-`scripts/build_course.py` resolves every reading against `graph.json` and asserts every
-answer against a real edge, emitting `dist/course.json`. `course/README.md` documents
-the format. The UI's Course mode lives in `web/course.js` + `web/course.css`, and talks
-to the map only through `window.atlas` in `app.js`.
+`course/syllabus.yml` holds seven modules and twenty-five readings.
+`scripts/build_course.py` resolves every reading against `graph.json` and emits
+`dist/course.json`. `course/README.md` documents the format. The UI's Course mode lives
+in `web/course.js` + `web/course.css`, and talks to the map only through `window.atlas`
+in `app.js`.
+
+## Content pipeline
+
+`pipeline/backlog.yml` is the queue of missing nodes; `pipeline/AGENT_BRIEF.md` is the
+contract an agent follows; `pipeline/state.json` records claims and outcomes.
+`scripts/pipeline.py` owns claim/release/validate and `scripts/check_sources.py` fetches
+every citation in the vault, failing the gate on a dead URL. The gate is: graph strict,
+course compile, source check, tests. An agent that skips it cannot ship.
+
+To run a pass: `.venv/bin/python scripts/pipeline.py next`, hand the JSON target to a
+Hermes subagent with the brief, then `validate` after it reports.

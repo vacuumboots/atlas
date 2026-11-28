@@ -1,0 +1,10 @@
+{
+  "targets": {
+    "important-things-demetri-martin": {
+      "agent": "hermes-subagent",
+      "note": "vault/03-works/important-things-demetri-martin.md",
+      "status": "done",
+      "updated": "2026-11-28T00:11:40+00:00"
+    }
+  }
+}

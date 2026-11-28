@@ -5,3 +5,6 @@ __pycache__/
 .DS_Store
 .obsidian/workspace*
 .obsidian/cache
+
+# source-check cache: local, regenerable
+.cache/

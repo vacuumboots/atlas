@@ -1,0 +1,147 @@
+# The work queue.
+#
+# One entry per node that should exist and does not. An agent claims one, researches
+# it, writes the note to schema, and validates before committing. `leads` are places
+# to start looking, never citations: the agent must open and cite its own sources.
+#
+# Strategies, in priority order:
+#   gap          something missing from a thin stretch of the timeline
+#   decomposition  split an existing note where it shifts ontological layer
+#   crew-bridge  follow a collaborator into the next project
+#   lineage      connect backward to an ancestor or sideways to a sibling text
+
+- id: important-things-demetri-martin
+  title: "Important Things with Demetri Martin"
+  type: work
+  era: canadian-prequel
+  year_start: 2011
+  strategy: gap
+  why: >
+    The graph jumps from CBC 2009 to Comedy Central 2013 with nothing in between.
+    Fielder wrote and appeared on this show in the same period, which is the missing
+    link between the CBC correspondent and Nathan for You.
+  leads:
+    - "Wikipedia: Important Things with Demetri Martin"
+    - "Comedy Central press pages for the 2011 season"
+
+- id: jon-benjamin-has-a-van
+  title: "Jon Benjamin Has a Van"
+  type: work
+  era: canadian-prequel
+  year_start: 2011
+  strategy: gap
+  why: >
+    Fielder wrote and appeared on it, and Nathan for You was greenlit after this show
+    was cancelled. That makes it the direct predecessor, not trivia.
+  leads:
+    - "Wikipedia: Jon Benjamin Has a Van"
+    - "contemporary coverage of the cancellation"
+
+- id: michael-koman
+  title: "Michael Koman"
+  type: person
+  era: comedy-central
+  year_start: 2013
+  strategy: crew-bridge
+  why: >
+    Co-creator of Nathan for You and an executive producer of How To with John Wilson.
+    He is the only major collaborator in the graph without a node, and both existing
+    notes name him in prose.
+  leads:
+    - "Wikipedia: Michael Koman"
+    - "Nathan for You credits"
+
+- id: carrie-kemper
+  title: "Carrie Kemper"
+  type: person
+  era: a24-meta
+  year_start: 2022
+  strategy: crew-bridge
+  why: >
+    Co-writer of The Curse and a writer on The Rehearsal. The graph credits the shows
+    to Fielder alone, which is inaccurate about how they were written.
+  leads:
+    - "Wikipedia: The Curse (American TV series) writing credits"
+    - "The Rehearsal writing credits"
+
+- id: some-kind-of-heaven
+  title: "Some Kind of Heaven"
+  type: work
+  era: streaming-synthesis
+  year_start: 2020
+  strategy: lineage
+  why: >
+    Oppenheim's 2020 documentary is the reason the Holmes project exists: he emailed
+    Fielder after learning Fielder had seen it. The graph names it only in prose.
+  leads:
+    - "Wikipedia: Some Kind of Heaven"
+    - "contemporary reviews (Sundance 2020)"
+
+- id: f-for-fake
+  title: "F for Fake"
+  type: work
+  era: canadian-prequel
+  year_start: 1973
+  strategy: lineage
+  why: >
+    The ancestor text for everything here: a documentary about a forger that becomes a
+    film about its own making. Connecting backward gives the graph its lineage instead
+    of treating 2008 as year zero.
+  leads:
+    - "Wikipedia: F for Fake"
+    - "Criterion essay on the film"
+
+- id: symbiopsychotaxiplasm
+  title: "Symbiopsychotaxiplasm: Take One"
+  type: work
+  era: canadian-prequel
+  year_start: 1968
+  strategy: lineage
+  why: >
+    A film crew filming a film crew, with the crew's own mutiny in the finished film.
+    The closest structural ancestor to the layer shifts this graph is about.
+  leads:
+    - "Wikipedia: Symbiopsychotaxiplasm"
+    - "repertory coverage of the 2005 restoration"
+
+- id: inventing-anna
+  title: "Inventing Anna"
+  type: work
+  era: streaming-synthesis
+  year_start: 2022
+  strategy: lineage
+  why: >
+    The lateral case: another streamer dramatising a female fraudster in the same year
+    as The Dropout. Useful as a comparison, not a cousin.
+  leads:
+    - "Wikipedia: Inventing Anna"
+    - "Netflix press material"
+
+- id: smokers-allowed
+  title: "Smokers Allowed"
+  type: work
+  era: comedy-central
+  year_start: 2015
+  strategy: decomposition
+  why: >
+    The Nathan for You episode where a bar stages a play of its own customers. It is the
+    clearest single-episode rehearsal experiment before The Rehearsal, and the episode
+    format is the one exception the scope rule allows: a structurally load-bearing
+    episode can be a work.
+  leads:
+    - "Wikipedia: list of Nathan for You episodes"
+    - "contemporary write-ups of the episode"
+
+- id: alligator-lounge-replica
+  title: "The Alligator Lounge Replica"
+  type: artifact
+  era: streaming-synthesis
+  year_start: 2022
+  strategy: decomposition
+  why: >
+    A set built to be indistinguishable from a real bar, then used to rehearse in. It
+    sits next to the chest harness as an apparatus that changes what a person can do in
+    front of a camera, and it is what the phrase "1:1 replica" actually refers to.
+  leads:
+    - "coverage of The Rehearsal set construction"
+    - "interviews with the production designer"

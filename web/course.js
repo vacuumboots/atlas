@@ -115,23 +115,11 @@ function buildRail() {
     rail.append(button);
   }
 
-  rail.append(
-    el(
-      "button",
-      {
-        class: "rail-item rail-exam",
-        type: "button",
-        onclick: () => showExam(),
-      },
-      [`Final assessment (${courseState.data.exam.questions.length})`]
-    )
-  );
-
   const meta = courseState.data.meta;
   rail.append(
     el("p", { class: "rail-meta" }, [
       `${meta.module_count} modules · ${meta.reading_count} readings · ` +
-        `${meta.question_count} questions, ${meta.asserted_answers} checked against the graph`,
+        `${meta.distinct_reading_count} distinct notes`,
     ])
   );
 }
@@ -278,8 +266,7 @@ function showOverview() {
         el("p", {}, [
           "The lessons are YAML, the readings are Obsidian notes, and the map is a " +
             "compiled JSON graph. The build resolves every node id in this syllabus " +
-            "against the graph, and every exam answer is asserted against a real edge " +
-            "or node type, so a lesson cannot outlive its evidence.",
+            "against the graph, so a lesson cannot outlive its evidence.",
         ]),
       ]),
     ])
@@ -310,129 +297,12 @@ function showModule(moduleId) {
   history.replaceState(null, "", `#course=${moduleId}`);
 }
 
-function showExam() {
-  markActive(null);
-  const exam = courseState.data.exam;
-  const main = document.getElementById("course-main");
-  main.innerHTML = "";
-
-  const score = el("p", { class: "exam-score", "aria-live": "polite" }, [""]);
-  const list = el("ol", { class: "question-list" });
-
-  const updateScore = () => {
-    const answered = exam.questions.filter((q) => courseState.answers.has(q.id));
-    const correct = exam.questions.filter((q) => courseState.answers.get(q.id) === q.answer);
-    score.textContent = answered.length
-      ? `${correct.length} of ${answered.length} answered correctly` +
-        (answered.length === exam.questions.length ? ", complete" : "")
-      : `${exam.questions.length} questions, not started`;
-  };
-
-  for (const question of exam.questions) {
-    const chosen = courseState.answers.get(question.id);
-    const options = el("div", { class: "option-list", role: "group" });
-
-    const feedback = el("div", { class: "rationale" });
-    const renderFeedback = () => {
-      const answer = courseState.answers.get(question.id);
-      if (!answer) {
-        feedback.innerHTML = "";
-        feedback.classList.remove("visible");
-        return;
-      }
-      const right = answer === question.answer;
-      feedback.className = `rationale visible ${right ? "correct" : "wrong"}`;
-      feedback.innerHTML =
-        `<p class="rationale-head">${right ? "Correct" : "Not quite"}</p>` +
-        question.rationale_html;
-    };
-
-    for (const option of question.options) {
-      const button = el(
-        "button",
-        {
-          class: "option-btn",
-          type: "button",
-          "data-option": option.id,
-          "aria-pressed": String(chosen === option.id),
-          onclick: () => {
-            courseState.answers.set(question.id, option.id);
-            saveProgress();
-            options.querySelectorAll(".option-btn").forEach((btn) => {
-              const isChosen = btn.dataset.option === option.id;
-              btn.setAttribute("aria-pressed", String(isChosen));
-              btn.classList.toggle("chosen", isChosen);
-              btn.classList.toggle("is-correct", isChosen && option.id === question.answer);
-              btn.classList.toggle("is-wrong", isChosen && option.id !== question.answer);
-              if (!isChosen) {
-                btn.classList.toggle("reveal-correct", option.id === question.answer);
-              }
-            });
-            renderFeedback();
-            updateScore();
-          },
-        },
-        [
-          el("span", { class: "option-title" }, [option.title]),
-          el("span", { class: "option-type" }, [option.type.replace("-", " ")]),
-        ]
-      );
-      if (chosen === option.id) {
-        button.classList.add("chosen");
-        button.classList.toggle("is-correct", option.id === question.answer);
-        button.classList.toggle("is-wrong", option.id !== question.answer);
-      } else if (chosen) {
-        button.classList.toggle("reveal-correct", option.id === question.answer);
-      }
-      options.append(button);
-    }
-
-    renderFeedback();
-    list.append(
-      el("li", { class: "question" }, [
-        el("p", { class: "question-prompt" }, [question.prompt]),
-        options,
-        feedback,
-      ])
-    );
-  }
-
-  updateScore();
-  main.append(
-    el("article", { class: "course-article" }, [
-      el("p", { class: "course-code" }, ["Assessment"]),
-      el("h1", {}, [exam.title]),
-      el("div", { class: "course-prose", html: exam.instructions_html }),
-      score,
-      list,
-      el("div", { class: "course-actions" }, [
-        el(
-          "button",
-          {
-            class: "btn-secondary",
-            type: "button",
-            onclick: () => {
-              courseState.answers.clear();
-              saveProgress();
-              showExam();
-            },
-          },
-          ["Start over"]
-        ),
-      ]),
-    ])
-  );
-  main.scrollTop = 0;
-  history.replaceState(null, "", "#course=exam");
-}
-
 function routeFromHash() {
   const match = window.location.hash.match(/^#course(?:=(.+))?$/);
   if (!match) return; // #node=… belongs to the map; app.js handles it.
   setMode("course");
   const target = match[1];
-  if (target === "exam") showExam();
-  else if (target && courseState.data.modules.some((m) => m.id === target)) {
+  if (target && courseState.data.modules.some((m) => m.id === target)) {
     showModule(target);
   } else {
     showOverview();

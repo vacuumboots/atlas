@@ -30,25 +30,50 @@ Thirty entities across five types, 2003 to 2026:
 ## Two ways in
 
 **The map** is for following a thread: click a node, read its note, jump along an
-edge. Thirty nodes, 85 typed edges, six node types, eleven predicates.
+edge. Thirty-one nodes, 87 typed edges, six node types, eleven predicates.
 
-**The course** (`#course`) is for being taught: seven modules, twenty-five readings,
-and a final assessment. Each module sets the map's year window and type filter and
-lights only its own readings, so switching between reading and looking is one click.
+**The course** (`#course`) is for being taught: seven modules and twenty-five
+readings. Each module sets the map's year window and type filter and lights only its
+own readings, so switching between reading and looking is one click.
 
 The course is not a separate write-up. It is YAML compiled against the graph: every
-reading is a node id that must resolve, and every exam answer is asserted against a
-real edge or node type. If the vault changes underneath a lesson, the build fails
-instead of teaching something the evidence no longer supports.
+reading is a node id that must resolve, so a lesson cannot outlive its evidence. There
+is no quiz. Reading a map is the exercise; adding an assessed one would have meant
+inventing a second, weaker dataset to grade against.
+
+## How content is added
+
+The graph is grown by agents, not by hand, against a queue and a gate:
+
+```
+pipeline/backlog.yml   one target per missing node: type, era, strategy, why, leads
+pipeline/AGENT_BRIEF.md  what an agent must do: research rules, schema, writing rules
+pipeline/state.json    who claimed what, and how it ended
+scripts/pipeline.py    status | next | claim | release | validate
+scripts/check_sources.py  fetches every cited URL; dead citation fails the gate
+```
+
+A run is: claim a target, open every page you intend to cite, write the note, wire the
+reciprocal edges, then `pipeline.py validate`. The gate is the compiler under
+`--strict` (schema, folder/type, edges, two-way provenance), the course compiler, the
+source fetcher, and the artifact tests. Nothing merges on a red gate.
+
+`leads` in the backlog are where to start looking, never citations. The fetcher exists
+because the characteristic failure of an agent writing a bibliography is a confident,
+well-formed, entirely fictional URL, and no amount of prose quality catches it.
 
 ## How it is built
 
 ```
-vault/          30 Obsidian notes, YAML frontmatter, sources per note
-course/         syllabus.yml: modules, readings, exam; compiled, never hand-rendered
+vault/          31 Obsidian notes, YAML frontmatter, sources per note
+course/         syllabus.yml: modules, readings; compiled, never hand-rendered
+pipeline/       backlog.yml, AGENT_BRIEF.md, state.json: agent work queue
 scripts/
   build_graph.py   parse → validate → resolve edges → render markdown → graph.json
-  build_course.py  resolve readings → assert answers → course.json
+  build_course.py  resolve readings → course.json
+  bundle.py        content-hash asset URLs into dist/
+  pipeline.py      claim / release / validate
+  check_sources.py fetch every citation, fail on dead URLs
 web/            index.html, app.js (map), course.js (lessons), CSS, vendored d3
 tests/          invariants asserted against the emitted artifacts
 dist/           graph.json + course.json + the static bundle; never committed

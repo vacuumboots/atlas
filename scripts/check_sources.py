@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Fetch every cited URL and report what actually answers.
+
+The compiler can prove a note cites what it lists. Only the network can prove the
+citation exists. This is the check that stops an agent from writing a confident,
+well-formed, entirely fictional source list.
+
+    python scripts/check_sources.py                 # everything in vault/
+    python scripts/check_sources.py --only vault/03-works/foo.md
+    python scripts/check_sources.py --refresh       # ignore the cache
+    python scripts/check_sources.py --json
+
+Classification:
+  ok       a 2xx answered
+  blocked  401/403/429 from a host that filters non-browser clients (still real)
+  dead     anything else, including DNS failure, 404, 410, and 5xx
+
+Exit code is 1 when anything is dead, so it can gate a pipeline run.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+VAULT = ROOT / "vault"
+CACHE = ROOT / ".cache" / "sources.json"
+
+URL_RE = re.compile(r"https?://[^\s\)\]\"'<>]+")
+UA = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+# Hosts that answer a headless client with 403 while serving browsers normally.
+BLOCKING_HOSTS = (
+    "theguardian.com",
+    "nytimes.com",
+    "wsj.com",
+    "ft.com",
+    "economist.com",
+    "wikipedia.org",
+)
+
+
+def normalise(url: str) -> str:
+    return url.strip().rstrip("/").rstrip(".,;:")
+
+
+def note_urls(path: Path) -> set[str]:
+    text = path.read_text(encoding="utf-8")
+    return {normalise(m.group(0)) for m in URL_RE.finditer(text)}
+
+
+def collect(only: list[Path] | None) -> dict[str, set[str]]:
+    """url -> set of notes that cite it."""
+    sources: dict[str, set[str]] = {}
+    paths = only or sorted(VAULT.rglob("*.md"))
+    for path in paths:
+        for url in note_urls(path):
+            sources.setdefault(url, set()).add(str(path.relative_to(ROOT)))
+    return sources
+
+
+def load_cache() -> dict:
+    if CACHE.exists():
+        try:
+            return json.loads(CACHE.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            return {}
+    return {}
+
+
+def save_cache(cache: dict) -> None:
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    CACHE.write_text(json.dumps(cache, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def fetch(url: str, timeout: int, attempts: int = 3) -> dict:
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": UA,
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-CA,en;q=0.9",
+        },
+    )
+    started = time.time()
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                body = response.read(4096)
+                return {
+                    "status": response.status,
+                    "kind": "ok",
+                    "final_url": response.geturl(),
+                    "bytes": len(body),
+                    "ms": int((time.time() - started) * 1000),
+                }
+        except urllib.error.HTTPError as error:
+            host = url.split("/")[2].lower()
+            blocking = any(host.endswith(known) for known in BLOCKING_HOSTS)
+            # 429 is a rate limit, not an obituary. Retry, and if it persists call
+            # it blocked rather than dead: a throttled source still exists.
+            if error.code == 429 and attempt < attempts - 1:
+                time.sleep(2 * (attempt + 1))
+                continue
+            kind = "blocked" if error.code in (401, 403, 429) and blocking else "dead"
+            if error.code == 429:
+                kind = "blocked"
+            return {
+                "status": error.code,
+                "kind": kind,
+                "final_url": url,
+                "bytes": 0,
+                "ms": int((time.time() - started) * 1000),
+            }
+        except (urllib.error.URLError, TimeoutError, OSError) as error:
+            if attempt < attempts - 1:
+                time.sleep(1 + attempt)
+                continue
+            return {
+                "status": None,
+                "kind": "dead",
+                "final_url": url,
+                "error": str(error)[:160],
+                "ms": int((time.time() - started) * 1000),
+            }
+    raise AssertionError("unreachable")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", nargs="*", type=Path, help="specific note files")
+    parser.add_argument("--refresh", action="store_true", help="ignore cached results")
+    parser.add_argument("--max-age", type=int, default=168, help="cache age in hours")
+    parser.add_argument("--timeout", type=int, default=20)
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args()
+
+    only = [p if p.is_absolute() else ROOT / p for p in args.only] if args.only else None
+    cited = collect(only)
+    cache = load_cache()
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=args.max_age)
+
+    results = {}
+    for url in sorted(cited):
+        cached = cache.get(url)
+        fresh = False
+        if cached and not args.refresh:
+            try:
+                checked = datetime.fromisoformat(cached["checked_at"])
+                fresh = checked > cutoff
+            except (KeyError, ValueError):
+                fresh = False
+        if fresh:
+            results[url] = cached
+            continue
+        result = fetch(url, args.timeout)
+        result["checked_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        cache[url] = result
+        results[url] = result
+
+    save_cache(cache)
+
+    dead = [url for url, result in results.items() if result["kind"] == "dead"]
+    blocked = [url for url, result in results.items() if result["kind"] == "blocked"]
+
+    if args.json:
+        print(
+            json.dumps(
+                {
+                    "checked": len(results),
+                    "ok": len(results) - len(dead) - len(blocked),
+                    "blocked": len(blocked),
+                    "dead": len(dead),
+                    "results": {url: results[url] for url in sorted(results)},
+                },
+                indent=2,
+            )
+        )
+    else:
+        for url in sorted(results):
+            result = results[url]
+            label = {"ok": "ok     ", "blocked": "blocked", "dead": "DEAD   "}[result["kind"]]
+            status = result.get("status") or "err"
+            notes = ", ".join(sorted(cited[url]))
+            print(f"{label} {status:>4} {url}")
+            if args.only:
+                print(f"         cited by {notes}")
+            elif result["kind"] == "dead":
+                print(f"         cited by {notes}")
+        print(
+            f"\n{len(results)} URLs: {len(results) - len(dead) - len(blocked)} ok, "
+            f"{len(blocked)} blocked by bot filtering, {len(dead)} dead"
+        )
+
+    if dead:
+        print("\nDead citations must be replaced or the claim cut.", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

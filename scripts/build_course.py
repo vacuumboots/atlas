@@ -132,73 +132,6 @@ def main() -> int:
             }
         )
 
-    exam_raw = course.get("exam") or {}
-    questions: list[dict[str, Any]] = []
-    asserted = 0
-
-    for raw in exam_raw.get("questions") or []:
-        qid = raw.get("id") or "<unnamed>"
-        where = f"exam {qid}"
-        options = raw.get("options") or []
-        answer = raw.get("answer")
-
-        if len(options) < 2:
-            errors.append(f"{where}: needs at least two options")
-        for node_id in options:
-            resolve(node_id, where)
-        if answer not in options:
-            errors.append(f"{where}: answer '{answer}' is not one of its options")
-
-        assert_edge = raw.get("assert_edge")
-        if assert_edge:
-            triple = (
-                assert_edge.get("source"),
-                assert_edge.get("predicate"),
-                assert_edge.get("target"),
-            )
-            if triple not in edges:
-                errors.append(
-                    f"{where}: answer key claims edge "
-                    f"{triple[0]} --{triple[1]}--> {triple[2]}, which the graph does not contain"
-                )
-            asserted += 1
-
-        assert_type = raw.get("assert_type")
-        if assert_type:
-            node = by_id.get(assert_type.get("node"))
-            if node is None:
-                errors.append(f"{where}: assert_type names an unknown node")
-            elif node["type"] != assert_type.get("type"):
-                errors.append(
-                    f"{where}: assert_type expects '{assert_type.get('type')}' "
-                    f"but the node is '{node['type']}'"
-                )
-            asserted += 1
-
-        if not assert_edge and not assert_type:
-            warnings.append(f"{where}: answer is not asserted against the graph")
-
-        questions.append(
-            {
-                "id": qid,
-                "prompt": raw.get("prompt", ""),
-                "options": [
-                    {
-                        "id": node_id,
-                        "title": (by_id.get(node_id) or {}).get("title", node_id),
-                        "type": (by_id.get(node_id) or {}).get("type", ""),
-                        "correct": node_id == answer,
-                    }
-                    for node_id in options
-                ],
-                "answer": answer,
-                "rationale_html": render(raw["rationale"]) if raw.get("rationale") else "",
-            }
-        )
-
-    if not questions:
-        errors.append("exam: no questions defined")
-
     payload_core = {
         "course": {
             "code": course.get("code", ""),
@@ -207,11 +140,6 @@ def main() -> int:
             "abstract_html": render(course.get("abstract") or ""),
         },
         "modules": modules,
-        "exam": {
-            "title": exam_raw.get("title", "Final assessment"),
-            "instructions_html": render(exam_raw.get("instructions") or ""),
-            "questions": questions,
-        },
     }
 
     digest = hashlib.sha256(
@@ -224,8 +152,6 @@ def main() -> int:
         "module_count": len(modules),
         "reading_count": sum(len(m["readings"]) for m in modules),
         "distinct_reading_count": len(reading_ids),
-        "question_count": len(questions),
-        "asserted_answers": asserted,
     }
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -242,8 +168,7 @@ def main() -> int:
 
     print(
         f"Compiled {len(modules)} modules, {payload['meta']['reading_count']} readings "
-        f"({len(reading_ids)} distinct), {len(questions)} questions "
-        f"({asserted} asserted against the graph) -> {OUT.relative_to(ROOT)}"
+        f"({len(reading_ids)} distinct) -> {OUT.relative_to(ROOT)}"
     )
     return 0
 

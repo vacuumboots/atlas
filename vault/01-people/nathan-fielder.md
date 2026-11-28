@@ -10,7 +10,7 @@ edges:
   created_persona: [nathan-on-your-side, character-nathan, asher-siegel]
   directed_or_created: [love-and-cameras-in-america, nathan-for-you, the-rehearsal, the-curse, you-can-see-everything]
   produced: [how-to-with-john-wilson]
-  appeared_in: [this-hour-has-22-minutes, love-and-cameras-in-america, nathan-for-you, the-rehearsal, the-curse, you-can-see-everything]
+  appeared_in: [this-hour-has-22-minutes, important-things-demetri-martin, love-and-cameras-in-america, nathan-for-you, the-rehearsal, the-curse, you-can-see-everything]
 sources:
   - https://en.wikipedia.org/wiki/Nathan_Fielder
   - https://en.wikipedia.org/wiki/Nathan_for_You

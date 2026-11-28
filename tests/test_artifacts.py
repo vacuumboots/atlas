@@ -120,33 +120,6 @@ class CourseArtifact(unittest.TestCase):
                 with self.subTest(module=module["id"], reading=reading["id"]):
                     self.assertIn(reading["id"], self.ids)
 
-    def test_every_exam_option_exists(self) -> None:
-        for question in self.course["exam"]["questions"]:
-            for option in question["options"]:
-                with self.subTest(question=question["id"], option=option["id"]):
-                    self.assertIn(option["id"], self.ids)
-
-    def test_exactly_one_correct_option(self) -> None:
-        for question in self.course["exam"]["questions"]:
-            with self.subTest(question=question["id"]):
-                correct = [o for o in question["options"] if o["correct"]]
-                self.assertEqual(len(correct), 1)
-
-    def test_answers_match_the_graph(self) -> None:
-        # The point of the course layer: an answer key is only valid while the
-        # graph still says what the answer claims.
-        for question in self.course["exam"]["questions"]:
-            with self.subTest(question=question["id"]):
-                answer = question["answer"]
-                self.assertIn(answer, self.ids)
-                self.assertTrue(
-                    any(edge[0] == answer or edge[2] == answer for edge in self.edges)
-                    or any(
-                        option["id"] == answer for option in question["options"]
-                    ),
-                    f"{question['id']}: answer is unattached to the graph",
-                )
-
     def test_module_windows_are_ordered(self) -> None:
         for module in self.course["modules"]:
             with self.subTest(module=module["id"]):

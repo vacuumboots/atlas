@@ -102,10 +102,38 @@ answered "where do I start". It now ships as a seven-module course.
 5. CI runs the suite before the build and `cmp`s both manifests to prove the rebuild
    is byte-identical.
 
-**Acceptance met:** 7 modules, 25 readings (23 distinct), 7 questions with 7 answers
-asserted against real edges; every module opens on the map with the right year window
-and exactly its readings lit; no text leaks (`null`, `undefined`) in any module; 390px
-layout has zero horizontal overflow and 72px tap targets.
+**Acceptance met:** 7 modules, 25 readings (23 distinct); every module opens on the map
+with the right year window and exactly its readings lit; no text leaks (`null`,
+`undefined`) in any module; 390px layout has zero horizontal overflow and 72px tap
+targets.
+
+**Cut after review:** the seven-question final assessment. A quiz on top of a map
+invents a second dataset (options, correct answers, rationales) and grades the reader
+against the graph rather than letting the graph be the argument. The compiled answer
+key was the best-engineered part of the layer and the least necessary, so the whole
+assessment came out and the space went to content instead.
+
+## Phase 3b: The agentic content pipeline
+
+**Closed 2026-11-27.** The scaling advice in the source spec is not a feature list, it
+is an ops model: decompose atomically, ingest mechanically, expand along bridges. That
+is agent work, so the repo now carries the rails an agent runs against.
+
+1. `pipeline/backlog.yml` is the queue: ten targets, each with a type, era, strategy
+   (gap, decomposition, crew-bridge, lineage), a reason, and leads. Leads are places to
+   start looking, never citations.
+2. `pipeline/AGENT_BRIEF.md` is the contract: open every page you cite, two independent
+   sources, inline citation per factual sentence, cut rather than hedge, no invented
+   leads.
+3. `scripts/pipeline.py` owns the bookkeeping (`status`, `next`, `claim`, `release`) and
+   the gate (`validate`), so an agent cannot grade its own work.
+4. `scripts/check_sources.py` fetches every citation in the vault, caches results for a
+   week, retries 429s, and fails the gate on a dead URL. It exists because the
+   characteristic agent failure here is a well-formed, confident, fictional source.
+5. The first target was run end to end by a Hermes subagent against this brief.
+
+**Acceptance:** a target can be claimed, written, validated and released by an agent
+with no human editing, and the gate is the only thing that decides whether it ships.
 
 ## Phase 4: Grow the graph
 
