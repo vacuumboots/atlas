@@ -101,8 +101,9 @@ CI rebuilds each artifact and `cmp`s it to prove the bytes are identical. `--str
 turns every provenance warning into a failure. `python -m unittest discover -s tests`
 checks the invariants the artifacts promise: edge endpoints, unique ids, two sources
 per note, sources actually cited in the rendered HTML, every reading resolving to a
-node, every module's type filter covering its own readings, the teaching bar for any
-module that claims sessions, and stable hashes across rebuilds. The authoritative list
+node, every core checklist item taught and every other node reachable from a reading,
+every module's type filter covering its own readings, the teaching bar for any module
+that claims sessions, and stable hashes across rebuilds. The authoritative list
 is `tests/test_artifacts.py`; this paragraph is a summary of it, not a substitute.
 
 Numbers in these documents are not hand-maintained either. Every count above lives in

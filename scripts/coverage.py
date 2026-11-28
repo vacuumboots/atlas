@@ -18,6 +18,7 @@ import argparse
 import json
 import re
 import sys
+from collections import deque
 from pathlib import Path
 
 import yaml
@@ -32,6 +33,13 @@ REPORT = ROOT / "COVERAGE.md"
 FRONTMATTER = re.compile(r"\A---\n.*?\n---\n", re.S)
 TIER_ORDER = {"core": 0, "important": 1, "lineage": 2}
 
+# How far a node may sit from the nearest module reading and still count as
+# teachable. A course is a path through the graph, so a node one click from a
+# reading is part of the course; a node nobody can reach by clicking is not
+# taught no matter how good its note is. Unlisted nodes get the loosest bar.
+TIER_REACH = {"core": 0, "important": 1, "lineage": 3}
+DEFAULT_REACH = 3
+
 
 def note_words(node_id: str) -> int | None:
     for path in VAULT.rglob(f"{node_id}.md"):
@@ -41,11 +49,12 @@ def note_words(node_id: str) -> int | None:
     return None
 
 
-def measure() -> tuple[list[dict], dict[str, int]]:
-    """Return the coverage rows and the status counts.
+def measure() -> tuple[list[dict], dict[str, int], dict, dict]:
+    """Return the coverage rows, the status counts, and the loaded artifacts.
 
     Split out of main() so scripts/docs_facts.py can quote the same numbers the
-    report prints, instead of recounting them and disagreeing later.
+    report prints, instead of recounting them and disagreeing later. The graph and
+    course come back too, so teaching_stats() can run over the same parse.
     """
     for path in (CORE, GRAPH, COURSE):
         if not path.exists():
@@ -118,7 +127,59 @@ def measure() -> tuple[list[dict], dict[str, int]]:
     for row in rows:
         counts[row["status"]] += 1
 
-    return rows, counts
+    return rows, counts, graph, course
+
+
+def teaching_stats(rows: list[dict], graph: dict, course: dict) -> dict:
+    """Measure teachability: what is read in a module, and what is merely near one.
+
+    The old invariant was "every node is a reading", which is true while the vault
+    is smaller than a semester and false the moment someone adds a node the course
+    has no room for. The invariant that scales is tiered: a core item must be a
+    reading, an important one may be a click away, and anything else has to be
+    reachable at all. Distances are undirected hop counts over the typed edge set,
+    because a reader can follow an edge in either direction.
+    """
+    node_ids = {node["id"] for node in graph["nodes"]}
+    taught = {
+        reading["id"] for module in course["modules"] for reading in module["readings"]
+    } & node_ids
+
+    adjacency: dict[str, set[str]] = {}
+    for edge in graph["edges"]:
+        adjacency.setdefault(edge["source"], set()).add(edge["target"])
+        adjacency.setdefault(edge["target"], set()).add(edge["source"])
+
+    distance = {node_id: 0 for node_id in taught}
+    queue = deque(taught)
+    while queue:
+        current = queue.popleft()
+        for neighbour in adjacency.get(current, ()):
+            if neighbour in distance:
+                continue
+            distance[neighbour] = distance[current] + 1
+            queue.append(neighbour)
+
+    tier_of = {row["id"]: row["tier"] for row in rows}
+    unreachable = sorted(node_ids - set(distance))
+    too_far = []
+    for node_id in sorted(node_ids):
+        tier = tier_of.get(node_id)
+        limit = TIER_REACH[tier] if tier in TIER_REACH else DEFAULT_REACH
+        hops = distance.get(node_id)
+        if hops is None:
+            too_far.append({"id": node_id, "tier": tier, "hops": None, "limit": limit})
+        elif hops > limit:
+            too_far.append({"id": node_id, "tier": tier, "hops": hops, "limit": limit})
+
+    return {
+        "nodes": len(node_ids),
+        "taught": len(taught),
+        "unlisted": sorted(node_ids - set(tier_of)),
+        "unreachable": unreachable,
+        "too_far": too_far,
+        "furthest_hops": max(distance.values(), default=0),
+    }
 
 
 def main() -> int:
@@ -127,10 +188,12 @@ def main() -> int:
     args = parser.parse_args()
 
     try:
-        rows, counts = measure()
+        rows, counts, graph, course = measure()
     except FileNotFoundError as error:
         print(error, file=sys.stderr)
         return 2
+
+    teaching = teaching_stats(rows, graph, course)
 
     lines = [
         "# Coverage",
@@ -141,7 +204,37 @@ def main() -> int:
         f"{counts['covered']} covered, {counts['thin']} thin, {counts['missing']} missing "
         f"of {len(rows)} core-checklist items.",
         "",
+        "## Teaching",
+        "",
+        f"{teaching['taught']} of {teaching['nodes']} nodes are readings in a module. "
+        "A core item must be one; an important item may be one click away; anything "
+        "else has to be reachable at all. Hop counts are undirected over the typed edges.",
+        "",
     ]
+    if teaching["unlisted"]:
+        lines.append(
+            f"- Not on the checklist ({len(teaching['unlisted'])}): "
+            + ", ".join(f"`{node_id}`" for node_id in teaching["unlisted"])
+        )
+    if teaching["unreachable"]:
+        lines.append(
+            f"- Unreachable from any reading ({len(teaching['unreachable'])}): "
+            + ", ".join(f"`{node_id}`" for node_id in teaching["unreachable"])
+        )
+    if teaching["too_far"]:
+        lines.append("- Outside its tier's reach:")
+        for item in teaching["too_far"]:
+            hops = "unreachable" if item["hops"] is None else f"{item['hops']} hops"
+            lines.append(
+                f"  - `{item['id']}` ({item['tier'] or 'unlisted'}): "
+                f"{hops}, limit {item['limit']}"
+            )
+    if not (teaching["unreachable"] or teaching["too_far"]):
+        lines.append(
+            f"- Every node can be reached from a reading; the furthest is "
+            f"{teaching['furthest_hops']} hop(s) away."
+        )
+    lines.append("")
     for tier in ("core", "important", "lineage"):
         tier_rows = [row for row in rows if row["tier"] == tier]
         if not tier_rows:
@@ -173,6 +266,16 @@ def main() -> int:
         f"{counts['covered']} covered, {counts['thin']} thin, {counts['missing']} missing "
         f"of {len(rows)} -> {REPORT.relative_to(ROOT)}"
     )
+    print(
+        f"{teaching['taught']}/{teaching['nodes']} nodes taught; furthest "
+        f"{teaching['furthest_hops']} hop(s) from a reading"
+    )
+    for item in teaching["too_far"]:
+        hops = "unreachable" if item["hops"] is None else f"{item['hops']} hops"
+        print(
+            f"  reach     {item['tier'] or 'unlisted':9} {item['id']:32} "
+            f"{hops}, limit {item['limit']}"
+        )
     for row in rows:
         if row["status"] != "covered":
             print(f"  {row['status']:8} {row['tier']:9} {row['id']:32} {', '.join(row['failures'])}")

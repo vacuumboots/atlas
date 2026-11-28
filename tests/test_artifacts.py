@@ -29,6 +29,23 @@ def build() -> None:
     subprocess.run([PYTHON, "scripts/build_course.py"], cwd=ROOT, check=True)
 
 
+def teaching_stats() -> dict:
+    """Run the coverage measurement over the current artifacts.
+
+    The local scripts/ directory is prepended for the import because a module
+    called `coverage` collides with the PyPI package of the same name, and the
+    local one has to win.
+    """
+    scripts = str(ROOT / "scripts")
+    sys.path.insert(0, scripts)
+    try:
+        import coverage as coverage_script  # noqa: PLC0415  # type: ignore[import-not-found]
+    finally:
+        sys.path.pop(0)
+    rows, _, graph, course = coverage_script.measure()
+    return coverage_script.teaching_stats(rows, graph, course)
+
+
 class GraphArtifact(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
@@ -133,13 +150,22 @@ class CourseArtifact(unittest.TestCase):
                         f"does not filter for that type",
                     )
 
-    def test_every_node_is_taught(self) -> None:
-        taught = {
-            reading["id"]
-            for module in self.course["modules"]
-            for reading in module["readings"]
-        }
-        self.assertEqual(sorted(self.ids - taught), [], "nodes no module reads")
+    def test_core_items_are_taught_and_the_rest_are_reachable(self) -> None:
+        # "Every node is taught" holds only while the vault is smaller than a
+        # semester, so the assertion that survives growth is tiered: a core item
+        # is a reading, an important one may be one click away, and everything
+        # else must be reachable from a reading at all. A note nobody can click
+        # to is not taught, however good it is.
+        stats = teaching_stats()
+        self.assertGreater(stats["taught"], 0, "no node is a reading")
+        self.assertEqual(stats["unreachable"], [], "nodes no reader can reach")
+        offenders = [
+            f"{item['id']} ({item['tier'] or 'unlisted'}): "
+            + ("unreachable" if item["hops"] is None else f"{item['hops']} hop(s)")
+            + f", limit {item['limit']}"
+            for item in stats["too_far"]
+        ]
+        self.assertEqual(offenders, [], "nodes beyond their tier's reach of a reading")
 
     def test_authored_modules_meet_the_teaching_bar(self) -> None:
         # An "authored" module is one with sessions. If it claims to be taught,

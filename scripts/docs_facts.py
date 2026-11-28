@@ -63,15 +63,29 @@ def collect() -> dict[str, str]:
 
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
-        import coverage  # noqa: PLC0415  (local script, imported for one call)
+        import coverage  # noqa: PLC0415  (local script, imported for two calls)
     finally:
         sys.path.pop(0)
-    rows, counts = coverage.measure()
+    rows, counts, _, _ = coverage.measure()
+    teaching = coverage.teaching_stats(rows, graph, course)
 
     notes = len(list(VAULT.rglob("*.md")))
     modules = cmeta["module_count"]
     year_min = gmeta["year_min"]
     year_max = gmeta["year_max"]
+
+    if teaching["unreachable"]:
+        teaching_line = (
+            f"{teaching['taught']} of {teaching['nodes']} nodes are taught and "
+            f"{len(teaching['unreachable'])} cannot be reached from a reading"
+        )
+    elif teaching["taught"] == teaching["nodes"]:
+        teaching_line = f"{teaching['nodes']} of {teaching['nodes']} nodes are taught"
+    else:
+        teaching_line = (
+            f"{teaching['taught']} of {teaching['nodes']} nodes are taught; the "
+            f"furthest sits {teaching['furthest_hops']} hops from a reading"
+        )
 
     facts = {
         "note_count": str(notes),
@@ -105,6 +119,7 @@ def collect() -> dict[str, str]:
             f"{counts['covered']} covered, {counts['thin']} thin, "
             f"{counts['missing']} missing of {len(rows)} core-checklist items"
         ),
+        "teaching_coverage": teaching_line,
         "build_line": (
             "```\n"
             f"Compiled {modules} modules, {cmeta['reading_count']} readings "

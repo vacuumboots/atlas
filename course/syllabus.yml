@@ -13,9 +13,10 @@ subtitle: "The Holmes, Seyfried and Fielder extended universe, 2006 to 2026"
 abstract: >
   A single case study in three registers: a founder who built a public character,
   an actor who played that character three times, and a documentarian whose method
-  is to make other people perform. Twelve modules, fifty-two readings, and one map
-  that every reading opens onto. Every node in the graph is taught somewhere in
-  here; the build fails if one falls out of the syllabus.
+  is to make other people perform. A sequence of modules and one map that every
+  reading opens onto. Every core checklist item is taught somewhere in here and
+  every other node is reachable from a reading; the build fails if either stops
+  being true.
 
 modules:
   - id: "00-prequel"

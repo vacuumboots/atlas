@@ -27,9 +27,9 @@ target, delivering locally (failures still reach chat).
 - `vault/` holds <!-- facts:note_count -->32<!-- /facts --> notes, all edges resolving, compiled without errors or warnings.
 - `dist/graph.json` builds in about 0.2 seconds: <!-- facts:node_count -->32<!-- /facts --> nodes,
   <!-- facts:typed_edges -->90<!-- /facts --> typed edges, <!-- facts:mention_edges -->126<!-- /facts --> wikilink mentions.
-- **The course has <!-- facts:module_count -->12<!-- /facts --> modules** (<!-- facts:reading_count -->53<!-- /facts --> readings, every node taught,
-  <!-- facts:authored_count -->1<!-- /facts --> with full session notes) and a compiled coverage checklist of
-  <!-- facts:core_items -->52<!-- /facts --> items.
+- **The course has <!-- facts:module_count -->12<!-- /facts --> modules** and <!-- facts:reading_count -->53<!-- /facts --> readings,
+  <!-- facts:authored_count -->1<!-- /facts --> of them taught with full session notes. <!-- facts:teaching_coverage -->32 of 32 nodes are taught<!-- /facts -->,
+  against a coverage checklist of <!-- facts:core_items -->52<!-- /facts --> items (`COVERAGE.md`).
 - The explorer renders in headless Chrome at 1280x687 and 390x844 with zero page
   overflow, zero label overlaps over four consecutive loads, and a working
   inspector, search, year scrubber, type filters and prose-mention toggle. The

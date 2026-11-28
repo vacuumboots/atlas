@@ -5,6 +5,12 @@ artifacts. Do not edit by hand; edit the checklist.
 
 3 covered, 29 thin, 20 missing of 52 core-checklist items.
 
+## Teaching
+
+32 of 32 nodes are readings in a module. A core item must be one; an important item may be one click away; anything else has to be reachable at all. Hop counts are undirected over the typed edges.
+
+- Every node can be reached from a reading; the furthest is 0 hop(s) away.
+
 ## Core (3/33 covered)
 
 | item | status | sources | words | taught | session | gap |
