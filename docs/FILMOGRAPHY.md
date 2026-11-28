@@ -67,7 +67,9 @@ museum section of the course depends on; and the four season one episode notes
 (`rehearsal-s01e01-orange-juice-no-pulp` through `rehearsal-s01e04-the-fielder-method`) belong
 to `the-rehearsal` by `part_of`.
 
-Three works in the vault are not Fielder credits and are here because the course argues with
+Four works in the vault are not Fielder credits and are here because the course argues with
 them: `the-dropout` (the Holmes drama, which Seyfried and Holmes are read against),
-`inventing-anna` (the Netflix doubling the course sets beside it), and `some-kind-of-heaven`
-(Oppenheim's 2020 documentary, the film that first brought the two directors into contact).
+`inventing-anna` (the Netflix doubling the course sets beside it), `some-kind-of-heaven`
+(Oppenheim's 2020 documentary, the film that first brought the two directors into contact),
+and `symbiopsychotaxiplasm` (Greaves's 1968 film, the earliest case of the layer shift the
+method module is built on).

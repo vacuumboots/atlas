@@ -23,6 +23,7 @@ EXEMPT = {
     "smokers-allowed": "a Nathan for You segment, listed under its parent",
     "f-for-fake": "not a Fielder credit; lineage text the course reads against",
     "some-kind-of-heaven": "not a Fielder credit; Oppenheim's documentary that brought the two directors together",
+    "symbiopsychotaxiplasm": "not a Fielder credit; the 1968 lineage film the method module reads against",
 }
 
 # Episodes are listed under their series, so the exemption is a pattern rather than a

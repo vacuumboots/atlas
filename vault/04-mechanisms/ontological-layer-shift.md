@@ -10,6 +10,7 @@ sources:
   - https://en.wikipedia.org/wiki/You_Can_See_Everything
   - https://en.wikipedia.org/wiki/The_Rehearsal_%28TV_series%29
   - https://en.wikipedia.org/wiki/The_Curse_%28American_TV_series%29
+  - https://www.criterion.com/current/posts/460-symbiopsychotaxiplasm-still-no-answers
 ---
 
 ## Definition
@@ -31,6 +32,10 @@ becomes a character who is then played by an actor who is then interviewed as he
   footage; then Seyfried as Holmes in scenes that were never filmed; then Holmes in
   prison responding to the series Seyfried made about her
   ([Wikipedia](https://en.wikipedia.org/wiki/You_Can_See_Everything)).
+- [[symbiopsychotaxiplasm]]: the earliest case in this graph. A crew told to film
+  itself argues on camera about whether its director knows what he is doing, and the
+  director cuts the argument into the film the crew is making
+  ([Criterion](https://www.criterion.com/current/posts/460-symbiopsychotaxiplasm-still-no-answers)).
 
 ## What it costs the subject
 
