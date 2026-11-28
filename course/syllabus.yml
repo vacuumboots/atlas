@@ -121,7 +121,7 @@ modules:
     title: "Module IV: Building the Room"
     years: [2013, 2025]
     types: [work, mechanism, artifact, persona]
-    readings: [nathan-for-you, finding-frances, the-rehearsal, chest-laptop-harness, character-nathan, the-fielder-method]
+    readings: [nathan-for-you, finding-frances, the-rehearsal, chest-laptop-harness, airport-terminal-replica, character-nathan, the-fielder-method]
     compare: [nathan-for-you, finding-frances, the-rehearsal]
     essay: |
       Three stages of one method. In *Nathan for You* a single awkward conversation
@@ -229,7 +229,7 @@ modules:
       - id: "03-rehearsal-s2"
         title: "Session 2: The replica and the wire"
         minutes: 90
-        readings: [the-rehearsal, the-fielder-method, surrogate-casting, chest-laptop-harness]
+        readings: [the-rehearsal, the-fielder-method, surrogate-casting, chest-laptop-harness, airport-terminal-replica]
         lecture: |
           A replica is an argument about causation. If the same room, the same
           furniture and the same kind of counterpart are present, then whatever the

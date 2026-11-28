@@ -1,5 +1,23 @@
 {
   "targets": {
+    "airport-terminal-replica": {
+      "agent": "subagent-airport",
+      "note": "vault/05-artifacts/airport-terminal-replica.md",
+      "status": "done",
+      "updated": "2026-11-28T00:53:05+00:00"
+    },
+    "deepen-finding-frances": {
+      "agent": "subagent-finding-frances",
+      "note": "1134 words/9 sources",
+      "status": "done",
+      "updated": "2026-11-28T00:55:29+00:00"
+    },
+    "deepen-the-rehearsal": {
+      "agent": "subagent-the-rehearsal",
+      "note": "994/9",
+      "status": "done",
+      "updated": "2026-11-28T00:53:48+00:00"
+    },
     "important-things-demetri-martin": {
       "agent": "hermes-subagent",
       "note": "vault/03-works/important-things-demetri-martin.md",
