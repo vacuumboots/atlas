@@ -27,7 +27,7 @@ artifacts. Do not edit by hand; edit the checklist.
 | `chest-laptop-harness` | covered | 3/3 | 798/500 | yes | yes |  |
 | `christopher-abbott` | thin | 2/3 | 148/400 | yes | no | sources 2/3, words 148/400 |
 | `deep-voice-elizabeth` | thin | 3/3 | 256/500 | yes | yes | words 256/500 |
-| `dropout-holmes` | thin | 4/3 | 208/400 | yes | no | words 208/400 |
+| `dropout-holmes` | thin | 4/3 | 208/400 | yes | yes | words 208/400 |
 | `elizabeth-holmes` | covered | 6/4 | 903/800 | yes | yes |  |
 | `emma-stone` | thin | 3/3 | 143/500 | yes | no | words 143/500 |
 | `finding-frances` | covered | 9/4 | 1134/700 | yes | yes |  |
@@ -44,11 +44,11 @@ artifacts. Do not edit by hand; edit the checklist.
 | `premise-derailment` | thin | 3/3 | 196/500 | yes | yes | words 196/500 |
 | `surrogate-casting` | thin | 4/3 | 177/500 | yes | yes | words 177/500 |
 | `the-curse` | thin | 2/3 | 182/600 | yes | no | sources 2/3, words 182/600, no session |
-| `the-dropout` | thin | 4/3 | 183/600 | yes | no | words 183/600, no session |
+| `the-dropout` | thin | 4/3 | 183/600 | yes | yes | words 183/600 |
 | `the-fielder-method` | thin | 3/3 | 174/600 | yes | yes | words 174/600 |
 | `the-rehearsal` | covered | 9/4 | 994/800 | yes | yes |  |
 | `this-hour-has-22-minutes` | thin | 3/3 | 205/500 | yes | yes | words 205/500 |
-| `you-can-see-everything` | thin | 5/4 | 302/800 | yes | no | words 302/800, no session |
+| `you-can-see-everything` | thin | 5/4 | 302/800 | yes | yes | words 302/800 |
 
 ## Important (17/26 covered)
 
@@ -59,7 +59,7 @@ artifacts. Do not edit by hand; edit the checklist.
 | `bill-heath` | covered | 6/3 | 895/600 | yes | yes |  |
 | `carrie-kemper` | covered | 6/3 | 519/400 | yes | no |  |
 | `consent-form` | missing | 0/3 | n/a/500 | no | no | no node, sources 0/3, untaught |
-| `inventing-anna` | covered | 5/3 | 764/500 | yes | no |  |
+| `inventing-anna` | covered | 5/3 | 764/500 | yes | yes |  |
 | `kor-skeet` | covered | 6/3 | 893/600 | yes | yes |  |
 | `michael-koman` | covered | 8/3 | 498/400 | yes | yes |  |
 | `patrick` | missing | 0/2 | n/a/500 | no | no | no node, sources 0/2, untaught |

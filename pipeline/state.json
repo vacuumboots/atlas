@@ -96,6 +96,12 @@
       "status": "done",
       "updated": "2026-11-28T19:35:41+00:00"
     },
+    "lesson-02-adaptation": {
+      "agent": "cron-atlas",
+      "note": "course/syllabus.yml module 02-adaptation: 4 objectives, 5 terms, 2 sessions (748/629 lecture words), 5 criteria",
+      "status": "done",
+      "updated": "2026-11-28T21:38:36+00:00"
+    },
     "michael-koman": {
       "agent": "cron-atlas",
       "note": "vault/01-people/michael-koman.md, 498 words, 8 sources",

@@ -673,6 +673,205 @@ modules:
 
       **Exercise:** compare how each text handles the moment the voice fails. In
       the dramatisation it is characterisation. What is it when the footage is real?
+    objectives:
+      - "Distinguish voice as labour from voice as costume in the two 2022 series, using a moment when the register fails, and say what each reading implies about who authored the persona."
+      - "Explain what a dramatisation can show that a documentary could not, and name the invention that purchase requires."
+      - "Account for the obligation a real name carries in adaptation, and for the difference between a subject who sells the story and a bystander who does not."
+      - "Explain why the subject's refusal to watch a dramatisation licenses the reenactment that follows it, and identify who carries the obligation when it does."
+    terms:
+      - term: "Scripted doubling"
+        gloss: >
+          The same real person performed twice by the same actor, first inside a
+          dramatisation and then inside a documentary. The second performance is
+          judged against the first as well as against the person, which is what
+          makes it a different kind of claim rather than a repeat.
+      - term: "Voice as labour"
+        gloss: >
+          A register maintained at a cost to the person holding it, and therefore
+          visible when it slips. The reading assumes the performance is work rather
+          than disguise, so a failure is evidence about the worker.
+      - term: "Accent as costume"
+        gloss: >
+          A register worn rather than maintained, judged as imitation and enjoyed
+          as spectacle. Where the accent is costume, the drama moves its attention
+          to the people who were fooled, and the subject recedes.
+      - term: "Licensed likeness"
+        gloss: >
+          A face or body reproduced with the permission of the person it belongs
+          to, usually for payment and usually credited. The module sets it against
+          a likeness used by somebody else and asks which one the audience calls
+          the fraud.
+      - term: "Disclaimer card"
+        gloss: >
+          The line at the top of an episode declaring the story partly invented. It
+          is an admission of method rather than a warning, which is why the module
+          treats it as evidence about the production.
+    sessions:
+      - id: "02-adaptation-s1"
+        title: "Session 1: The voice as labour"
+        minutes: 90
+        readings: [the-dropout, dropout-holmes, deep-voice-elizabeth, inventing-anna]
+        lecture: |
+          Two series arrived in 2022 about a woman who talked her way into other
+          people's money, and the useful comparison between them is not a question
+          of quality. It is a question of what each production decided the
+          performance was made of. *Inventing Anna* treats the accent as costume.
+          The voice is a garment the character puts on, the audience is invited to
+          enjoy the imitation, and the moral accounting is handed to a journalist
+          who can be scandalised on our behalf. *The Dropout* treats the same
+          register as labour. The baritone is a routine that has to be maintained,
+          it costs something to hold, and the series lets the audience watch it
+          fail in private. That decision about where a performance lives determines
+          what the adaptation can do with it.
+
+          Costume is easy to dramatise because it is visible from outside. A woman
+          speaking in the wrong register is a spectacle, and a spectacle needs a
+          witness. *Inventing Anna* supplies the witness inside its own structure:
+          the reporter becomes a character, the magazine office becomes a stage, and
+          the series cuts between the fraud and the people reconstructing it. The
+          cost is that the subject recedes. When the accent is a costume, the drama
+          has to ask who was fooled and why, which pulls the centre of gravity
+          towards the victims and the press and away from the woman who is
+          nominally the subject.
+
+          Labour is harder, and more useful, because labour is only visible at close
+          range. *The Dropout* can go inside the company while the fraud is still a
+          plan, and it can do that because it is fiction. A documentary could not
+          have filmed those rooms. The dramatisation invents them from the
+          reporting, which means every scene is a claim with a source behind it and
+          an actor in front of it. That is the ordinary business of adaptation, and
+          it is not scandalous. What makes this one teachable is that the invented
+          interior is organised around a physical cost: the voice is effortful, and
+          effort shows when the camera is close enough to see it.
+
+          Watch what the two texts do with the same failure. In the dramatisation
+          the register cracks because the character is tired, and the crack is
+          characterisation. It tells you she is holding something up. In *Inventing
+          Anna* the accent strains for a different reason. The reviews divide on it
+          without disagreeing about facts: the consensus calls the series as
+          tonally wobbly as the accent while still crediting the performance. A
+          strained costume is a problem of execution. A strained labour is evidence
+          about the person doing it.
+
+          The other difference is obligation, and it is easier to teach because it
+          has a name attached. *Inventing Anna* puts Rachel Deloache Williams on
+          screen under her own name, with her real employer, her real neighbourhood
+          and her real university, and then gives her conduct she did not commit.
+          Delvey never gave her clothes. On the Marrakech trip she moved a debt of
+          nearly seventy thousand dollars to her personal card rather than charging
+          the company, and American Express forgave the charge only after the trial
+          had finished. Vogue's verdict is that the show gets the two confused from
+          the start, doing right by neither its villain nor its victim. A real name
+          attached to a real biography brings obligations that a pseudonym does
+          not.
+
+          That is why the production timeline matters. Netflix and Shondaland
+          bought the rights in June 2018, before the trial, for three hundred and
+          twenty thousand dollars. New York's Son of Sam law froze the money in May
+          2019; of it, a hundred and ninety-nine thousand went to restitution and
+          twenty-four thousand to state fines, and a judge unfroze the account in
+          January 2021. Sorokin was convicted in 2019 on eight counts, including
+          three of grand larceny. A production that had waited for the verdict
+          would have known what to leave out. This one wrote the drama while the
+          record was still open, and announced the arrangement at the top of every
+          episode in a card that says the story is completely true except for all
+          the parts that are totally made up. Vogue calls that disclaimer the most
+          misguided thing in the series. The module's first claim is narrower than
+          that dispute. Adaptation is not a lie about a person; it is a set of
+          decisions about where the performance is located, and each location
+          carries a different obligation to the people standing in the frame.
+        discussion:
+          - "If the baritone is labour rather than costume, does that make Holmes more or less responsible for what she said in it? Argue with one specific scene from The Dropout."
+          - "Inventing Anna gives a real bystander her real name and invented conduct. Is that a failure of craft, or the only honest way to dramatise a grift that ran on people's willingness to be impressed?"
+          - "The Dropout can show the inside of a company because it is fiction. What does that licence cost a viewer who comes to it for the record?"
+      - id: "02-adaptation-s2"
+        title: "Session 2: The same body, four years later"
+        minutes: 90
+        readings: [amanda-seyfried, you-can-see-everything, the-dropout, dropout-holmes]
+        lecture: |
+          The documentary's central move is not that it hires an actor. It is that
+          it hires this actor, four years after she won an Emmy for the same woman,
+          and that it does so after the woman herself has refused to watch the
+          first performance.
+
+          Begin with the arrangement, because it is not a stunt assembled after the
+          fact. Holmes reports to prison in April 2023, and Seyfried is called by
+          Fielder and Oppenheim to stand in for her, on an introduction from Emma
+          Stone. Fielder asks to pick her brain about playing Holmes, and the two
+          talk for an hour on FaceTime about the character before she agrees to
+          anything. A film that wanted a name would have cast a name. This one
+          wanted the person who had already done the research.
+
+          That history produces three registers in one film, and the course keeps
+          them apart because most writing about this material collapses them. First,
+          Seyfried as herself, reacting to footage in her own apartment, filmed by
+          four cameras. Second, Dropout Holmes, the Emmy-winning character from the
+          2022 series. Third, a live surrogate reenacting encounters that were never
+          filmed, opposite Christopher Abbott as Billy Evans. The first is
+          documentary. The second is archive. The third is the new object, and it is
+          not a replacement for the subject so much as a continuation of her.
+
+          The scene that licenses all of it is small. Inside the film, Fielder shows
+          Holmes and Evans *The Dropout*, the series in which Seyfried plays her.
+          Holmes watches herself be performed by someone else and asks for it to
+          stop. Deadline's review picks the same beat, a subject asked on camera
+          whether any of the dramatisation ever happened. Here is the claim to
+          teach: the refusal is what licenses the reenactment. Because Holmes would
+          not watch the drama, the drama walks in. A production that had been
+          granted an interview would have had testimony. A production that was
+          refused a performance got to supply one.
+
+          The ethics get harder rather than easier as the performance improves, and
+          the film knows it. Holmes had her body scanned before prison and worried
+          out loud about her likeness being misused. Evans then licensed that
+          likeness for billboards and a deepfaked AI model. Set that against
+          Seyfried: a person whose face is a professional instrument, hired with
+          consent and credited, to reproduce a woman who did not consent to being
+          reproduced at all. The film puts a licensed likeness and an unlicensed one
+          beside each other and lets the audience work out which one is the fraud.
+          That is the strongest argument in the module, and it is an argument about
+          property rather than about sincerity.
+
+          Then watch what the surrogate does that a stand-in could not. She plays
+          Holmes in the meetings that happened off camera, including the one where
+          Evans asked for a cut of the documentary's profits while Holmes was in
+          another room. She also works the investigation. From Holmes's
+          impersonation on X, she and Fielder trace Evans's habit of posting as his
+          wife and go to his house to ask about it, where he holds forth on holding
+          power of attorney, on his agreement with the filmmakers, and on Seyfried
+          herself, criticising her for playing Holmes in the first place. The woman
+          who portrayed the wife is the one the husband resents, and the scene keeps
+          both facts in the frame at once. No hired stranger produces that. The
+          resentment is addressed to the actress, and the camera is there for it.
+
+          The session's question is therefore not whether the reenactment is honest.
+          It is what kind of evidence a consenting performance of a non-consenting
+          person can be, and who is obliged when the answer turns out to be useful
+          to the film.
+        discussion:
+          - "Holmes asked for the dramatisation to stop. Does Seyfried's reenactment honour that refusal or override it?"
+          - "The film sets a licensed likeness against an unlicensed one. Which is the stronger claim on a real woman's identity, and who is entitled to make it?"
+          - "A stand-in could have read the same lines in the Evans scenes. Name the one thing Seyfried brings that a stand-in could not, and say whether it is evidence or performance."
+    assignment:
+      title: "Written work: the second performance"
+      length_words: 1200
+      prompt: |
+        Choose one beat that exists in both texts: the moment the voice fails in
+        private, or the moment the subject is confronted with her own performance.
+        Write an argument about what changes when the same actor plays the same
+        woman inside a documentary four years after the dramatisation. Do not
+        summarise either plot. A reader who has seen both should learn something
+        about the difference between them.
+
+        Use the module's terms, cite the graph notes you draw on by title, and
+        quote or describe one specific moment from each text rather than
+        characterising it in general.
+      criteria:
+        - "Names the mechanism (labour, costume, or licensed likeness) rather than describing a mood."
+        - "Keeps the subject, the performer and the production distinct, and says who is responsible for what."
+        - "Uses at least two readings from this module, cited by title."
+        - "States, in one sentence, a claim about the documentary's ethics that a reader could disagree with."
+        - "Does not assert a fact that the notes do not support."
 
   - id: "03-rehearsal"
     title: "Module IV: Building the Room"
