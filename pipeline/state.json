@@ -102,6 +102,12 @@
       "status": "done",
       "updated": "2026-11-28T21:38:36+00:00"
     },
+    "lesson-03b-counterweight": {
+      "agent": "cron-atlas",
+      "note": "course/syllabus.yml: 2 sessions (500/599 word lectures), 5 terms, 5 criteria",
+      "status": "done",
+      "updated": "2026-11-28T23:41:42+00:00"
+    },
     "michael-koman": {
       "agent": "cron-atlas",
       "note": "vault/01-people/michael-koman.md, 498 words, 8 sources",

@@ -32,15 +32,15 @@ artifacts. Do not edit by hand; edit the checklist.
 | `emma-stone` | thin | 3/3 | 143/500 | yes | no | words 143/500 |
 | `finding-frances` | covered | 9/4 | 1134/700 | yes | yes |  |
 | `five-factor-script-app` | thin | 2/2 | 302/400 | yes | no | words 302/400 |
-| `how-to-with-john-wilson` | thin | 2/3 | 184/600 | yes | no | sources 2/3, words 184/600 |
+| `how-to-with-john-wilson` | thin | 2/3 | 184/600 | yes | yes | sources 2/3, words 184/600 |
 | `important-things-demetri-martin` | thin | 6/3 | 393/500 | yes | yes | words 393/500 |
-| `john-wilson` | thin | 2/3 | 164/500 | yes | no | sources 2/3, words 164/500 |
-| `lance-oppenheim` | thin | 3/3 | 179/500 | yes | no | words 179/500 |
+| `john-wilson` | thin | 2/3 | 164/500 | yes | yes | sources 2/3, words 164/500 |
+| `lance-oppenheim` | thin | 3/3 | 179/500 | yes | yes | words 179/500 |
 | `love-and-cameras-in-america` | thin | 2/3 | 258/600 | yes | yes | sources 2/3, words 258/600 |
 | `nathan-fielder` | thin | 4/4 | 280/700 | yes | yes | words 280/700 |
 | `nathan-for-you` | covered | 4/4 | 862/700 | yes | yes |  |
 | `nathan-on-your-side` | thin | 2/3 | 196/500 | yes | yes | sources 2/3, words 196/500 |
-| `ontological-layer-shift` | thin | 4/3 | 245/500 | yes | no | words 245/500 |
+| `ontological-layer-shift` | thin | 4/3 | 245/500 | yes | yes | words 245/500 |
 | `premise-derailment` | thin | 3/3 | 196/500 | yes | yes | words 196/500 |
 | `surrogate-casting` | thin | 4/3 | 177/500 | yes | yes | words 177/500 |
 | `the-curse` | thin | 2/3 | 182/600 | yes | no | sources 2/3, words 182/600, no session |
@@ -76,7 +76,7 @@ artifacts. Do not edit by hand; edit the checklist.
 | `rehearsal-s02e04-kissme` | covered | 6/4 | 1183/900 | yes | yes |  |
 | `rehearsal-s02e05-washington` | covered | 6/4 | 1200/900 | yes | yes |  |
 | `rehearsal-s02e06-my-controls` | covered | 6/4 | 1194/900 | yes | yes |  |
-| `some-kind-of-heaven` | covered | 5/3 | 988/500 | yes | no |  |
+| `some-kind-of-heaven` | covered | 5/3 | 988/500 | yes | yes |  |
 | `spermworld` | missing | 0/2 | n/a/400 | no | no | no node, sources 0/2 |
 | `the-inventor` | missing | 0/2 | n/a/400 | no | no | no node, sources 0/2 |
 | `wecrashed` | missing | 0/2 | n/a/400 | no | no | no node, sources 0/2 |

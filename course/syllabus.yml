@@ -1077,6 +1077,175 @@ modules:
       about its stated subject and becomes about its own production. Watch for it
       arriving with no set at all, which proves it belongs to the camera rather
       than to the production design.
+    objectives:
+      - "Distinguish a zero-control case from a controlled set, and name what each of them makes visible."
+      - "Trace where one episode's stated question is abandoned, and identify the decision that keeps the detour in the cut."
+      - "Explain why a built environment with an invented past changes the ethics of filming the people inside it."
+      - "Separate the two deceptions in an access documentary: the one spent on a gatekeeper and the one spent on a subject."
+    terms:
+      - term: "Zero-control case"
+        gloss: >
+          A work that arranges nothing before the encounter, so whatever appears on
+          screen is evidence of the world rather than of the production. How To with
+          John Wilson is the course's example and its control group.
+      - term: "Drift"
+        gloss: >
+          The stated question abandoned for whatever the footage supplies, with the
+          abandonment kept in the cut. The detour is not a failure of the premise,
+          it is the finding.
+      - term: "Postponed authorship"
+        gloss: >
+          The argument is found in the edit rather than designed on set. The film
+          still has an author, but the author decides after the risk has been taken.
+      - term: "Invented history"
+        gloss: >
+          A built environment given a past it never had, as the town centre of The
+          Villages was. It turns the world into a set that no filmmaker had to build.
+      - term: "Access deception"
+        gloss: >
+          Misleading a gatekeeper to obtain a shot, as distinct from misleading the
+          person inside the shot. Some Kind of Heaven does the first and refuses the
+          second inside residents' homes.
+    sessions:
+      - id: "03b-counterweight-s1"
+        title: "Session 1: The drift as structure"
+        minutes: 90
+        readings: [how-to-with-john-wilson, john-wilson, nathan-for-you, ontological-layer-shift]
+        lecture: |
+          An episode of How To begins with a mundane question, the kind a person
+          could put to a neighbour, and it answers the question. Then the answer
+          stops being what the episode is about. Wilson's series drifts, and the
+          drift is not a lapse in discipline or a joke about digression. It is the
+          structure, and it is only available to a filmmaker who has given up the
+          ability to arrange what happens next.
+
+          Two things make that giving-up literal. Wilson shoots alone, with a small
+          camera, and narrates afterwards, and strangers approach him more often
+          than he approaches them. That reverses the ordinary documentary
+          transaction: nobody books the room for him, so the raw material arrives
+          unsummoned. A self-taught filmmaker who films what is in front of him and
+          narrates what it reminds him of has no set, no actors and no premise to
+          enforce. The only control left is selection.
+
+          Selection is enough to author a film, and this is the point students
+          usually miss. In the controlled mode the author decides before the
+          encounter what the encounter will test: the room is built, the counterpart
+          is cast, the subject is invited. In this mode the author decides after the
+          encounter, in the edit, what the encounter was evidence of. Both are
+          authorship. The difference is when the risk is taken. A built scene can
+          fail on the day; a filmed afternoon can only fail in the cutting room, and
+          the failure is cheap to hide by leaving it out.
+
+          The module essay asks you to watch for the layer shift arriving with no
+          set at all. It arrives as a change in what the footage is for. The episode
+          starts as an answer to a practical question and ends as an essay about the
+          city, or about the filmmaker's own habits of attention, with no production
+          built to force the turn. Compare The Rehearsal, where the register and the
+          authorship change together, because the set is built and the film admits
+          that the set is the subject. Here only the register moves. That is the
+          cleanest demonstration available that the mechanism belongs to the camera
+          and the cut rather than to the production design.
+
+          One credit needs care. Fielder executive produced How To with John Wilson
+          alongside Michael Koman and Clark Reinking, and it is the one place in
+          this graph where his role is support rather than control. Do not turn that
+          into influence. A producer who does not intervene is evidence of an
+          appetite, not of a technique, and the credit matters to this course
+          because it puts the unscripted pole of his taste on the record. The work
+          belongs to Wilson, and the seminar should treat it that way.
+
+          Hold the two models apart for the rest of the course. Every later work in
+          this graph chooses one of them and then pushes it until it breaks: the
+          unplanned encounter left alone, or the encounter built so completely that
+          the build becomes the subject.
+        discussion:
+          - "The episode's question is abandoned partway through. Argue for the exact moment the detour becomes the subject, and say what the edit would lose by cutting it."
+          - "Wilson never arranges a scene. Is that a method or an alibi? Defend the answer with one sequence of his and one from The Rehearsal."
+          - "The show is executive produced by the filmmaker whose method is its opposite. What does that credit prove, and what does it leave unproven?"
+      - id: "03b-counterweight-s2"
+        title: "Session 2: Waiting on a tripod"
+        minutes: 90
+        readings: [some-kind-of-heaven, lance-oppenheim, ontological-layer-shift, who-is-america, you-can-see-everything]
+        lecture: |
+          Some Kind of Heaven opens on a place that has already been designed. The
+          Villages in Florida is the largest retirement community in the world, some
+          180,000 residents where there were about 800 at its mid-1980s founding,
+          and the people who live there call it a bubble. It is the size of New
+          Haven. It runs more than 3,000 organised activities, it has a newspaper
+          and a television station that serve only the community, and its town
+          centre buildings were given invented histories because early visitors kept
+          asking for the story and wanted a pretend one. The film's most efficient
+          shot is a close-up of a painted crack in a fake adobe facade.
+
+          That shot is the inversion this module exists to teach. In The Rehearsal
+          the production builds the set. Here the set was built by a property
+          developer, years before a camera arrived, and the filmmaker's only
+          available instrument is duration: stay long enough for the decoration to
+          stop reading as history and start reading as decoration. The world
+          supplies the artifice and the camera supplies the patience, which is the
+          reverse of hiring an actor to supply the person who is missing.
+
+          The method was slow and specific. Oppenheim developed the project from an
+          undergraduate thesis at Harvard, spent nearly thirty days in a rented room
+          with a pair of retired rodeo clowns before shooting, then ran four shoots
+          across eighteen months with a crew of five. Inside residents' homes he
+          worked entirely on a tripod, in 4:3 framing, and told his subjects where
+          the camera was and what he hoped to catch, so that they performed their
+          own routines knowingly. His own account is that nothing was scripted or
+          invented, but that the subjects were enacting scenes from their everyday
+          lives. Note what that sentence concedes: the performance is real, and it
+          is still a performance.
+
+          What the film does outside those homes is the harder case, and it is the
+          one to argue about in seminar. The crew bought Villages-branded polo
+          shirts and a construction outfit, and when staff tried to stop a shot
+          Oppenheim kept them talking while the camera got it. So the film deceives
+          the gatekeeper and briefs the subject. That split is a working definition
+          of access documentary ethics: the deception is spent on the person
+          guarding the door and the candour is spent on the person in front of the
+          lens.
+
+          The reviews divide on scope rather than craft. Variety calls the film
+          highly entertaining and then objects that it stays inside the bubble,
+          offering no view of the poorer communities around Orlando and never saying
+          that fewer people will be able to afford this retirement. RogerEbert.com
+          makes the same reservation, listing the documentaries it would rather have
+          seen. Oppenheim answers on the record that the conservative ethos is the
+          reason the place exists, that its landscape is drawn from a Reagan
+          campaign ad, and that a political film about it would have been the less
+          interesting one.
+
+          For this course the film is a baseline rather than a detour. Oppenheim and
+          Fielder first came into contact after Oppenheim learned that Fielder had
+          seen part of it, and You Can See Everything spends its first act inside a
+          house with the same patience, then breaks the patience by hiring an actor
+          once the subject is gone. Set that against Who Is America?, where Fielder
+          co-directed two episodes and was responsible for the room rather than the
+          character, with public officials as subjects and a public exposure at
+          stake. Three temperatures of one question: who was told what, and when.
+        discussion:
+          - "The set in Some Kind of Heaven was built by a developer, not by a production. Does that make the film more documentary or less?"
+          - "The crew dressed as staff to get past the gate, then told residents where the camera was once inside. Can those two acts belong to a single ethics?"
+          - "Critics wanted the film to turn and look at the county outside the bubble. Would that have been a better film, or a different one?"
+    assignment:
+      title: "Written work: what the absence of control buys"
+      length_words: 1000
+      prompt: |
+        Choose one sequence from an uncontrolled work in this module and one
+        sequence from a work whose conditions were built on purpose. Write an
+        argument about what the absence of control buys and where the authorship
+        moves when nobody arranges the encounter. Do not summarise either
+        sequence. The test is whether a reader who has seen both would learn
+        something about the difference between them.
+
+        Describe one specific moment from each, name the decision that produced it,
+        and cite the graph notes you use by title.
+      criteria:
+        - "Names what could not have been planned in the uncontrolled sequence, rather than saying that it feels spontaneous."
+        - "Locates the authorship in a specific decision: a set, a booking, a cut, or a line of narration."
+        - "Separates deception spent on a gatekeeper from candour spent on the person on camera, and says which one the sequence needs."
+        - "Uses at least two readings from this module, cited by title."
+        - "States a cost of the method in a sentence a reader could disagree with."
 
   - id: "04-access"
     title: "Module VI: The Final Thirty-Four Days"
