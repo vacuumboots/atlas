@@ -29,8 +29,8 @@ target, delivering locally (failures still reach chat).
   <!-- facts:typed_edges -->112<!-- /facts --> typed edges, <!-- facts:mention_edges -->162<!-- /facts --> wikilink mentions.
   Note bodies ship separately (<!-- facts:payload -->81K index, 194K across 40 note bodies<!-- /facts -->),
   fetched one at a time when a note is opened.
-- **The course has <!-- facts:module_count -->12<!-- /facts --> modules** and <!-- facts:reading_count -->58<!-- /facts --> readings,
-  <!-- facts:authored_count -->1<!-- /facts --> of them taught with full session notes. <!-- facts:teaching_coverage -->37 of 40 nodes are taught; the furthest sits 1 hops from a reading<!-- /facts -->,
+- **The course has <!-- facts:module_count -->12<!-- /facts --> modules** and <!-- facts:reading_count -->61<!-- /facts --> readings,
+  <!-- facts:authored_count -->1<!-- /facts --> of them taught with full session notes. <!-- facts:teaching_coverage -->40 of 40 nodes are taught<!-- /facts -->,
   against a coverage checklist of <!-- facts:core_items -->58<!-- /facts --> items (`COVERAGE.md`).
 - The explorer renders in headless Chrome at 1280x687 and 390x844 with zero page
   overflow, zero label overlaps over four consecutive loads, and a working
@@ -84,7 +84,7 @@ runs the tests, compiles both artifacts, and deploys to `/srv/returnspace/atlas`
 
 ## Course layer
 
-`course/syllabus.yml` holds <!-- facts:module_count -->12<!-- /facts --> modules and <!-- facts:reading_count -->58<!-- /facts --> readings.
+`course/syllabus.yml` holds <!-- facts:module_count -->12<!-- /facts --> modules and <!-- facts:reading_count -->61<!-- /facts --> readings.
 `scripts/build_course.py` resolves every reading against `index.json` and emits
 `dist/course.json`. `course/README.md` documents the format. The UI's Course mode lives
 in `web/course.js` + `web/course.css`, and talks to the map only through `window.atlas`
