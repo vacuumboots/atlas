@@ -47,13 +47,12 @@ const state = {
   query: "",
   selected: null,
   focusSet: null,
+  fitted: false,
 };
 
 const positions = new Map();
 const byId = new Map();
 
-let sim = null;
-let tickCount = 0;
 let settleTimer = null;
 let zoomBehavior = null;
 let svg = null;
@@ -234,6 +233,8 @@ function buildStaticSvg() {
     .on("zoom", (event) => {
       rootLayer.attr("transform", event.transform);
       rootLayer.classed("zoomed-out", event.transform.k < 0.85);
+    // Below this the labels are three-pixel lies; the dots still read as a map.
+    rootLayer.classed("far-out", event.transform.k < 0.45);
     });
 
   svg.call(zoomBehavior);
@@ -276,7 +277,7 @@ function bindControls() {
     document.getElementById("year-slider").value = String(state.maxYear);
     updateYearLabel();
     clearSelection();
-    svg.transition().duration(250).call(zoomBehavior.transform, d3.zoomIdentity);
+    state.fitted = false;
     render();
   });
 
@@ -383,6 +384,41 @@ function labelPoint(edge) {
   };
 }
 
+// The layout is shipped with the artifact, not solved in the browser, so nothing
+// centres it automatically. Fit the canvas to the node bounds on first paint and
+// on reset; leave the visitor's own pan and zoom alone after that.
+function fitToNodes() {
+  const el = svg && svg.node();
+  if (!el || !state.nodes.length) return;
+  const width = el.clientWidth || 900;
+  const height = el.clientHeight || 600;
+
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+  for (const node of state.nodes) {
+    if (!Number.isFinite(node.x) || !Number.isFinite(node.y)) continue;
+    minX = Math.min(minX, node.x);
+    maxX = Math.max(maxX, node.x);
+    minY = Math.min(minY, node.y);
+    maxY = Math.max(maxY, node.y);
+  }
+  if (!Number.isFinite(minX)) return;
+
+  const spanX = Math.max(maxX - minX, 1);
+  const spanY = Math.max(maxY - minY, 1);
+  // Proportional padding: a fixed 140px eats a third of a phone canvas and none of
+  // a desktop one, which is how the map ended up a stamp in the middle of a phone.
+  const margin = Math.min(140, Math.min(width, height) * 0.2);
+  const scale = Math.min((width - margin) / spanX, (height - margin) / spanY, 1.1);
+  const transform = d3.zoomIdentity
+    .translate(width / 2, height / 2)
+    .scale(scale)
+    .translate(-(minX + maxX) / 2, -(minY + maxY) / 2);
+  svg.call(zoomBehavior.transform, transform);
+}
+
 function render() {
   const { nodes, edges } = filtered();
 
@@ -460,18 +496,17 @@ function render() {
       d3
         .drag()
         .on("start", (event, d) => {
-          if (!event.active) sim.alphaTarget(0.25).restart();
-          d.fx = d.x;
-          d.fy = d.y;
+          if (event.sourceEvent) event.sourceEvent.stopPropagation();
+          d.dragged = true;
         })
         .on("drag", (event, d) => {
-          d.fx = event.x;
-          d.fy = event.y;
+          d.x = event.x;
+          d.y = event.y;
+          draw();
         })
         .on("end", (event, d) => {
-          if (!event.active) sim.alphaTarget(0);
-          d.fx = null;
-          d.fy = null;
+          d.dragged = false;
+          declutterLabels();
         })
     );
 
@@ -485,51 +520,39 @@ function render() {
     .attr("dy", 4)
     .text((d) => d.title);
 
-  const width = svg.node().clientWidth || 900;
-  const height = svg.node().clientHeight || 600;
-
-  if (sim) sim.stop();
-  sim = d3
-    .forceSimulation(nodes)
-    .force(
-      "link",
-      d3
-        .forceLink(edges)
-        .id((d) => d.id)
-        .distance(160)
-        .strength(0.35)
-    )
-    .force("charge", d3.forceManyBody().strength(-520).distanceMax(900))
-    .force("center", d3.forceCenter(width / 2, height / 2))
-    .force("collide", d3.forceCollide().radius((d) => nodeRadius(d) + 22))
-    .on("tick", () => {
-      tickCount += 1;
-      edgeSel.attr("d", linkPath);
-      edgeHitSel.attr("d", linkPath);
-      edgeLabelSel.each(function (d) {
-        const point = labelPoint(d);
-        d3.select(this).attr("x", point.x).attr("y", point.y);
-      });
-      nodeSel.attr("cx", (d) => d.x).attr("cy", (d) => d.y);
-      labelSel.attr("x", (d) => d.x).attr("y", (d) => d.y);
-      for (const node of nodes) {
-        positions.set(node.id, { x: node.x, y: node.y });
-      }
-      if (tickCount % 10 === 0) declutterLabels();
+  // Positions ship in the index (scripts/layout.py). Drawing them is the whole
+  // animation: no force simulation, so the picture is identical on every load and
+  // the page stops burning CPU once it has painted.
+  const draw = () => {
+    edgeSel.attr("d", linkPath);
+    edgeHitSel.attr("d", linkPath);
+    edgeLabelSel.each(function (d) {
+      const point = labelPoint(d);
+      d3.select(this).attr("x", point.x).attr("y", point.y);
     });
+    nodeSel.attr("cx", (d) => d.x).attr("cy", (d) => d.y);
+    labelSel.attr("x", (d) => d.x).attr("y", (d) => d.y);
+    for (const node of nodes) {
+      positions.set(node.id, { x: node.x, y: node.y });
+    }
+  };
+  draw();
 
   if (state.selected && byId.has(state.selected)) highlightNeighborhood(state.selected);
   else {
     for (const node of nodes) highlightNode(node, false);
   }
 
-  sim.on("end", declutterLabels);
+  if (!state.fitted) {
+    fitToNodes();
+    state.fitted = true;
+  }
   declutterLabels();
   clearTimeout(settleTimer);
-  settleTimer = setTimeout(declutterLabels, 1800);
+  settleTimer = setTimeout(declutterLabels, 300);
 }
 
-// Force layout puts labels wherever the circles land. Labels do not repel, so a
+// The layout puts labels where the circles land. Labels do not repel, so a
 // few always overlap. Greedy declutter: the busiest nodes keep their label, and
 // a label that collides with one already kept is hidden. The count is asserted
 // in verification rather than eyeballed.

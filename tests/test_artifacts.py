@@ -11,6 +11,7 @@ Run: python -m unittest discover -s tests -v
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 import sys
 import unittest
@@ -103,6 +104,29 @@ class GraphArtifact(unittest.TestCase):
         for edge in self.graph["edges"]:
             with self.subTest(edge=edge["id"]):
                 self.assertNotEqual(edge["source"], edge["target"])
+
+    def test_positions_are_precomputed(self) -> None:
+        # The browser draws what the build placed. If a node arrives without a
+        # position the page has to fall back to solving physics, which is the thing
+        # this artifact exists to stop.
+        self.assertEqual(self.graph["meta"]["layout"], "precomputed")
+        for node in self.graph["nodes"]:
+            with self.subTest(node=node["id"]):
+                self.assertIsInstance(node["x"], (int, float))
+                self.assertIsInstance(node["y"], (int, float))
+
+    def test_positions_are_spread_out(self) -> None:
+        # A layout that stacks nodes is worse than no layout: two notes on one
+        # point are one note as far as a reader is concerned.
+        points = [(node["id"], node["x"], node["y"]) for node in self.graph["nodes"]]
+        closest = None
+        for index, (left_id, left_x, left_y) in enumerate(points):
+            for right_id, right_x, right_y in points[index + 1 :]:
+                distance = math.hypot(left_x - right_x, left_y - right_y)
+                if closest is None or distance < closest[0]:
+                    closest = (distance, left_id, right_id)
+        assert closest is not None
+        self.assertGreater(closest[0], 30, f"{closest[1]} and {closest[2]} collide")
 
     def test_every_node_has_two_sources(self) -> None:
         for node in self.graph["nodes"]:

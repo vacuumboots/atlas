@@ -167,6 +167,14 @@ Nathan the on-screen foil, and Asher Siegel the fictional mirror are three nodes
 not one. The same for Holmes, Deep-Voice Elizabeth, and Dropout Holmes. The
 ontology is the argument.
 
+**The layout is data, not an animation.** The browser used to solve the graph on
+every load: a force simulation that settled differently for each visitor, moved for a
+second before it was readable, and cost more CPU the bigger the vault got. Positions
+are computed at build time (`scripts/layout.py`, eras as territory, deterministic),
+shipped in the index, and drawn straight to the screen. Same build, same picture, at
+zero runtime cost. Seeded-by-era is a design decision, not a physics accident: it means
+the map has regions you can learn.
+
 **An index and a body per note, not one bundle.** Every rendered note in one file
 is fine at thirty nodes and is the first thing that breaks at a few thousand. On a
 generated 2,000-node vault the bundle would have been 10.4 MB; the index is 2.2 MB,

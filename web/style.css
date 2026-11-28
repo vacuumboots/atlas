@@ -250,6 +250,12 @@ input[type="range"] {
   display: none;
 }
 
+/* Zoomed so far out that a label would be smaller than a full stop. The shape of
+   the graph is still readable; the names are not, so they wait for a zoom. */
+.far-out .node-label {
+  display: none;
+}
+
 .node-label.collided {
   display: none;
 }

@@ -27,6 +27,8 @@ from typing import Any
 import markdown
 import yaml
 
+from layout import compute as compute_layout
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 VAULT_DIR = ROOT_DIR / "vault"
 DIST_DIR = ROOT_DIR / "dist"
@@ -374,6 +376,16 @@ def build(strict: bool = False) -> int:
         lean["source_count"] = len(node["sources"])
         index_nodes.append(lean)
 
+    # Positions are part of the artifact and part of its identity: computed once
+    # here, drawn as data in the browser. See scripts/layout.py for why the
+    # simulation moved out of the page. They go in before the hash so the hash
+    # still describes the bytes that ship.
+    positions = compute_layout(index_nodes, edge_list)
+    for node in index_nodes:
+        x, y = positions[node["id"]]
+        node["x"] = x
+        node["y"] = y
+
     # Deterministic output: no wall-clock timestamps in the payload. A build on
     # the runner and a build on a laptop must produce identical bytes, or every
     # deploy shows a diff and no shipped file can be hash-verified against source.
@@ -408,6 +420,7 @@ def build(strict: bool = False) -> int:
         "year_max": max(
             (n["year_start"] for n in nodes.values() if n["year_start"]), default=0
         ),
+        "layout": "precomputed",
     }
     epoch = os.environ.get("SOURCE_DATE_EPOCH")
     if epoch and epoch.isdigit():
@@ -416,6 +429,7 @@ def build(strict: bool = False) -> int:
         ).isoformat(timespec="seconds")
 
     payload = {"meta": meta, "nodes": index_nodes, "edges": edge_list}
+
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     OUTPUT_FILE.write_text(
