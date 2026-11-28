@@ -79,3 +79,7 @@ course compile, source check, tests. An agent that skips it cannot ship.
 
 To run a pass: `.venv/bin/python scripts/pipeline.py next`, hand the JSON target to a
 Hermes subagent with the brief, then `validate` after it reports.
+
+The loop is also scheduled: cron job `8e157c86aef9` (atlas-content-pipeline) runs
+Mondays at 09:00, claims one target, and pushes only on a green gate. A run that cannot
+source a node releases it as failed with a reason and touches nothing else.
