@@ -176,6 +176,112 @@ text.dimmed {
   margin-top: 54px;
 }
 
+/* Objectives, sessions, terms, written work. */
+.objectives,
+.criteria,
+.prompts {
+  margin: 12px 0 0 18px;
+  padding: 0;
+}
+
+.objectives li,
+.criteria li,
+.prompts li {
+  margin-bottom: 9px;
+  line-height: 1.65;
+}
+
+.prompts li {
+  color: var(--text);
+}
+
+.session {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.session:first-of-type {
+  margin-top: 14px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.session-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.session-head h3 {
+  font-size: 1.02rem;
+  line-height: 1.4;
+}
+
+.session-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.session-readings {
+  margin: 6px 0 14px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.session-block {
+  margin-top: 18px;
+}
+
+.session-block h4 {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.terms {
+  margin: 14px 0 0;
+}
+
+.terms dt {
+  font-weight: 600;
+  margin-top: 14px;
+}
+
+.terms dd {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.assignment {
+  margin-top: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.assignment h3 {
+  font-size: 0.98rem;
+  margin-bottom: 10px;
+}
+
+.assignment-length {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+
 .course-section h2 {
   font-size: 0.8rem;
   font-family: var(--font-mono);

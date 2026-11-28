@@ -70,6 +70,11 @@ in `web/course.js` + `web/course.css`, and talks to the map only through `window
 in `app.js`. Two tests guard the curriculum: every node must be a reading somewhere, and
 each module's `types` must cover its own readings or the map silently hides them.
 
+Depth layer: a module may also carry `objectives`, `terms`, `sessions` (400-word
+minimum lecture plus discussion prompts) and `assignment` with criteria. Only modules
+with sessions count as `authored` in `meta`, and the overview page prints that count.
+Module IV is the exemplar; the other eleven are queued as `kind: lesson` targets.
+
 ## Content pipeline
 
 `pipeline/backlog.yml` is the queue of missing nodes; `pipeline/AGENT_BRIEF.md` is the

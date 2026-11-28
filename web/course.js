@@ -8,31 +8,7 @@
 const courseState = {
   data: null,
   module: null,
-  answers: new Map(),
 };
-
-const STORE_KEY = "atlas.course.progress.v1";
-
-function loadProgress() {
-  try {
-    const raw = window.localStorage.getItem(STORE_KEY);
-    if (!raw) return new Map();
-    return new Map(Object.entries(JSON.parse(raw)));
-  } catch {
-    return new Map();
-  }
-}
-
-function saveProgress() {
-  try {
-    window.localStorage.setItem(
-      STORE_KEY,
-      JSON.stringify(Object.fromEntries(courseState.answers))
-    );
-  } catch {
-    // Private mode, quota, or a hostile setting. Progress is a convenience.
-  }
-}
 
 function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
@@ -208,6 +184,90 @@ function openOnMap(nodeId, attempt = 0) {
   window.atlas.select(nodeId);
 }
 
+function objectivesBlock(module) {
+  if (!module.objectives || !module.objectives.length) return null;
+  return el("section", { class: "course-section" }, [
+    el("h2", {}, ["By the end of this module"]),
+    el(
+      "ul",
+      { class: "objectives" },
+      module.objectives.map((line) => el("li", {}, [line]))
+    ),
+  ]);
+}
+
+function sessionsBlock(module) {
+  if (!module.sessions || !module.sessions.length) return null;
+  return el("section", { class: "course-section" }, [
+    el("h2", {}, [`Sessions (${module.sessions.length})`]),
+    ...module.sessions.map((session) =>
+      el("article", { class: "session" }, [
+        el("header", { class: "session-head" }, [
+          el("h3", {}, [session.title]),
+          el("span", { class: "session-meta" }, [
+            `${session.minutes} min · ${session.lecture_words} words`,
+          ]),
+        ]),
+        session.readings.length
+          ? el("p", { class: "session-readings" }, [
+              "Prepared with: " +
+                session.readings.map((reading) => reading.title).join(", "),
+            ])
+          : null,
+        el("div", { class: "course-prose", html: session.lecture_html }),
+        session.discussion.length
+          ? el("div", { class: "session-block" }, [
+              el("h4", {}, ["Seminar"]),
+              el(
+                "ol",
+                { class: "prompts" },
+                session.discussion.map((prompt) => el("li", {}, [prompt]))
+              ),
+            ])
+          : null,
+      ])
+    ),
+  ]);
+}
+
+function termsBlock(module) {
+  if (!module.terms || !module.terms.length) return null;
+  return el("section", { class: "course-section" }, [
+    el("h2", {}, ["Terms"]),
+    el(
+      "dl",
+      { class: "terms" },
+      module.terms.flatMap((entry) => [
+        el("dt", {}, [entry.term]),
+        el("dd", {}, [entry.gloss]),
+      ])
+    ),
+  ]);
+}
+
+function assignmentBlock(module) {
+  const work = module.assignment;
+  if (!work) return null;
+  return el("section", { class: "course-section" }, [
+    el("h2", {}, ["Written work"]),
+    el("div", { class: "assignment" }, [
+      el("h3", {}, [work.title]),
+      el("div", { class: "course-prose", html: work.prompt_html }),
+      el("p", { class: "assignment-length" }, [`${work.length_words} words.`]),
+      work.criteria.length
+        ? el("div", { class: "session-block" }, [
+            el("h4", {}, ["Criteria"]),
+            el(
+              "ul",
+              { class: "criteria" },
+              work.criteria.map((line) => el("li", {}, [line]))
+            ),
+          ])
+        : null,
+    ]),
+  ]);
+}
+
 function moduleActions(module) {
   return el("div", { class: "course-actions" }, [
     el(
@@ -247,6 +307,11 @@ function showOverview() {
       el("h1", {}, [data.course.title]),
       el("p", { class: "course-subtitle" }, [data.course.subtitle]),
       el("div", { class: "course-prose", html: data.course.abstract_html }),
+      el("p", { class: "course-note" }, [
+        `${data.meta.authored_count} of ${data.meta.module_count} modules carry full ` +
+          `session notes; the rest are reading guides. ` +
+          `${data.meta.session_count} sessions, ${data.meta.lecture_words} words of lecture.`,
+      ]),
       el("section", { class: "course-section" }, [
         el("h2", {}, ["Modules"]),
         el(
@@ -256,7 +321,11 @@ function showOverview() {
             el("li", {}, [
               el("button", { class: "link-btn", type: "button", onclick: () => showModule(module.id) }, [module.title]),
               el("span", { class: "module-years" }, [`${module.years[0]}–${module.years[1]}`]),
-              el("p", { class: "module-blurb" }, [`${module.readings.length} readings, ${module.compare.length} compared`]),
+              el("p", { class: "module-blurb" }, [
+                module.sessions.length
+                  ? `${module.sessions.length} sessions, ${module.readings.length} readings, ${module.compare.length} compared`
+                  : `Reading guide: ${module.readings.length} readings, ${module.compare.length} compared`,
+              ]),
             ])
           )
         ),
@@ -287,8 +356,12 @@ function showModule(moduleId) {
   const article = el("article", { class: "course-article" }, [
     el("p", { class: "course-code" }, [`${module.years[0]}–${module.years[1]}`]),
     el("h1", {}, [module.title]),
+    objectivesBlock(module),
     el("div", { class: "course-prose", html: module.essay_html }),
+    sessionsBlock(module),
     readingsBlock(module.readings),
+    termsBlock(module),
+    assignmentBlock(module),
     compareBlock(module.compare),
     moduleActions(module),
   ]);
@@ -313,7 +386,6 @@ async function initCourse() {
   const res = await fetch("./course.json", { cache: "no-cache" });
   if (!res.ok) throw new Error(`course.json returned ${res.status}`);
   courseState.data = await res.json();
-  courseState.answers = loadProgress();
   buildRail();
 
   document.getElementById("mode-map").addEventListener("click", () => setMode("map"));

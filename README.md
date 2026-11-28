@@ -27,7 +27,7 @@ Thirty entities across five types, 2003 to 2026:
 - **artifacts**: the black turtleneck, the chest laptop harness, the five-factor
   script app
 
-## Two ways in
+## Three levels
 
 **The map** is for following a thread: click a node, read its note, jump along an
 edge. Thirty-one nodes, 87 typed edges, six node types, eleven predicates.
@@ -36,6 +36,11 @@ edge. Thirty-one nodes, 87 typed edges, six node types, eleven predicates.
 readings, arranged as an argument rather than a release calendar. Each module sets the
 map's year window and type filter and lights only its own readings, so switching
 between reading and looking is one click.
+
+**A taught module** is the deepest level: objectives, two 90-minute sessions with
+prose lectures, a seminar list, definitions, and a written assignment with criteria.
+One of twelve is written that way so far. The overview page states the count rather
+than implying the rest are finished.
 
 The course is not a separate write-up. It is YAML compiled against the graph: every
 reading is a node id that must resolve, so a lesson cannot outlive its evidence. There

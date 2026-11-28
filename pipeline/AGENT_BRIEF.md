@@ -68,6 +68,47 @@ Repo: `~/Git/fielder`. Read `SCHEMA.md` and `course/README.md` before writing.
 Green gate or no commit. If a check is wrong rather than the note, fix the check in
 the same change and say so in the report.
 
+## Lesson work
+
+A second kind of target: `kind: lesson` means writing one module's teaching
+material, not adding a node. The module already exists in `course/syllabus.yml`
+with a title, an essay, readings and a comparison set. You are adding the parts
+that turn a reading guide into a taught module.
+
+What a taught module needs, all of it enforced by `tests/test_artifacts.py`:
+
+- `objectives:` two to four lines, each starting with a verb, each testable.
+- `sessions:` at least two. Each has `id`, `title`, `minutes`, `readings`,
+  `lecture` and `discussion`.
+  - `lecture` is 400 words minimum and is prose, not bullets. It should teach a
+    claim about the mechanism, not summarise the reading list.
+  - `discussion` is three prompts that can be argued. Never a comprehension
+    question, never a yes/no.
+  - `readings` are node ids from the graph. They usually overlap the module's
+    readings; that is how the map knows what to light for a session.
+- `terms:` four to six entries, each a `term` and a `gloss` in one or two
+  sentences. These are the words a student must be able to use precisely.
+- `assignment:` a `title`, a `prompt`, `length_words`, and at least three
+  `criteria`. Criteria must be checkable by a reader, not aspirational.
+
+Rules that matter:
+
+- **No new facts.** Everything you assert must already be in the vault notes for
+  this module, or be clearly interpretive. If the notes do not say it, the lecture
+  does not teach it.
+- **Interpretation is welcome, hedging is not.** "The replica moves responsibility
+  from the world to the production" is a claim. "It could be argued that perhaps"
+  is not.
+- **Keep the three layers distinct.** Subject, counterpart, author. Most bad
+  writing about this material collapses them.
+- **Cite nothing in the lecture.** The citations live in the notes; the lecture
+  points at readings by title. If a sentence needs a citation to be true, it
+  belongs in a note first.
+
+After editing, run `.venv/bin/python scripts/build_course.py` and
+`.venv/bin/python -m unittest discover -s tests`. Warnings about lecture length,
+missing objectives or thin criteria are the bar, not noise: fix them.
+
 ## Scope
 
 Producers, directors, performers and writers get `person` nodes. Editors, DPs and

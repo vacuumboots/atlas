@@ -143,6 +143,158 @@ modules:
       filmmaker. A man who takes an instruction literally for as long as it takes
       is a performance, and naming the performance is what lets the next two
       modules accuse it.
+    objectives:
+      - "Trace how a single unsatisfiable rule produces a scene, and say what the scene is evidence of."
+      - "Distinguish the on-screen consultant from the filmmaker, and explain why the distinction carries the ethics."
+      - "Explain what a 1:1 replica removes from an encounter, and what it adds to the author's responsibility."
+      - "Identify the point in a sequence where the rehearsal stops serving the subject and starts serving the production."
+    terms:
+      - term: "Premise derailment"
+        gloss: >
+          The stated task is abandoned for a more charged situation, and the
+          abandonment is kept in the cut. The film does not hide the switch; it
+          treats the switch as the finding.
+      - term: "The Fielder Method"
+        gloss: >
+          Rehearsing a high-stakes conversation with a hired actor before the real
+          one, then filming both. The method assumes the rehearsal changes what the
+          subject is able to say, which is the claim under examination.
+      - term: "Surrogate casting"
+        gloss: >
+          An actor is hired to inhabit a specific real person rather than a role.
+          The performance is judged against the person, not against a script.
+      - term: "1:1 replica"
+        gloss: >
+          A set rebuilt to the physical dimensions and detail of a real place so
+          that the only uncontrolled variable left is the person inside it.
+      - term: "Layer shift"
+        gloss: >
+          The moment a work stops being about its stated subject and becomes about
+          its own production. It is the mechanism this whole graph is organised
+          around.
+    sessions:
+      - id: "03-rehearsal-s1"
+        title: "Session 1: The rule and the room"
+        minutes: 90
+        readings: [nathan-for-you, character-nathan, premise-derailment, finding-frances]
+        lecture: |
+          The series runs on a fixed set of parts, and every episode is a variation
+          on them. There is a real business with a real owner. There is a rule that
+          cannot be satisfied honestly. There is a consultant who explains the rule
+          in a flat voice and will not concede that it is absurd. The comedy is not
+          in the joke; it is in watching an ordinary person decide how much of the
+          rule to accept.
+
+          That decision is the subject. The camera is not catching a prank, it is
+          catching consent being manufactured one yes at a time. Because the stakes
+          are real (a lease, a reputation, a livelihood), the answer cannot be
+          predicted, and the show learns to slow down and wait for it. Silence
+          becomes the most productive instrument in the edit.
+
+          Escalation here is mechanical rather than comic. If the consultant will
+          apply any instruction literally for as long as it takes, then the only
+          limit on an episode is how long the owner will keep agreeing. The show
+          discovers that it does not need jokes; it needs patience and a rule that
+          cannot hold.
+
+          Notice what the consultant never does. He does not laugh, he does not
+          wink, and he does not explain the joke to the owner afterwards. The flat
+          delivery is not a comic affectation; it is the condition that makes the
+          scene possible, because a person who breaks character gives the owner a
+          way out. The camera can therefore record an agreement that nobody in the
+          room has named as absurd, which is exactly the kind of agreement a
+          business would call normal and a viewer calls satire.
+
+          Then the finale changes the unit of analysis. Instead of a business, one
+          person. Instead of a week, a life. An 84-minute episode follows a man
+          trying to find someone he knew decades earlier, and the production hires
+          an actor to reenact the memories that were never filmed. The reenactment
+          is not a flourish. It is the admission that the record is incomplete and
+          that the film will supply what is missing.
+
+          Watch what duration does to the tone. A half-hour segment can end on a
+          punchline because the subject goes home. Ninety minutes cannot. The
+          camera stays long enough for the premise to stop being funny, and the
+          film keeps that part, which is the moment this filmography stops being
+          comedy with a straight face and becomes something the audience has to
+          decide about.
+
+          The seminar question is the one the next module sharpens: when the
+          premise is abandoned, what is the film actually about, and who agreed to
+          that film?
+        discussion:
+          - "Pick one rule from an episode. At what point does the owner stop negotiating and start complying, and what does the edit do with that moment?"
+          - "The finale hires an actor to play a real man's memories. Is that a documentary technique, a fiction technique, or a third thing? Argue it with a specific shot."
+          - "The show is often described as cringe comedy. What does that label hide about who is being asked to absorb the discomfort?"
+      - id: "03-rehearsal-s2"
+        title: "Session 2: The replica and the wire"
+        minutes: 90
+        readings: [the-rehearsal, the-fielder-method, surrogate-casting, chest-laptop-harness]
+        lecture: |
+          A replica is an argument about causation. If the same room, the same
+          furniture and the same kind of counterpart are present, then whatever the
+          subject does next can be attributed to the subject rather than to the
+          setting. That is a laboratory claim, and the series states it by building
+          the laboratory: a bar reproduced to the inch, an airport terminal
+          constructed inside a warehouse, a house arranged to match a house.
+
+          What the replica removes is noise. What it adds is authorship. In the
+          earlier show, the world supplied half the scene; here the production
+          supplies almost all of it, which means the production is responsible for
+          almost everything that happens inside. The ethics move with the set.
+
+          The apparatus is on camera, which is the most interesting decision in the
+          series. A laptop in a chest harness, screen up, lets a performer read
+          lines while standing in an ordinary room. The people in the room do not
+          know. The audience does. A single prop therefore holds the whole
+          asymmetry: one party's honesty is prepared, the other's is ambushed.
+
+          Actors are trained to inhabit specific people rather than to improvise,
+          which is surrogate casting at full strength. The counterpart is not
+          playing a type; they are playing someone who exists and might be met
+          later. When the subject meets the real person, the performance has already
+          happened, and the meeting is a comparison.
+
+          The most uncomfortable detail is that the subject usually knows they are
+          being filmed. The show is not a hidden-camera prank, and its participants
+          are not deceived about the camera's presence, only about the extent of the
+          arrangement. That distinction is the whole ethical argument: consent to a
+          camera is not consent to a replica, an actor, or a flowchart of one's own
+          possible answers, and the series keeps testing how far the first consent
+          can be stretched. Each episode moves the boundary slightly, which is why
+          the show has to keep getting larger to stay interesting.
+
+          The cost arrives on schedule. A simulation large enough to be useful is
+          large enough to absorb its author, and the later episodes are about a man
+          who can no longer tell whether he is running the experiment or inside it.
+          The course returns to that in Module VIII, where the fiction says it
+          plainly.
+
+          For the seminar, hold two questions together: what does the replica let us
+          see that a real room would hide, and what does it prevent us from ever
+          learning?
+        discussion:
+          - "The harness makes preparation visible to the audience and invisible to the room. Does that make the scene more honest or less?"
+          - "If the counterpart is played by an actor trained on a real person, who is the subject of the scene: the person being rehearsed, or the person being imitated?"
+          - "Name one thing the replica makes impossible to observe. Would a documentary without a set have caught it?"
+    assignment:
+      title: "Written work: what the room buys"
+      length_words: 1000
+      prompt: |
+        Choose one segment of the earlier series and one sequence from the
+        rehearsal series. Write an argument about what the added control buys and
+        what it costs, using the terms from this module. Do not summarise the
+        plots. The test is whether a reader who has seen both sequences would learn
+        something about the difference between them.
+
+        Cite the graph notes you use, and quote or describe at least one specific
+        moment from each sequence rather than characterising it in general.
+      criteria:
+        - "Names the mechanism at work rather than describing a mood."
+        - "Keeps the subject, the counterpart and the author distinct, and says who is responsible for what."
+        - "Uses at least two readings from this module, cited by title."
+        - "States the cost of the added control in a sentence that could be disagreed with."
+        - "Does not claim a fact that the notes do not support."
 
   - id: "03b-counterweight"
     title: "Module V: The Observational Counterweight"

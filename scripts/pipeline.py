@@ -35,9 +35,18 @@ def load_backlog() -> list[dict]:
         raise SystemExit(f"{BACKLOG}: expected a YAML list")
     seen = set()
     for item in items:
-        for key in ("id", "title", "type", "era", "strategy", "why"):
+        for key in ("id", "title", "why"):
             if not item.get(key):
                 raise SystemExit(f"{BACKLOG}: {item.get('id', '?')} is missing '{key}'")
+        if item.get("kind") == "lesson":
+            if not item.get("module"):
+                raise SystemExit(f"{BACKLOG}: lesson '{item['id']}' needs a 'module'")
+        else:
+            for key in ("type", "era", "strategy"):
+                if not item.get(key):
+                    raise SystemExit(
+                        f"{BACKLOG}: {item.get('id', '?')} is missing '{key}'"
+                    )
         if item["id"] in seen:
             raise SystemExit(f"{BACKLOG}: duplicate id '{item['id']}'")
         seen.add(item["id"])
@@ -90,7 +99,7 @@ def cmd_next(args: argparse.Namespace) -> int:
     backlog = load_backlog()
     state = load_state()["targets"]
     existing = node_ids()
-    order = {"gap": 0, "decomposition": 1, "crew-bridge": 2, "lineage": 3}
+    order = {"gap": 0, "decomposition": 1, "crew-bridge": 2, "lineage": 3, "lesson": 4}
     candidates = [
         item
         for item in backlog

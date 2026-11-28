@@ -135,7 +135,31 @@ is agent work, so the repo now carries the rails an agent runs against.
 **Acceptance:** a target can be claimed, written, validated and released by an agent
 with no human editing, and the gate is the only thing that decides whether it ships.
 
+## Phase 3c: Depth, not just breadth
+
+**In progress.** Twelve modules with readings is a syllabus outline. A college course
+has units, and a unit has objectives, lectures, seminars, definitions and written work.
+
+1. The schema gained `objectives`, `terms`, `sessions` (each with a 400-word minimum
+   lecture and discussion prompts) and `assignment` (prompt plus checkable criteria).
+2. The compiler emits `meta.authored_count`, `session_count` and `lecture_words`, and
+   warns when a session is thin, an objective is missing, or criteria are fewer than
+   three.
+3. `meta.authored_count` is printed on the overview page, so the site states how much
+   of the course is actually written rather than implying all of it is.
+4. Module IV is written to the bar as the exemplar: 4 objectives, 5 terms, 2 sessions,
+   855 words of lecture, 6 seminar prompts, a 1000-word assignment with 5 criteria.
+5. The test suite refuses to let a module claim to be taught unless it meets the bar,
+   so "authored" cannot drift into meaning "has a paragraph".
+
+**Remaining work:** eleven modules, queued as `kind: lesson` targets in
+`pipeline/backlog.yml` so the weekly agent writes them against the same gate. Then the
+graph, because a course built on 31 nodes runs out of evidence around module five.
+
 ## Phase 4: Grow the graph
+
+**Next.** A course built on 31 nodes runs out of evidence around module five. Breadth
+is the constraint now, and the backlog already holds the targets.
 
 1. TMDB ingestion for cast, directors and producers of the existing works,
    filtered by the scope rule rather than dumped wholesale.

@@ -141,6 +141,28 @@ class CourseArtifact(unittest.TestCase):
         }
         self.assertEqual(sorted(self.ids - taught), [], "nodes no module reads")
 
+    def test_authored_modules_meet_the_teaching_bar(self) -> None:
+        # An "authored" module is one with sessions. If it claims to be taught,
+        # it has to carry the parts a taught module needs, or the label is a lie.
+        for module in self.course["modules"]:
+            if not module["authored"]:
+                continue
+            with self.subTest(module=module["id"]):
+                self.assertGreaterEqual(len(module["objectives"]), 2)
+                self.assertGreaterEqual(len(module["sessions"]), 1)
+                self.assertTrue(module["assignment"], "no written work")
+                self.assertGreaterEqual(len(module["assignment"]["criteria"]), 3)
+                for session in module["sessions"]:
+                    self.assertGreaterEqual(
+                        session["lecture_words"], 400, f"{session['id']}: thin lecture"
+                    )
+                    self.assertGreaterEqual(
+                        len(session["discussion"]), 1, f"{session['id']}: no seminar"
+                    )
+
+    def test_at_least_one_module_is_fully_written(self) -> None:
+        self.assertGreaterEqual(self.course["meta"]["authored_count"], 1)
+
     def test_module_windows_are_ordered(self) -> None:
         for module in self.course["modules"]:
             with self.subTest(module=module["id"]):

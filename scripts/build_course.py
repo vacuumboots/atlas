@@ -120,6 +120,92 @@ def main() -> int:
         if not raw.get("essay"):
             errors.append(f"{where}: missing essay")
 
+        objectives = [str(item).strip() for item in raw.get("objectives") or [] if str(item).strip()]
+        if raw.get("sessions") and len(objectives) < 2:
+            warnings.append(f"{where}: a taught module needs at least two objectives")
+
+        terms = []
+        for raw_term in raw.get("terms") or []:
+            term = str(raw_term.get("term", "")).strip()
+            gloss = str(raw_term.get("gloss", "")).strip()
+            if not term or not gloss:
+                errors.append(f"{where}: a term needs both 'term' and 'gloss'")
+                continue
+            terms.append({"term": term, "gloss": gloss})
+
+        sessions = []
+        seen_sessions: set[str] = set()
+        for index, raw_session in enumerate(raw.get("sessions") or [], start=1):
+            session_id = str(raw_session.get("id") or f"{module_id}-s{index}")
+            label = f"{where} session {session_id}"
+            if session_id in seen_sessions:
+                errors.append(f"{label}: duplicate session id")
+            seen_sessions.add(session_id)
+
+            lecture = str(raw_session.get("lecture") or "").strip()
+            words = len(lecture.split())
+            if words < 400:
+                warnings.append(
+                    f"{label}: lecture is {words} words; a session reads as a lecture "
+                    f"at 400 or more"
+                )
+
+            session_readings = []
+            for node_id in raw_session.get("readings") or []:
+                node = resolve(node_id, label)
+                if node is None:
+                    continue
+                reading_ids.add(node_id)
+                session_readings.append(
+                    {
+                        "id": node_id,
+                        "title": node["title"],
+                        "type": node["type"],
+                        "era": node["era"],
+                        "year_start": node["year_start"],
+                        "source_count": len(node["sources"]),
+                    }
+                )
+
+            prompts = [
+                str(item).strip()
+                for item in raw_session.get("discussion") or []
+                if str(item).strip()
+            ]
+            if not prompts:
+                warnings.append(f"{label}: no discussion prompts")
+
+            sessions.append(
+                {
+                    "id": session_id,
+                    "title": raw_session.get("title", session_id),
+                    "minutes": int(raw_session.get("minutes") or 90),
+                    "readings": session_readings,
+                    "lecture_html": render(lecture) if lecture else "",
+                    "lecture_words": words,
+                    "discussion": prompts,
+                }
+            )
+
+        assignment = None
+        raw_assignment = raw.get("assignment")
+        if raw_assignment:
+            criteria = [
+                str(item).strip()
+                for item in raw_assignment.get("criteria") or []
+                if str(item).strip()
+            ]
+            if len(criteria) < 3:
+                warnings.append(f"{where}: an assignment needs at least three criteria")
+            if not raw_assignment.get("prompt"):
+                errors.append(f"{where}: assignment has no prompt")
+            assignment = {
+                "title": raw_assignment.get("title", "Written work"),
+                "prompt_html": render(raw_assignment.get("prompt") or ""),
+                "length_words": int(raw_assignment.get("length_words") or 1200),
+                "criteria": criteria,
+            }
+
         modules.append(
             {
                 "id": module_id,
@@ -129,6 +215,11 @@ def main() -> int:
                 "readings": readings,
                 "compare": compare,
                 "essay_html": render(raw["essay"]) if raw.get("essay") else "",
+                "objectives": objectives,
+                "terms": terms,
+                "sessions": sessions,
+                "assignment": assignment,
+                "authored": bool(sessions),
             }
         )
 
@@ -152,6 +243,11 @@ def main() -> int:
         "module_count": len(modules),
         "reading_count": sum(len(m["readings"]) for m in modules),
         "distinct_reading_count": len(reading_ids),
+        "session_count": sum(len(m["sessions"]) for m in modules),
+        "lecture_words": sum(
+            s["lecture_words"] for m in modules for s in m["sessions"]
+        ),
+        "authored_count": sum(1 for m in modules if m["authored"]),
     }
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -167,7 +263,10 @@ def main() -> int:
         return 1
 
     print(
-        f"Compiled {len(modules)} modules, {payload['meta']['reading_count']} readings "
+        f"Compiled {len(modules)} modules ({payload['meta']['authored_count']} taught), "
+        f"{payload['meta']['session_count']} sessions, "
+        f"{payload['meta']['lecture_words']} lecture words, "
+        f"{payload['meta']['reading_count']} readings "
         f"({len(reading_ids)} distinct) -> {OUT.relative_to(ROOT)}"
     )
     return 0

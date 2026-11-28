@@ -33,9 +33,38 @@ modules:
       Markdown. Two or three hundred words that earn the reading list.
 ```
 
-That is the whole schema. There is no answer key, because there is no assessment: the
-map is the argument, and a quiz on top of it would mean maintaining a second dataset
-(options, correct answers, rationales) whose only job is to grade the reader.
+That is the reading-guide schema. A taught module adds the parts that make it a
+unit rather than a list:
+
+```yaml
+    objectives:                     # 2-4, each testable
+      - "Explain what a 1:1 replica removes from an encounter."
+    terms:                          # 4-6, the words a student must use precisely
+      - term: "Surrogate casting"
+        gloss: "An actor hired to inhabit a specific real person, not a role."
+    sessions:                       # 2+, each a 90-minute class
+      - id: "03-rehearsal-s1"
+        title: "Session 1: The rule and the room"
+        minutes: 90
+        readings: [nathan-for-you, character-nathan, premise-derailment]
+        lecture: |                  # 400 words minimum, prose not bullets
+          The series runs on a fixed set of parts...
+        discussion:                 # 3 prompts that can be argued
+          - "At what point does the owner stop negotiating and start complying?"
+    assignment:
+      title: "Written work: what the room buys"
+      length_words: 1000
+      prompt: |
+        Choose one segment and one rehearsal sequence...
+      criteria:                     # 3+, checkable by a reader
+        - "Names the mechanism rather than a mood."
+```
+
+`meta.authored_count` counts modules with sessions, and the overview page prints it,
+so the site never claims to be a finished course while half of it is a reading list.
+The test suite enforces the bar for any module that claims to be taught: two
+objectives, 400 words per lecture, at least one seminar prompt, written work with
+three criteria.
 
 ## Filter semantics, and the bug that taught us this
 

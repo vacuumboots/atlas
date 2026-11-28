@@ -145,3 +145,117 @@
   leads:
     - "coverage of The Rehearsal set construction"
     - "interviews with the production designer"
+# Lesson targets: write the teaching material for a module that currently has only
+# a reading guide. See the "Lesson work" section of AGENT_BRIEF.md for the bar.
+
+- id: lesson-00-prequel
+  kind: lesson
+  module: 00-prequel
+  title: "Teach Module 0: The Canadian Prequel"
+  strategy: lesson
+  why: >
+    The prequel carries the origin claim of the whole course and currently has three
+    paragraphs. It needs the CBC segment treated as a form, not an anecdote: what the
+    ninety-second setup does, why authority figures break, and what the 2008 feature
+    changed about the assignment.
+
+- id: lesson-01-apprenticeship
+  kind: lesson
+  module: 01-apprenticeship
+  title: "Teach Module I: The Room Someone Else Owns"
+  strategy: lesson
+  why: >
+    The only subordinate position in the graph, and the newest node. A session on what
+    a writers' room teaches an author, and one on the difference between supplying a
+    voice and owning a format, with the date disagreement handled as evidence rather
+    than smoothed over.
+
+- id: lesson-01-original
+  kind: lesson
+  module: 01-original
+  title: "Teach Module II: The Original Performance"
+  strategy: lesson
+  why: >
+    The founder module is the ethical centre of the other register and has the most
+    contestable material in the vault. It needs a session on reading a persona from
+    public evidence, and one on how to handle a disputed quotation without either
+    repeating or suppressing it.
+
+- id: lesson-02-adaptation
+  kind: lesson
+  module: 02-adaptation
+  title: "Teach Module III: The Scripted Doubling"
+  strategy: lesson
+  why: >
+    Dramatisation is where students most often mistake a performance for a record. Two
+    sessions: adaptation as craft, and the moment the same actor is asked to play the
+    same person inside a documentary four years later.
+
+- id: lesson-03b-counterweight
+  kind: lesson
+  module: 03b-counterweight
+  title: "Teach Module V: The Observational Counterweight"
+  strategy: lesson
+  why: >
+    The zero-control case is the control group for the whole course. Without a taught
+    session here, students read every later choice as inevitable rather than chosen.
+
+- id: lesson-04-access
+  kind: lesson
+  module: 04-access
+  title: "Teach Module VI: The Final Thirty-Four Days"
+  strategy: lesson
+  why: >
+    Access is the module students will argue about. It needs a session on what
+    domestic access buys, and one on the structural problem the film inherits when its
+    subject leaves the frame.
+
+- id: lesson-05-pivot
+  kind: lesson
+  module: 05-pivot
+  title: "Teach Module VII: The Recursive Pivot"
+  strategy: lesson
+  why: >
+    The second-order surrogate is the hardest idea in the course and is currently a
+    single essay. It needs the casting chain taught step by step, with the production
+    decision treated as an argument about performance rather than a stunt.
+
+- id: lesson-06-cost
+  kind: lesson
+  module: 06-cost
+  title: "Teach Module VIII: What It Costs"
+  strategy: lesson
+  why: >
+    The fiction module is where the course states its thesis, and the mechanisms in it
+    are the vocabulary the later modules reuse. It needs explicit teaching or the
+    rest of the course borrows words nobody defined.
+
+- id: lesson-07-method
+  kind: lesson
+  module: 07-method
+  title: "Teach Module IX: The Escalation Ladder"
+  strategy: lesson
+  why: >
+    The synthesis module. Taught properly, it turns four mechanism nodes into one
+    procedure and gives the whole course its spine; taught badly, it is a list of four
+    definitions. Two sessions: the ladder itself, and the cost curve that comes with it.
+
+- id: lesson-08-matrix
+  kind: lesson
+  module: 08-matrix
+  title: "Teach Module X: Degrees of Control"
+  strategy: lesson
+  why: >
+    The comparative axis is the most portable idea in the course and the easiest to
+    teach with the generated table. It needs a session on reading the gradient, and one
+    on the difference between control as method and control as subject.
+
+- id: lesson-09-descent
+  kind: lesson
+  module: 09-descent
+  title: "Teach Module XI: The Descent"
+  strategy: lesson
+  why: >
+    The closing module is a viewing order, so it needs to be argued rather than
+    asserted. One session on order as an argument, one on what each step removes, plus
+    the written work that makes the sequence defensible.
