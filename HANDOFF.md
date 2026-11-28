@@ -24,13 +24,13 @@ target, delivering locally (failures still reach chat).
   claim carries an inline citation, checked during the pass. The compiler fails a body
   link that is missing from the frontmatter and warns on a listed source that is never
   cited.
-- `vault/` holds <!-- facts:note_count -->40<!-- /facts --> notes, all edges resolving, compiled without errors or warnings.
-- `dist/index.json` builds in about 0.2 seconds: <!-- facts:node_count -->40<!-- /facts --> nodes,
-  <!-- facts:typed_edges -->112<!-- /facts --> typed edges, <!-- facts:mention_edges -->162<!-- /facts --> wikilink mentions.
-  Note bodies ship separately (<!-- facts:payload -->81K index, 194K across 40 note bodies<!-- /facts -->),
+- `vault/` holds <!-- facts:note_count -->43<!-- /facts --> notes, all edges resolving, compiled without errors or warnings.
+- `dist/index.json` builds in about 0.2 seconds: <!-- facts:node_count -->43<!-- /facts --> nodes,
+  <!-- facts:typed_edges -->118<!-- /facts --> typed edges, <!-- facts:mention_edges -->163<!-- /facts --> wikilink mentions.
+  Note bodies ship separately (<!-- facts:payload -->84K index, 221K across 43 note bodies<!-- /facts -->),
   fetched one at a time when a note is opened.
-- **The course has <!-- facts:module_count -->12<!-- /facts --> modules** and <!-- facts:reading_count -->61<!-- /facts --> readings,
-  <!-- facts:authored_count -->1<!-- /facts --> of them taught with full session notes. <!-- facts:teaching_coverage -->40 of 40 nodes are taught<!-- /facts -->,
+- **The course has <!-- facts:module_count -->12<!-- /facts --> modules** and <!-- facts:reading_count -->64<!-- /facts --> readings,
+  <!-- facts:authored_count -->1<!-- /facts --> of them taught with full session notes. <!-- facts:teaching_coverage -->43 of 43 nodes are taught<!-- /facts -->,
   against a coverage checklist of <!-- facts:core_items -->63<!-- /facts --> items (`COVERAGE.md`).
 - The explorer renders in headless Chrome at 1280x687 and 390x844 with zero page
   overflow, zero label overlaps over four consecutive loads, and a working
@@ -84,7 +84,7 @@ runs the tests, compiles both artifacts, and deploys to `/srv/returnspace/atlas`
 
 ## Course layer
 
-`course/syllabus.yml` holds <!-- facts:module_count -->12<!-- /facts --> modules and <!-- facts:reading_count -->61<!-- /facts --> readings.
+`course/syllabus.yml` holds <!-- facts:module_count -->12<!-- /facts --> modules and <!-- facts:reading_count -->64<!-- /facts --> readings.
 `scripts/build_course.py` resolves every reading against `index.json` and emits
 `dist/course.json`. `course/README.md` documents the format. The UI's Course mode lives
 in `web/course.js` + `web/course.css`, and talks to the map only through `window.atlas`

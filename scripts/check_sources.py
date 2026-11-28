@@ -53,6 +53,10 @@ BLOCKING_HOSTS = (
     "economist.com",
     "wikipedia.org",
     "forbes.com",
+    # Both serve a Cloudflare challenge to urllib with any user agent, and serve the
+    # page normally to a browser or to the extractor. Verified by reading them.
+    "tvshowtranscripts.ourboard.org",
+    "kark.com",
 )
 
 
