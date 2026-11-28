@@ -1,7 +1,7 @@
 # Schema
 
 The vault is the source of truth. `scripts/build_graph.py` compiles it into
-`dist/graph.json` for the explorer, and rejects any note that breaks the rules
+`dist/index.json` for the explorer, `dist/notes/<id>.json` for each note body, and rejects any note that breaks the rules
 below. If the build fails, the note is wrong, not the script.
 
 ## Files

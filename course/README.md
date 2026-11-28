@@ -8,7 +8,7 @@
 A course written as HTML drifts away from the graph it teaches. Written as YAML and
 compiled, it cannot:
 
-- every reading is a node id, resolved against `dist/graph.json` at build time, so a
+- every reading is a node id, resolved against `dist/index.json` at build time, so a
   renamed note fails the build instead of producing a dead chip
 - the year window and node types drive the map, so a module and its map state cannot
   disagree

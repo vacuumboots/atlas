@@ -24,7 +24,7 @@ jobs:
       - name: Run the test suite
         run: python -m unittest discover -s tests -v
 
-      - name: Validate vault and compile graph.json
+      - name: Validate vault and compile the index and note bodies
         run: python scripts/build_graph.py --strict
 
       - name: Compile the course against the graph
@@ -43,12 +43,19 @@ jobs:
         run: |
           python - <<'PY'
           import json, pathlib
-          data = json.loads(pathlib.Path("dist/graph.json").read_text())
+          dist = pathlib.Path("dist")
+          data = json.loads((dist / "index.json").read_text())
           assert data["meta"]["node_count"] > 0, "no nodes"
           ids = {n["id"] for n in data["nodes"]}
           for edge in data["edges"]:
               assert edge["source"] in ids and edge["target"] in ids, edge["id"]
-          course = json.loads(pathlib.Path("dist/course.json").read_text())
+          # The split is the point: bodies must not creep back into the index, and
+          # every node must have one, or the inspector opens on an empty panel.
+          for node in data["nodes"]:
+              assert "html" not in node and "sources" not in node, node["id"]
+          bodies = {p.stem for p in (dist / "notes").glob("*.json")}
+          assert ids == bodies, sorted(ids ^ bodies)
+          course = json.loads((dist / "course.json").read_text())
           assert course["meta"]["module_count"] > 0, "no modules"
           for module in course["modules"]:
               assert module["essay_html"].strip(), f'{module["id"]}: empty essay'
@@ -56,6 +63,7 @@ jobs:
                   assert reading["id"] in ids, reading["id"]
           print(
               f'{data["meta"]["node_count"]} nodes, {data["meta"]["edge_count"]} edges, '
+              f'{len(bodies)} bodies, '
               f'{course["meta"]["module_count"]} modules, '
               f'{course["meta"]["reading_count"]} readings'
           )
@@ -63,12 +71,16 @@ jobs:
 
       - name: Assert the build is reproducible
         run: |
-          cp dist/graph.json /tmp/first.json
+          cp dist/index.json /tmp/first.json
           cp dist/course.json /tmp/first-course.json
+          digest() { find dist/notes -name '*.json' -print0 | sort -z | xargs -0 sha256sum | sha256sum; }
+          digest > /tmp/first-bodies.txt
           python scripts/build_graph.py --strict
           python scripts/build_course.py
-          cmp /tmp/first.json dist/graph.json && echo "graph rebuild is byte-identical"
+          cmp /tmp/first.json dist/index.json && echo "index rebuild is byte-identical"
           cmp /tmp/first-course.json dist/course.json && echo "course rebuild is byte-identical"
+          digest > /tmp/bodies.txt
+          cmp /tmp/first-bodies.txt /tmp/bodies.txt && echo "note bodies rebuild is byte-identical"
 
       - name: Assemble the static bundle
         run: |

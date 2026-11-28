@@ -1,5 +1,5 @@
 // Relational explorer for the Fielder-Seyfried-Holmes universe.
-// Data contract: dist/graph.json, produced by scripts/build_graph.py.
+// Data contract: dist/index.json plus dist/notes/<id>.json, from scripts/build_graph.py.
 
 const TYPE_COLORS = {
   person: "#83a598",
@@ -91,9 +91,27 @@ function dimmedEdge(edge) {
   );
 }
 
+// The map loads an index and fetches a note body only when someone opens it.
+// Inlining every rendered body put ~5KB per node in one file, which is tens of
+// megabytes at a few thousand nodes and has to be parsed before the first
+// circle appears. Bodies are cached per session so a second click is instant.
+const bodyCache = new Map();
+let bodyRequest = 0;
+
+async function loadBody(nodeId) {
+  if (bodyCache.has(nodeId)) return bodyCache.get(nodeId);
+  const res = await fetch(`./notes/${encodeURIComponent(nodeId)}.json`, {
+    cache: "no-cache",
+  });
+  if (!res.ok) throw new Error(`notes/${nodeId}.json returned ${res.status}`);
+  const body = await res.json();
+  bodyCache.set(nodeId, body);
+  return body;
+}
+
 async function init() {
-  const res = await fetch("./graph.json", { cache: "no-cache" });
-  if (!res.ok) throw new Error(`graph.json returned ${res.status}`);
+  const res = await fetch("./index.json", { cache: "no-cache" });
+  if (!res.ok) throw new Error(`index.json returned ${res.status}`);
   const data = await res.json();
 
   state.nodes = data.nodes;
@@ -629,31 +647,46 @@ function openInspector(node) {
   renderRelations("insp-incoming", "incoming", incoming, (edge) => idOf(edge.source));
 
   const body = document.getElementById("insp-body");
-  body.innerHTML = node.html || "";
-  body.querySelectorAll("a.wikilink").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      selectNode(link.dataset.nodeId);
-    });
-  });
-
   const sources = document.getElementById("insp-sources");
-  if (node.sources && node.sources.length) {
-    sources.innerHTML =
-      '<div class="sources-title">sources</div>' +
-      node.sources
-        .map(
-          (url) =>
-            `<a href="${url}" target="_blank" rel="noopener">${url.replace(/^https?:\/\//, "")}</a>`
-        )
-        .join("");
-  } else {
-    sources.innerHTML =
-      '<div class="sources-title">sources</div>' +
-      '<span class="missing">not yet cited</span>';
-  }
+  body.innerHTML = "";
+  sources.innerHTML = "";
 
-  inspector.scrollTop = 0;
+  // A fast click sequence can land two fetches out of order. The later selection
+  // owns the panel, so an earlier response is dropped rather than painted.
+  const token = ++bodyRequest;
+  loadBody(node.id)
+    .then((data) => {
+      if (token !== bodyRequest) return;
+      body.innerHTML = data.html || "";
+      body.querySelectorAll("a.wikilink").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          selectNode(link.dataset.nodeId);
+        });
+      });
+
+      const listed = data.sources || [];
+      if (listed.length) {
+        sources.innerHTML =
+          '<div class="sources-title">sources</div>' +
+          listed
+            .map(
+              (url) =>
+                `<a href="${url}" target="_blank" rel="noopener">${url.replace(/^https?:\/\//, "")}</a>`
+            )
+            .join("");
+      } else {
+        sources.innerHTML =
+          '<div class="sources-title">sources</div>' +
+          '<span class="missing">not yet cited</span>';
+      }
+      inspector.scrollTop = 0;
+    })
+    .catch(() => {
+      if (token !== bodyRequest) return;
+      body.innerHTML =
+        '<p class="missing">this note has no body file in the build</p>';
+    });
 }
 
 const PREDICATE_VERBS = {

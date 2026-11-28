@@ -25,7 +25,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CORE = ROOT / "pipeline" / "core.yml"
-GRAPH = ROOT / "dist" / "graph.json"
+GRAPH = ROOT / "dist" / "index.json"
 COURSE = ROOT / "dist" / "course.json"
 VAULT = ROOT / "vault"
 REPORT = ROOT / "COVERAGE.md"
@@ -79,7 +79,7 @@ def measure() -> tuple[list[dict], dict[str, int], dict, dict]:
         node_id = item["id"]
         need = item.get("requires") or {}
         node = nodes.get(node_id)
-        sources = len(node["sources"]) if node else 0
+        sources = node.get("source_count", 0) if node else 0
         words = note_words(node_id) if node else None
         taught = node_id in module_ids
         in_session = node_id in session_ids

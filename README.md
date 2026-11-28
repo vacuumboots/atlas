@@ -8,9 +8,9 @@ character, and the actor who has played that character twice, once in a drama an
 once in the documentary that outlived its subject.
 
 The app is called Atlas. The vault is plain Markdown with typed YAML edges,
-authored in Obsidian. A Python script compiles it into a single `graph.json`, and
-a static page renders it as an explorable map. No framework, no build tooling
-beyond one script.
+authored in Obsidian. A Python script compiles it into an index plus one file per
+note, and a static page renders it as an explorable map. No framework, no build
+tooling beyond one script.
 
 ## What is in the graph
 
@@ -85,7 +85,7 @@ vault/          31 Obsidian notes, YAML frontmatter, sources per note
 course/         syllabus.yml: modules, readings; compiled, never hand-rendered
 pipeline/       backlog.yml, core.yml, AGENT_BRIEF.md, PARALLEL.md, state.json
 scripts/
-  build_graph.py   parse → validate → resolve edges → render markdown → graph.json
+  build_graph.py   parse → validate → resolve edges → render markdown → index.json + notes/
   build_course.py  resolve readings → course.json
   bundle.py        content-hash asset URLs into dist/
   pipeline.py      claim / release / validate
@@ -93,7 +93,7 @@ scripts/
   docs_facts.py    fill the fact slots in README, course/README, web/index.html
 web/            index.html, app.js (map), course.js (lessons), CSS, vendored d3
 tests/          invariants asserted against the emitted artifacts
-dist/           graph.json + course.json + the static bundle; never committed
+dist/           index.json + notes/ + course.json + the static bundle; never committed
 ```
 
 Both compilers are deterministic: no timestamps, a content hash over the payload, and
@@ -121,7 +121,8 @@ python3 -m http.server 8080 --directory dist
 ```
 
 Open http://localhost:8080. Serve it over `127.0.0.1` or `localhost` rather than
-opening the file directly, because the page fetches `graph.json`.
+opening the file directly, because the page fetches `index.json` and then one note
+body per click.
 
 ## Layout
 
@@ -166,6 +167,15 @@ Nathan the on-screen foil, and Asher Siegel the fictional mirror are three nodes
 not one. The same for Holmes, Deep-Voice Elizabeth, and Dropout Holmes. The
 ontology is the argument.
 
+**An index and a body per note, not one bundle.** Every rendered note in one file
+is fine at thirty nodes and is the first thing that breaks at a few thousand:
+roughly five kilobytes each means tens of megabytes parsed before the first circle
+appears. The map loads `index.json` with what the canvas, the search and the lesson
+layer need, then fetches `notes/<id>.json` when someone opens a note, and caches it
+for the session. The split is asserted rather than trusted: a test fails if a body
+or a source list creeps back into the index, and the content hash covers both sides,
+so a prose edit still changes the build's identity.
+
 **Sources are data, and the build polices them.** Each note carries at least two
 `sources:` entries, and every factual claim in the body carries an inline citation
 link. The compiler enforces this in both directions: a body link that is not in the
@@ -176,7 +186,7 @@ The one artifact that started this rule was cut and later reinstated: a
 script-delivery app that had no source until a Guardian interview supplied one. The
 note records that history rather than hiding it.
 
-**Subdomain, not subpath.** A root-relative `./graph.json` fetch and clean hash
+**Subdomain, not subpath.** A root-relative `./index.json` fetch and clean hash
 routing are worth more than shared domain authority. `atlas.returnspace.net` is
 the intended home.
 

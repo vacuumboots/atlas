@@ -1,6 +1,6 @@
 """Invariants the build promises, asserted against the artifacts it emits.
 
-These run against dist/graph.json and dist/course.json rather than the source
+These run against dist/index.json, dist/notes/ and dist/course.json rather than the source
 notes, because the artifacts are what ships. The compilers enforce most of this
 already; the tests exist so a regression in either compiler is caught by a test
 runner rather than by reading a diff.
@@ -17,9 +17,14 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GRAPH = ROOT / "dist" / "graph.json"
+INDEX = ROOT / "dist" / "index.json"
+NOTES = ROOT / "dist" / "notes"
 COURSE = ROOT / "dist" / "course.json"
 PYTHON = sys.executable
+
+
+def note_body(node_id: str) -> dict:
+    return json.loads((NOTES / f"{node_id}.json").read_text(encoding="utf-8"))
 
 
 def build() -> None:
@@ -52,13 +57,37 @@ class GraphArtifact(unittest.TestCase):
         subprocess.run(
             [PYTHON, "scripts/build_graph.py", "--strict"], cwd=ROOT, check=True
         )
-        cls.graph = json.loads(GRAPH.read_text(encoding="utf-8"))
+        cls.graph = json.loads(INDEX.read_text(encoding="utf-8"))
         cls.ids = {node["id"] for node in cls.graph["nodes"]}
 
     def test_meta_counts_match_payload(self) -> None:
         meta = self.graph["meta"]
         self.assertEqual(meta["node_count"], len(self.graph["nodes"]))
         self.assertEqual(meta["edge_count"], len(self.graph["edges"]))
+
+    def test_index_carries_no_bodies(self) -> None:
+        # The whole point of the split: a regression that inlines the rendered HTML
+        # or the source list back into the index puts the payload back to tens of
+        # megabytes at scale, and nothing else in the build would notice.
+        for node in self.graph["nodes"]:
+            with self.subTest(node=node["id"]):
+                self.assertNotIn("html", node)
+                self.assertNotIn("sources", node)
+                self.assertNotIn("source_path", node)
+                self.assertIsInstance(node["source_count"], int)
+
+    def test_every_node_has_a_body_file(self) -> None:
+        for node in self.graph["nodes"]:
+            with self.subTest(node=node["id"]):
+                body = note_body(node["id"])
+                self.assertEqual(body["id"], node["id"])
+                self.assertIn("<p>", body["html"])
+                self.assertEqual(len(body["sources"]), node["source_count"])
+
+    def test_no_orphan_body_files(self) -> None:
+        # A removed node must not leave its prose behind on the deployed host.
+        on_disk = {path.stem for path in NOTES.glob("*.json")}
+        self.assertEqual(sorted(on_disk - self.ids), [])
 
     def test_every_edge_endpoint_is_a_node(self) -> None:
         for edge in self.graph["edges"]:
@@ -79,7 +108,7 @@ class GraphArtifact(unittest.TestCase):
         for node in self.graph["nodes"]:
             with self.subTest(node=node["id"]):
                 self.assertGreaterEqual(
-                    len(set(node["sources"])),
+                    len(set(note_body(node["id"])["sources"])),
                     2,
                     f"{node['id']} has fewer than two distinct sources",
                 )
@@ -91,26 +120,46 @@ class GraphArtifact(unittest.TestCase):
         from urllib.parse import unquote
 
         for node in self.graph["nodes"]:
-            html = unquote(node["html"])
-            for url in node["sources"]:
+            body = note_body(node["id"])
+            html = unquote(body["html"])
+            for url in body["sources"]:
                 with self.subTest(node=node["id"], url=url):
                     self.assertIn(unquote(url).rstrip("/"), html.rstrip("/"))
 
     def test_external_links_open_in_a_new_tab(self) -> None:
         for node in self.graph["nodes"]:
-            if "http" not in node["html"]:
+            html = note_body(node["id"])["html"]
+            if "http" not in html:
                 continue
             with self.subTest(node=node["id"]):
-                self.assertIn('target="_blank"', node["html"])
-                self.assertIn('rel="noopener"', node["html"])
+                self.assertIn('target="_blank"', html)
+                self.assertIn('rel="noopener"', html)
 
     def test_hash_is_stable_across_rebuilds(self) -> None:
         first = self.graph["meta"]["content_hash"]
         subprocess.run(
             [PYTHON, "scripts/build_graph.py", "--strict"], cwd=ROOT, check=True
         )
-        again = json.loads(GRAPH.read_text(encoding="utf-8"))
+        again = json.loads(INDEX.read_text(encoding="utf-8"))
         self.assertEqual(first, again["meta"]["content_hash"])
+
+    def test_hash_covers_the_bodies(self) -> None:
+        # The index can be unchanged while a note's prose is rewritten, so the hash
+        # has to cover the bodies too. Recomputed here from the artifacts, which
+        # pins the definition: index nodes, edges, and every body's HTML.
+        import hashlib
+
+        payload = {
+            "nodes": self.graph["nodes"],
+            "edges": self.graph["edges"],
+            "notes": [
+                [node_id, note_body(node_id)["html"]] for node_id in sorted(self.ids)
+            ],
+        }
+        digest = hashlib.sha256(
+            json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        ).hexdigest()
+        self.assertEqual(digest, self.graph["meta"]["content_hash"])
 
     def test_no_wall_clock_in_payload(self) -> None:
         blob = json.dumps(self.graph)
@@ -122,7 +171,7 @@ class CourseArtifact(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         build()
-        cls.graph = json.loads(GRAPH.read_text(encoding="utf-8"))
+        cls.graph = json.loads(INDEX.read_text(encoding="utf-8"))
         cls.course = json.loads(COURSE.read_text(encoding="utf-8"))
         cls.ids = {node["id"] for node in cls.graph["nodes"]}
         cls.type_of = {node["id"]: node["type"] for node in cls.graph["nodes"]}
@@ -211,12 +260,20 @@ class CourseArtifact(unittest.TestCase):
 
 class Determinism(unittest.TestCase):
     def test_rebuild_is_byte_identical(self) -> None:
+        def snapshot() -> tuple[bytes, bytes, bytes]:
+            bodies = b"".join(
+                path.name.encode() + path.read_bytes()
+                for path in sorted(NOTES.glob("*.json"))
+            )
+            return INDEX.read_bytes(), COURSE.read_bytes(), bodies
+
         build()
-        graph_bytes = GRAPH.read_bytes()
-        course_bytes = COURSE.read_bytes()
+        first_index, first_course, first_bodies = snapshot()
         build()
-        self.assertEqual(graph_bytes, GRAPH.read_bytes())
-        self.assertEqual(course_bytes, COURSE.read_bytes())
+        index_bytes, course_bytes, bodies = snapshot()
+        self.assertEqual(first_index, index_bytes)
+        self.assertEqual(first_course, course_bytes)
+        self.assertEqual(first_bodies, bodies)
 
 
 if __name__ == "__main__":

@@ -84,12 +84,21 @@ Reproduce:
 ```bash
 R="--resolve atlas.returnspace.net:443:143.110.130.232"
 curl -sI $R https://atlas.returnspace.net/ | head -1
-for f in index.html app.js style.css graph.json vendor/d3.v7.min.js; do
+for f in index.html app.js style.css index.json vendor/d3.v7.min.js; do
   a=$(shasum -a 256 "dist/$f" | cut -d' ' -f1)
   b=$(curl -s $R "https://atlas.returnspace.net/$f?cb=$RANDOM" | shasum -a 256 | cut -d' ' -f1)
   [ "$a" = "$b" ] && echo "ok   $f" || echo "DIFF $f"
 done
+n=emma-stone
+a=$(shasum -a 256 "dist/notes/$n.json" | cut -d' ' -f1)
+b=$(curl -s $R "https://atlas.returnspace.net/notes/$n.json?cb=$RANDOM" | shasum -a 256 | cut -d' ' -f1)
+[ "$a" = "$b" ] && echo "ok   notes/$n.json" || echo "DIFF notes/$n.json"
 ```
+
+The block above it is the run from 2026-11-27, before the index split: `graph.json`
+no longer exists, and the same per-file check now covers `index.json` plus one
+sampled note body. Note bodies live under `/notes/<id>.json` and need the same
+short cache as the index, since a note's URL is stable across edits of its prose.
 
 The `--resolve` flag is not optional on this Mac: the local resolver cached the
 NXDOMAIN from before the record existed, so plain `curl` fails with "could not
@@ -123,9 +132,10 @@ gh secret set ATLAS_SSH_KEY < ~/.ssh/atlas_deploy
 
 ## Reproducibility
 
-`graph.json` is byte-identical on any machine: the payload carries no timestamp,
-`meta.content_hash` identifies the dataset, and `SOURCE_DATE_EPOCH` adds an opt-in
-build stamp without changing the bytes. CI rebuilds the file and `cmp`s it against
+`index.json`, `notes/*.json` and `course.json` are byte-identical on any machine: the
+payload carries no timestamp, `meta.content_hash` identifies the dataset (and covers
+the note bodies, so a prose edit changes it), and `SOURCE_DATE_EPOCH` adds an opt-in
+build stamp without changing the bytes. CI rebuilds the files and `cmp`s them against
 the first build, so a reintroduced timestamp fails the run rather than quietly
 breaking every future hash check.
 

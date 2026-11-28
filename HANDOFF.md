@@ -25,8 +25,10 @@ target, delivering locally (failures still reach chat).
   link that is missing from the frontmatter and warns on a listed source that is never
   cited.
 - `vault/` holds <!-- facts:note_count -->32<!-- /facts --> notes, all edges resolving, compiled without errors or warnings.
-- `dist/graph.json` builds in about 0.2 seconds: <!-- facts:node_count -->32<!-- /facts --> nodes,
+- `dist/index.json` builds in about 0.2 seconds: <!-- facts:node_count -->32<!-- /facts --> nodes,
   <!-- facts:typed_edges -->90<!-- /facts --> typed edges, <!-- facts:mention_edges -->126<!-- /facts --> wikilink mentions.
+  Note bodies ship separately (<!-- facts:payload -->62K index, 105K across 32 note bodies<!-- /facts -->),
+  fetched one at a time when a note is opened.
 - **The course has <!-- facts:module_count -->12<!-- /facts --> modules** and <!-- facts:reading_count -->53<!-- /facts --> readings,
   <!-- facts:authored_count -->1<!-- /facts --> of them taught with full session notes. <!-- facts:teaching_coverage -->32 of 32 nodes are taught<!-- /facts -->,
   against a coverage checklist of <!-- facts:core_items -->52<!-- /facts --> items (`COVERAGE.md`).
@@ -48,7 +50,7 @@ target, delivering locally (failures still reach chat).
 .venv/bin/python scripts/docs_facts.py --write    # --check is what CI runs
 
 # inspect the compiled data
-python3 -c "import json;d=json.load(open('dist/graph.json'));print(d['meta'])"
+python3 -c "import json;d=json.load(open('dist/index.json'));print(d['meta'])"
 ```
 
 The venv is already created. If it is missing:
@@ -58,7 +60,7 @@ The venv is already created. If it is missing:
 
 - `dist/` is gitignored and is not committed. `scripts/preview.sh` recreates it.
   Opening `dist/index.html` from the filesystem fails because the page fetches
-  `graph.json`; serve it over HTTP.
+  `index.json` and `notes/`; serve it over HTTP.
 - Node ids are filenames. Renaming a note breaks every edge and wikilink that
   points at it, and the build lists each one, so rename in one pass.
 - `era` is a closed list of five values. A year range belongs in `year_start`
@@ -83,7 +85,7 @@ runs the tests, compiles both artifacts, and deploys to `/srv/returnspace/atlas`
 ## Course layer
 
 `course/syllabus.yml` holds <!-- facts:module_count -->12<!-- /facts --> modules and <!-- facts:reading_count -->53<!-- /facts --> readings.
-`scripts/build_course.py` resolves every reading against `graph.json` and emits
+`scripts/build_course.py` resolves every reading against `index.json` and emits
 `dist/course.json`. `course/README.md` documents the format. The UI's Course mode lives
 in `web/course.js` + `web/course.css`, and talks to the map only through `window.atlas`
 in `app.js`. Two tests guard the curriculum: every node must be a reading somewhere, and

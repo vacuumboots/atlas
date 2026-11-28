@@ -69,10 +69,10 @@ def save_state(state: dict) -> None:
 
 
 def node_ids() -> set[str]:
-    graph = ROOT / "dist" / "graph.json"
-    if not graph.exists():
+    index = ROOT / "dist" / "index.json"
+    if not index.exists():
         return set()
-    data = json.loads(graph.read_text(encoding="utf-8"))
+    data = json.loads(index.read_text(encoding="utf-8"))
     return {node["id"] for node in data["nodes"]}
 
 

@@ -30,7 +30,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GRAPH = ROOT / "dist" / "graph.json"
+INDEX = ROOT / "dist" / "index.json"
+NOTES = ROOT / "dist" / "notes"
 COURSE = ROOT / "dist" / "course.json"
 VAULT = ROOT / "vault"
 
@@ -49,11 +50,11 @@ SLOT = re.compile(
 
 def collect() -> dict[str, str]:
     """Render every fact from the built artifacts. Nothing here is hand-written."""
-    for path in (GRAPH, COURSE):
+    for path in (INDEX, COURSE):
         if not path.exists():
             raise FileNotFoundError(f"missing {path.relative_to(ROOT)}; build first")
 
-    graph = json.loads(GRAPH.read_text(encoding="utf-8"))
+    graph = json.loads(INDEX.read_text(encoding="utf-8"))
     course = json.loads(COURSE.read_text(encoding="utf-8"))
     gmeta = graph["meta"]
     cmeta = course["meta"]
@@ -120,6 +121,13 @@ def collect() -> dict[str, str]:
             f"{counts['missing']} missing of {len(rows)} core-checklist items"
         ),
         "teaching_coverage": teaching_line,
+        # The index/body split only earns its keep if the index stays small, so the
+        # sizes are measured rather than asserted in prose.
+        "payload": (
+            f"{(INDEX.stat().st_size) // 1024}K index, "
+            f"{sum(p.stat().st_size for p in NOTES.glob('*.json')) // 1024}K across "
+            f"{len(list(NOTES.glob('*.json')))} note bodies"
+        ),
         "build_line": (
             "```\n"
             f"Compiled {modules} modules, {cmeta['reading_count']} readings "

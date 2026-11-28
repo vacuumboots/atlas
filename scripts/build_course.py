@@ -2,7 +2,7 @@
 """Compile course/syllabus.yml against the graph.
 
 The course is content, but it is not free text: every node id is resolved
-against dist/graph.json, and every exam answer is asserted against an edge or a
+against dist/index.json, and every exam answer is asserted against an edge or a
 node type that actually exists. If the vault changes underneath a lesson, the
 build fails instead of teaching something the map no longer supports.
 """
@@ -20,7 +20,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 SYLLABUS = ROOT / "course" / "syllabus.yml"
-GRAPH = ROOT / "dist" / "graph.json"
+GRAPH = ROOT / "dist" / "index.json"
 OUT = ROOT / "dist" / "course.json"
 
 
@@ -93,7 +93,7 @@ def main() -> int:
                     "type": node["type"],
                     "era": node["era"],
                     "year_start": node["year_start"],
-                    "source_count": len(node["sources"]),
+                    "source_count": node.get("source_count", 0),
                 }
             )
         if len(readings) < 2:
@@ -113,7 +113,7 @@ def main() -> int:
                     "year_start": node["year_start"],
                     "year_end": node["year_end"],
                     "degree": node["degree"],
-                    "sources": len(node["sources"]),
+                    "sources": node.get("source_count", 0),
                 }
             )
 
@@ -163,7 +163,7 @@ def main() -> int:
                         "type": node["type"],
                         "era": node["era"],
                         "year_start": node["year_start"],
-                        "source_count": len(node["sources"]),
+                        "source_count": node.get("source_count", 0),
                     }
                 )
 

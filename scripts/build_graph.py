@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Compile an Obsidian Markdown vault with typed YAML edges into a validated
-graph.json bundle for static web visualization.
+index.json bundle plus one JSON body per note for the static web map.
 
 Four passes:
   1. Discovery and schema validation.
@@ -30,7 +30,8 @@ import yaml
 ROOT_DIR = Path(__file__).resolve().parent.parent
 VAULT_DIR = ROOT_DIR / "vault"
 DIST_DIR = ROOT_DIR / "dist"
-OUTPUT_FILE = DIST_DIR / "graph.json"
+OUTPUT_FILE = DIST_DIR / "index.json"
+NOTES_DIR = DIST_DIR / "notes"
 
 REQUIRED_FIELDS = {"title", "type", "summary"}
 ALLOWED_TYPES = {
@@ -352,14 +353,43 @@ def build(strict: bool = False) -> int:
     node_list = [nodes[k] for k in sorted(nodes)]
     edge_list = sorted(edges, key=lambda e: e["id"])
 
+    # The map loads an index and fetches one body per click. A rendered note body
+    # in every node makes a single file tens of megabytes at a few thousand nodes,
+    # which is the first thing that breaks at scale: the browser parses all of it
+    # before the first circle appears. The index keeps what the map, the search and
+    # the lesson layer need; the prose and the source list live in their own file.
+    index_nodes: list[dict] = []
+    note_files: dict[str, dict] = {}
+    for node in node_list:
+        note_files[node["id"]] = {
+            "id": node["id"],
+            "html": node["html"],
+            "sources": node["sources"],
+        }
+        lean = {
+            key: value
+            for key, value in node.items()
+            if key not in ("html", "sources", "source_path")
+        }
+        lean["source_count"] = len(node["sources"])
+        index_nodes.append(lean)
+
     # Deterministic output: no wall-clock timestamps in the payload. A build on
     # the runner and a build on a laptop must produce identical bytes, or every
     # deploy shows a diff and no shipped file can be hash-verified against source.
-    # content_hash is the thing to compare, and SOURCE_DATE_EPOCH gives an opt-in
-    # build stamp without breaking that.
+    # content_hash covers the bodies too, so a prose edit that leaves the index
+    # untouched still changes the hash. SOURCE_DATE_EPOCH gives an opt-in build
+    # stamp without breaking that.
     digest = hashlib.sha256(
         json.dumps(
-            {"nodes": node_list, "edges": edge_list},
+            {
+                "nodes": index_nodes,
+                "edges": edge_list,
+                "notes": [
+                    [node_id, note_files[node_id]["html"]]
+                    for node_id in sorted(note_files)
+                ],
+            },
             sort_keys=True,
             separators=(",", ":"),
         ).encode("utf-8")
@@ -385,18 +415,35 @@ def build(strict: bool = False) -> int:
             int(epoch), timezone.utc
         ).isoformat(timespec="seconds")
 
-    payload = {"meta": meta, "nodes": node_list, "edges": edge_list}
+    payload = {"meta": meta, "nodes": index_nodes, "edges": edge_list}
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     OUTPUT_FILE.write_text(
         json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
     )
+
+    # A removed node must not leave a body behind: the browser would happily serve
+    # a note the graph no longer has an edge to.
+    NOTES_DIR.mkdir(parents=True, exist_ok=True)
+    for stale in NOTES_DIR.glob("*.json"):
+        if stale.stem not in note_files:
+            stale.unlink()
+    for node_id, body in note_files.items():
+        (NOTES_DIR / f"{node_id}.json").write_text(
+            json.dumps(body, ensure_ascii=False), encoding="utf-8"
+        )
+
+    index_bytes = OUTPUT_FILE.stat().st_size
+    body_bytes = sum(
+        (NOTES_DIR / f"{node_id}.json").stat().st_size for node_id in note_files
+    )
     print(
-        f"Built {payload['meta']['node_count']} nodes, "
-        f"{payload['meta']['edge_count']} edges "
+        f"Built {meta['node_count']} nodes, {meta['edge_count']} edges "
         f"({sum(1 for e in edges if e['explicit'])} typed, "
         f"{sum(1 for e in edges if not e['explicit'])} mentions) -> "
-        f"{OUTPUT_FILE.relative_to(ROOT_DIR)}"
+        f"{OUTPUT_FILE.relative_to(ROOT_DIR)} ({index_bytes // 1024}K index, "
+        f"{body_bytes // 1024}K across {len(note_files)} bodies in "
+        f"{(NOTES_DIR.relative_to(ROOT_DIR))}/)"
     )
     return 0
 

@@ -174,7 +174,7 @@ function compareBlock(rows) {
 }
 
 function openOnMap(nodeId, attempt = 0) {
-  // A deep link can land here before app.js has fetched graph.json, so retry a
+  // A deep link can land here before app.js has fetched index.json, so retry a
   // few times rather than silently doing nothing.
   if (!window.atlas || !window.atlas.has(nodeId)) {
     if (attempt < 25) setTimeout(() => openOnMap(nodeId, attempt + 1), 200);
