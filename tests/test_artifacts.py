@@ -143,12 +143,20 @@ class GraphArtifact(unittest.TestCase):
         # sides are unquoted first: Markdown decodes %28 and %29 inside hrefs.
         from urllib.parse import unquote
 
+        import html as html_module
+
+        def normalise(text: str) -> str:
+            # Markdown writes & as &amp; in hrefs, so a citation with a query string
+            # would never match its own source list. Both sides get the same
+            # treatment: percent-decoded, entity-decoded, no trailing slash.
+            return unquote(html_module.unescape(text)).rstrip("/")
+
         for node in self.graph["nodes"]:
             body = note_body(node["id"])
-            html = unquote(body["html"])
+            html = normalise(body["html"])
             for url in body["sources"]:
                 with self.subTest(node=node["id"], url=url):
-                    self.assertIn(unquote(url).rstrip("/"), html.rstrip("/"))
+                    self.assertIn(normalise(url), html)
 
     def test_external_links_open_in_a_new_tab(self) -> None:
         for node in self.graph["nodes"]:

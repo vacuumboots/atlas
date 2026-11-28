@@ -121,7 +121,7 @@ modules:
   - id: "03-rehearsal"
     title: "Module IV: Building the Room"
     years: [2013, 2025]
-    types: [work, mechanism, artifact, persona]
+    types: [work, mechanism, artifact, persona, person]
     readings: [nathan-for-you, finding-frances, smokers-allowed, rehearsal-s01e01-orange-juice-no-pulp, rehearsal-s01e02-scion, rehearsal-s01e03-gold-digger, rehearsal-s01e04-the-fielder-method, kor-skeet, angela, bill-heath, the-rehearsal, chest-laptop-harness, alligator-lounge-replica, airport-terminal-replica, character-nathan, the-fielder-method]
     compare: [nathan-for-you, finding-frances, the-rehearsal]
     essay: |
