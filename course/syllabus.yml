@@ -444,6 +444,215 @@ modules:
       they're playing a character I created", is reported but disputed. Treat it
       as an allegation. Note who benefits from each reading: if it is true, the
       performance is a defence. If it is false, the performance was the crime.
+    objectives:
+      - "Sort the voice evidence into testimony from colleagues, testimony from the family, expert caution and filmed record, and state what each kind can and cannot establish."
+      - "Separate what the turtleneck and the Forbes portrait support (borrowed authority) from what they cannot support (intent to defraud)."
+      - "Explain why the disputed quotation is held as an allegation, and what the course loses by repeating it as fact or dropping it entirely."
+      - "Keep what the record establishes, what the film alleges and what the culture repeats as three separate statements about the same person."
+    terms:
+      - term: "Persona"
+        gloss: >
+          A public character assembled from parts that can be listed, such as a
+          register, a garment and a gaze. This module treats its existence as a
+          claim in the record rather than a settled fact.
+      - term: "Testimony"
+        gloss: >
+          A first-hand account from somebody who was in the room. In this file it
+          comes from inside the company and from the family, and the two conflict,
+          which is why it is weighed rather than counted.
+      - term: "Allegation"
+        gloss: >
+          A reported claim kept with its provenance and its denials attached,
+          neither adopted as fact nor removed from the record. The disputed
+          quotation is the module's example of the form.
+      - term: "Borrowed authority"
+        gloss: >
+          Credibility taken from an existing silhouette instead of earned in the
+          room. The garment assigns a role, and a role is harder to cross-examine
+          than a claim.
+      - term: "Leak"
+        gloss: >
+          The moment the register relaxes and the persona shows its seam,
+          documented in private footage where sentences go unfinished. A leak is
+          evidence of a boundary, not evidence of what sits behind it.
+      - term: "Custody of the persona"
+        gloss: >
+          Who operates the public self: the subject, or somebody else holding
+          authority over her affairs while she is unavailable. The module's
+          example is an account run by a partner while she is in prison.
+    sessions:
+      - id: "01-original-s1"
+        title: "Session 1: Reading a persona off the public record"
+        minutes: 90
+        readings: [elizabeth-holmes, deep-voice-elizabeth, black-turtleneck]
+        lecture: |
+          Begin with what nobody disputes. For the years that matter, a founder
+          spoke in a register far below her ordinary voice, wore a black
+          turtleneck as a daily uniform, and held a gaze that the notes describe
+          as eye contact that does not release. Deep-Voice Elizabeth lists those
+          as vocal and physical markers, and this session treats the list as a
+          specification. A persona, for this course, is a public character
+          assembled from parts that can be named. The test of a reading is
+          whether the parts on the list are doing the work the reader says they
+          are doing.
+
+          The second move is to sort the file, because there is no single file.
+          Testimony from inside the company says the register came off. Former
+          colleagues told a podcast that a higher voice surfaced occasionally,
+          particularly after drinking. Testimony from the family says the
+          opposite, that the baritone is natural and shared with a grandmother.
+          A voice scientist calls the register very extreme and adds the
+          caution that a voice can change without its owner intending it. That
+          caution is the most useful sentence in the dispute, because it
+          separates the sound from the cause: a register can be real as sound
+          and still not be the voice somebody used at home. Alongside the
+          testimony there is footage, more than a hundred hours of internal
+          company video leaked to a documentary, in which the register holds,
+          and one employee's recollection of an evening when it did not.
+
+          Keep three questions apart when you read that list. What did she sound
+          like is answered best by the footage and by the people who were in the
+          room. Why did she sound like that is answered by nobody, because the
+          family's denial and the colleagues' memory are both testimony and
+          neither produces a record. What should we conclude is not a factual
+          question at all, and the moment a reader collapses it into the first
+          two the file turns into a verdict. Elizabeth Holmes keeps them apart
+          by saying plainly that the record holds testimony from inside the
+          company against testimony from the family, with an archive in which
+          the register never slips.
+
+          The best small item in the file is a joke, and it is worth two
+          minutes. Asked on camera for her favourite Star Wars sound, she
+          answers Yoda. Invited to do the voice, she pauses and delivers the
+          line about doing and not trying in the same deep mumble. If the
+          register were a costume, a bit for a laugh is the moment to drop it,
+          and she does not. The item settles nothing. It is the closest thing in
+          the file to a natural experiment, and the honest result of an
+          experiment that fails to decide is a failure to decide.
+
+          Then take the uniform seriously, because it is the part that can be
+          sourced. The Black Turtleneck records a documented borrowing, a
+          designer look dating to 2007 and an admiration for Steve Jobs treated
+          as deliberate, and it records the Forbes portrait in a black polo neck
+          holding a vial of blood, which is the image most of the coverage still
+          reaches for. Fashion scholarship reads a uniform as a tool of
+          authority and notes that women in public life are read through their
+          clothes more closely than men. The interpretive claim to test is the
+          note's own: a person in a uniform reads as a role rather than a claim,
+          and a role is harder to cross-examine. What that licenses is narrow.
+          It says she bought credibility from a silhouette. It does not say she
+          bought it in order to lie, and the note is careful to say that the
+          costume was never the lie.
+
+          Finish on venue, because the notes disagree in emphasis and the
+          disagreement is teachable. One note describes an archive in which the
+          register never slips. Another locates the leak in private footage at
+          home, where the register relaxes and sentences go unfinished. Those
+          are not two facts about the same evidence. They are two kinds of room,
+          and the question to hold is which room counts as the persona and which
+          counts as the person. A public appearance is built to be looked at. A
+          home is not. The leak, when it is found, is evidence that the
+          character had a boundary, not evidence of what was behind it.
+
+          Leave the session with the discipline the module needs. A costume can
+          establish a decision about presentation. Testimony can establish that
+          people heard something different. Neither can establish that a
+          character existed and that its owner knew it, and that gap is where
+          the next session lives.
+        discussion:
+          - "The footage holds the register and one employee remembers an evening when it did not. Which of those is better evidence about whether a persona existed, and what would change your answer?"
+          - "A garment that makes a person read as a role rather than a claim: is that deception, or the ordinary way authority is worn? Argue it from the Forbes portrait and the designer look."
+          - "The voice scientist separates what a voice does from why it does it. If intent cannot be established, is persona still the right word for what the notes describe?"
+      - id: "01-original-s2"
+        title: "Session 2: The quotation you cannot use"
+        minutes: 90
+        readings: [elizabeth-holmes, deep-voice-elizabeth]
+        lecture: |
+          The module's hardest object is one sentence. The portrayal, the line
+          goes, is not of her but of a character she created. The Elizabeth
+          Holmes note records its provenance exactly: it was reported by the New
+          York Times, it is disputed by Holmes and Evans, and the film addresses
+          the dispute on screen while noting that the reporter stands by the
+          remark without producing evidence. Read the sentence again, because it
+          is a model of the course's method. The graph keeps the quote, names
+          the paper, names the denials, and refuses to add the fourth thing
+          every retelling adds, which is a decision about who is lying.
+
+          Why the sentence matters is structural. It is the only claim here that
+          would convert the whole course into a single question. If it is true,
+          the performance is a defence, and the person behind it was protected
+          by a character she had made. If it is false, the performance was the
+          crime, and the character was not a shield but the instrument. Two
+          readings, opposite verdicts, and the same evidence underneath:
+          reported, disputed, unproven. A course that picks a side here is not
+          being brave. It is spending the module's credibility on a coin flip.
+
+          There are two failure modes, and they are opposite mistakes. The first
+          is repetition: teach the line as fact and every claim downstream
+          inherits it, which the note says outright. The second is suppression:
+          drop the line because it cannot be proved, and the course loses the
+          most useful sentence in the file, the one that tells a reader what the
+          dispute was about. The third option is what the vault does, and it is
+          worth naming as a procedure. Identify the publication that reported
+          the claim and what it has produced. Name the people who deny it. Say
+          what evidence would settle it and whether anyone holds it. Write the
+          sentence at the level the evidence supports, and if the argument needs
+          the claim to be true, rebuild the argument so that it does not.
+
+          The film answers the problem formally, and that is the part of this
+          session about authorship rather than ethics. The notes record that the
+          film never addresses the voice directly, though it is the first thing
+          every retelling reaches for. What it does instead is cast an actor to
+          supply the voice in the reenactments, so the audience hears the
+          register performed by somebody who was cast for it. That is staging a
+          contested surface instead of narrating a contested claim. A lecture
+          cannot do that. A course can only do the slower thing, which is to
+          keep the layers apart and say which one is speaking.
+
+          Then take the custody question, because it changes what a persona is.
+          Evans acknowledges on camera that he runs her X account, which turns
+          the persona from a performance into an arrangement: the public self is
+          operated by somebody else while its owner is in prison. The same note
+          records that her likeness was scanned before prison, licensed
+          afterwards by the man who holds power of attorney, and performed by an
+          actor whose consent was not asked. Three different hands on one public
+          character, and the course's three layers sit on top of each other in a
+          single paragraph. Subject, persona, author: the person, the character,
+          and whoever is currently authorised to run the character.
+
+          That is why this graph labels the node a persona even though the claim
+          is unsettled, and why the label is not a verdict. Deep-Voice Elizabeth
+          says the node is a persona because the claim is in the record, not
+          because the claim is settled. Hold that as the module's discipline.
+          The record establishes what was reported, by whom, and what was
+          denied. The film alleges. The culture repeats. Three sentences about
+          the same person, and the whole job is to stop them merging into one.
+        discussion:
+          - "The line is reported, denied and never evidenced. Write the sentence you would put in a course, then defend the part you left out of it."
+          - "If the claim is true the performance is a defence; if false the performance was the crime. Which reading does the film's refusal to address the voice directly support, and does a refusal count as evidence?"
+          - "An account run by a partner while she is in prison makes the persona a question of custody. Does a public character operated by somebody else still belong to the person it depicts?"
+    assignment:
+      title: "Written work: the evidence, the costume and the sentence you cannot write"
+      length_words: 1000
+      prompt: |
+        Take the dispute over the voice and one item of costume evidence, and
+        write an argument about what the public record can establish about
+        Holmes's persona and where the argument has to stop. Use the terms from
+        this module. Do not retell the Theranos story and do not retell the
+        biography.
+
+        Quote the disputed line only in a form you can defend, and say what you
+        are not claiming in doing so. Keep the subject, the persona and whoever
+        operates the public self as three separate things. A reader who has
+        followed the case should finish knowing something about the evidence
+        that they would not have said on their own.
+      criteria:
+        - "Separates testimony from inside the company, testimony from the family, expert caution and filmed record, and gives each a different weight rather than counting sources."
+        - "States what the costume supports without claiming that it establishes intent to defraud."
+        - "Writes the disputed quotation at the level the evidence supports and says explicitly what the sentence is not claiming."
+        - "Keeps the subject, the persona and whoever operates the public self distinct, and names the person running the account."
+        - "Uses at least two readings from this module, cited by title, and keeps what the film alleges apart from what the record establishes."
+        - "Makes no claim about a date, a credit or a number that the notes do not support."
 
   - id: "02-adaptation"
     title: "Module III: The Scripted Doubling"

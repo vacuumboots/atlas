@@ -41,7 +41,7 @@ between reading and looking is one click.
 
 **A taught module** is the deepest level: objectives, two 90-minute sessions with
 prose lectures, a seminar list, definitions, and a written assignment with criteria.
-<!-- facts:authored_count -->3<!-- /facts --> of <!-- facts:module_count -->12<!-- /facts --> is written that way so far. The overview page states the count rather
+<!-- facts:authored_count -->4<!-- /facts --> of <!-- facts:module_count -->12<!-- /facts --> is written that way so far. The overview page states the count rather
 than implying the rest are finished.
 
 The course is not a separate write-up. It is YAML compiled against the graph: every
