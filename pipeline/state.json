@@ -66,6 +66,12 @@
       "status": "done",
       "updated": "2026-11-28T02:03:20+00:00"
     },
+    "michael-koman": {
+      "agent": "cron-atlas",
+      "note": "vault/01-people/michael-koman.md, 498 words, 8 sources",
+      "status": "done",
+      "updated": "2026-11-28T05:08:01+00:00"
+    },
     "smokers-allowed": {
       "agent": "hermes-mac",
       "note": "new work node: 3 sources, taught in Module III, prefigures The Rehearsal",

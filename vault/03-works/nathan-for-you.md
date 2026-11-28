@@ -20,7 +20,7 @@ sources:
 
 ## Premise and the rule
 
-Created by [[nathan-fielder]] and Michael Koman, and grown directly out of the "Nathan on
+Created by [[nathan-fielder]] and [[michael-koman]], and grown directly out of the "Nathan on
 Your Side" segment on [[this-hour-has-22-minutes]], where Fielder played a consumer
 advocate. It ran four seasons and 32 episodes on Comedy Central between February 2013 and
 November 2017, at 21 minutes an episode

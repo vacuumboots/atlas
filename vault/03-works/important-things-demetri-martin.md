@@ -51,7 +51,7 @@ that the show did not sanction
 Benjamin appeared in eight episodes and had a writing credit on seven
 ([Wikipedia](https://en.wikipedia.org/wiki/Important_Things_with_Demetri_Martin)).
 
-Martin, Charlie Siskel, Michael Koman and Jon Stewart were the executive producers,
+Martin, Charlie Siskel, [[michael-koman]] and Jon Stewart were the executive producers,
 with Busboy Productions and Person Global producing
 ([PR Newswire](https://www.prnewswire.com/news-releases/important-announcement-comedy-centralsr-important-things-with-demetri-martin-returns-for-a-second-season-on-thursday-february-4-at-1000-pm-81229827.html)).
 Koman later created [[nathan-for-you]] with Fielder, a series that grew out of

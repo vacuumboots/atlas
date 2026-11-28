@@ -35,7 +35,7 @@ standard that makes [[the-rehearsal]] a provocation rather than a neutral experi
 
 ## Connections across the universe
 
-- Executive produced by [[nathan-fielder]] with Michael Koman and Clark Reinking
+- Executive produced by [[nathan-fielder]] with [[michael-koman]] and Clark Reinking
   ([Wikipedia](https://en.wikipedia.org/wiki/How_To_with_John_Wilson)), which puts the
   unscripted pole of his taste on the record, and is the one place in this graph where
   his role is support rather than control.
