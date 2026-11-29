@@ -1270,6 +1270,170 @@ modules:
       The co-director matters here as much as the on-screen pair. Oppenheim arrives
       from observational documentary, which is why the house footage reads as
       patience rather than interrogation, and why the film can afford to wait.
+    objectives:
+      - "Distinguish what a long domestic shoot records from what a single arranged interview records, using one sequence from the Del Mar act."
+      - "Explain how a subject who knows where the camera is still performs, and why that does not make the footage fiction."
+      - "Describe the structural problem the film inherits when its subject enters prison, and name the decision that keeps it running."
+      - "Judge what a performance of a person can establish that footage of the person cannot, and state what it costs."
+    terms:
+      - term: "Domestic access"
+        gloss: >
+          Filming inside a private household over days rather than in an arranged
+          interview, so the record is of routine rather than of a meeting. It buys
+          proximity and duration, not an admission.
+      - term: "Custody of a persona"
+        gloss: >
+          The public self held and operated by somebody other than its owner, as
+          Billy Evans holds power of attorney, posts in Holmes's voice and licenses
+          her likeness once she is in prison.
+      - term: "Surrogate layer"
+        gloss: >
+          The part of a documentary in which actors stand in for an absent subject
+          and the audience is told. The disclosure is the point, not a loophole.
+      - term: "Consent asymmetry"
+        gloss: >
+          Two reproductions of one woman placed side by side: Seyfried, hired and
+          credited with her own consent, and Holmes, reproduced in image and voice
+          by a man who held her power of attorney.
+      - term: "Structural exit"
+        gloss: >
+          The moment the subject becomes unavailable and the film must choose
+          between ending with her and continuing with the people who stayed.
+    sessions:
+      - id: "04-access-s1"
+        title: "Session 1: What a house buys"
+        minutes: 90
+        readings: [you-can-see-everything, billy-evans, elizabeth-holmes, some-kind-of-heaven]
+        lecture: |
+          The first act of You Can See Everything takes place in a rented house in
+          Del Mar, California, in the thirty-four days before Elizabeth Holmes
+          reports to prison. The arrangement is unusual and it should be the first
+          thing a student notices. Access here is not seized by a crew and it is not
+          granted by an institution. A couple invites two filmmakers into a house and
+          offers them the countdown. That makes the footage a gift, and a gift creates
+          an obligation in both directions: the filmmakers owe the hosts a portrait,
+          and the hosts have bought themselves a witness.
+
+          What a house records is routine. Meals, arrivals, the ordinary conduct of
+          two people waiting out a sentence. What it does not record is testimony. By
+          April 2023 Holmes's account of Theranos is already fixed, and the film
+          catches her stating it: she denies misleading anyone and says her words
+          were semantically misinterpreted. Thirty-four days of proximity do not wear
+          that sentence down. This is the first hard lesson of the module. Duration is
+          not pressure. A camera that lives in the room records the account being
+          repeated, and repetition is not contradiction.
+
+          The house also records a second performance, and it is the more instructive
+          one. Holmes's public register belongs to the deep voice and the black
+          turtleneck, which are costume and instrument and are discussed elsewhere in
+          this course. Billy Evans's manner is private. He is filmed as a partner and
+          a father, not as a founder, which makes him the better witness and the
+          easier man to ambush. Watch what the film does with that. Later he licenses
+          Holmes's image for billboards and a deepfaked model, posts in her voice,
+          holds her power of attorney, and ends an interview when an engineer suggests
+          she lied about the device. The persona has changed hands. The question the
+          first act raises is not whether Holmes is performing. It is who operates the
+          performance once she is gone.
+
+          Oppenheim's practice is the reason the footage reads as patience rather than
+          surveillance. He works on a tripod inside people's homes, tells them where
+          the camera is and what he hopes to catch, and lets them perform their own
+          routines knowing they are being filmed. His own account of such work is that
+          nothing was scripted and the subjects were still enacting scenes from their
+          lives. Hold both halves of that sentence. The performance is real and it is
+          still a performance, which is why domestic access produces evidence of
+          conduct rather than evidence of intent.
+
+          Set the Del Mar house beside The Villages in Some Kind of Heaven. In the
+          earlier film the set was built by a developer and the camera waited for the
+          decoration to read as decoration. Here the production is a guest inside a
+          set that its subjects chose. The patience is the same. The power is not.
+        discussion:
+          - "The couple invited the crew in. Argue whether that invitation makes the portrait kinder, or makes refusal harder to notice."
+          - "Thirty-four days of access produced no admission. Is that a failure of the method or the most honest result available?"
+          - "Evans is filmed at home rather than at work. Does privacy make his performance more or less trustworthy as evidence?"
+      - id: "04-access-s2"
+        title: "Session 2: The film that outlives its subject"
+        minutes: 90
+        readings: [you-can-see-everything, amanda-seyfried, christopher-abbott, surrogate-casting, ontological-layer-shift]
+        lecture: |
+          In April 2023 Holmes reports to prison and the filming stops. That is the
+          structural problem this session exists to teach. An access documentary is a
+          machine for recording a person, and the person has just been removed from
+          the place where recording happens. Two obvious endings present themselves.
+          The film can close on her departure with a title card, or it can keep
+          describing her through the people who remain. It takes the second, and the
+          choice is what makes the film formally interesting.
+
+          The crew stays with Evans. Two years later it resumes around his new
+          company, Haemanthus, and the film becomes a portrait of the people who
+          stayed. Holmes is still present as a subject, but she is present as a person
+          who is talked about, posted as and licensed. The camera has lost her body
+          and kept her consequences.
+
+          Then the film runs out of footage it needs. The meetings that decided things
+          happened off camera, and no amount of patience will recover them. The method
+          answers with its oldest move: if the person cannot be filmed, rebuild the
+          person. This is surrogate casting, and the film is candid about it. Seyfried
+          was called by Fielder and Oppenheim after Holmes began her term, on an
+          introduction from Emma Stone, and the two talked for an hour about the
+          character before she agreed to anything.
+
+          One scene licenses the whole second half. Inside the documentary, Holmes is
+          shown The Dropout, the series in which Seyfried already played her, and she
+          asks for it to stop. She declines the performance. The performance comes
+          back anyway, embodied, in scenes that were never filmed. Read that sequence
+          as the film's own account of why the reenactment is legitimate: the subject
+          refused the copy, so the copy walks into the room.
+
+          The two surrogates do different work and the difference is worth a whole
+          seminar. Seyfried continues a persona that already existed on screen, a
+          character she won an Emmy for. Christopher Abbott has to invent Billy Evans
+          from observation, while Evans is alive, in the room, and contesting the film.
+          Holmes came with a voice and a costume; Evans came with a domestic manner and
+          a set of grievances. The less glamorous performance is the more documentary
+          one.
+
+          The likeness problem sits underneath all of it. Holmes had her body scanned
+          before prison and worried out loud about her likeness being misused. Evans
+          then licensed that likeness for billboards and a deepfaked model. Beside
+          that, Seyfried is a woman hired with her own consent, and credited, to
+          reproduce a woman who did not consent to being reproduced at all. The film
+          puts a licensed likeness and an unlicensed one in the same frame and makes
+          the audience sort them.
+
+          Finally, watch where the argument turns. In the reenactment, Seyfried as
+          Holmes tells Fielder that his sympathy for her has compromised his
+          objectivity. The surrogate becomes the conscience of the documentary. That is
+          the layer shift this module teaches: the copy starts issuing judgments about
+          the author, and the author, who told Telluride he had not intended to appear
+          in his own film, can no longer stand outside it.
+        discussion:
+          - "The film continues after its subject is imprisoned. Argue whether that is a duty to the story or an inability to stop filming a woman who cannot object."
+          - "Holmes refused to watch the dramatisation and was then reenacted. Is the refusal a licence for the copy, or proof that the copy overrides her?"
+          - "Abbott plays a living man who is contesting the film. Does a performance built from observation owe its subject more, or less, than one built from an existing screen persona?"
+    assignment:
+      title: "Written work: the house and the gap"
+      length_words: 1200
+      prompt: |
+        Choose one sequence from the Del Mar act and one sequence from the
+        post-prison act of You Can See Everything. Write an argument about what
+        changes in the film's claim on the truth when it moves from observing a
+        household to reconstructing an absent person. Do not summarise the plot and
+        do not review the film.
+
+        For each sequence, name the decision that produced it: the invitation, the
+        camera placement, the casting call, the withheld tape, the cut between acts.
+        Then say what the sequence can prove that the other kind of sequence cannot,
+        and what it loses. Finish with the cost you think the film pays, stated in a
+        sentence a reader could disagree with. Cite at least two readings from this
+        module by title.
+      criteria:
+        - "Names a specific decision rather than a general atmosphere, and locates it in the production rather than in the editing room alone."
+        - "Distinguishes evidence of conduct from evidence of intent, and says which one each chosen sequence supplies."
+        - "States the consent asymmetry between the licensed likeness and the performed one, or explains why the sequence does not need it."
+        - "Uses at least two readings from this module, cited by title, without quoting the lecture back."
+        - "Ends with a contestable claim about the cost of the method, not a summary of the film's themes."
 
   - id: "05-pivot"
     title: "Module VII: The Recursive Pivot"

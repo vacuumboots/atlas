@@ -30,7 +30,7 @@ target, delivering locally (failures still reach chat).
   Note bodies ship separately (<!-- facts:payload -->126K index, 399K across 80 note bodies<!-- /facts -->),
   fetched one at a time when a note is opened.
 - **The course has <!-- facts:module_count -->12<!-- /facts --> modules** and <!-- facts:reading_count -->101<!-- /facts --> readings,
-  <!-- facts:authored_count -->6<!-- /facts --> of them taught with full session notes. <!-- facts:teaching_coverage -->80 of 80 nodes are taught<!-- /facts -->,
+  <!-- facts:authored_count -->7<!-- /facts --> of them taught with full session notes. <!-- facts:teaching_coverage -->80 of 80 nodes are taught<!-- /facts -->,
   against a coverage checklist of <!-- facts:core_items -->69<!-- /facts --> items (`COVERAGE.md`).
 - The explorer renders in headless Chrome at 1280x687 and 390x844 with zero page
   overflow, zero label overlaps over four consecutive loads, and a working

@@ -21,11 +21,11 @@ artifacts. Do not edit by hand; edit the checklist.
 | `amanda-seyfried` | covered | 4/4 | 794/700 | yes | yes |  |
 | `asher-siegel` | thin | 2/3 | 172/500 | yes | no | sources 2/3, words 172/500, no session |
 | `benny-safdie` | thin | 2/3 | 120/500 | yes | no | sources 2/3, words 120/500 |
-| `billy-evans` | thin | 3/3 | 218/500 | yes | no | words 218/500 |
+| `billy-evans` | thin | 3/3 | 218/500 | yes | yes | words 218/500 |
 | `black-turtleneck` | thin | 3/2 | 196/400 | yes | yes | words 196/400 |
 | `character-nathan` | thin | 3/3 | 224/500 | yes | yes | words 224/500 |
 | `chest-laptop-harness` | covered | 3/3 | 798/500 | yes | yes |  |
-| `christopher-abbott` | thin | 2/3 | 148/400 | yes | no | sources 2/3, words 148/400 |
+| `christopher-abbott` | thin | 2/3 | 148/400 | yes | yes | sources 2/3, words 148/400 |
 | `deep-voice-elizabeth` | thin | 3/3 | 256/500 | yes | yes | words 256/500 |
 | `dropout-holmes` | thin | 4/3 | 208/400 | yes | yes | words 208/400 |
 | `elizabeth-holmes` | covered | 6/4 | 903/800 | yes | yes |  |
