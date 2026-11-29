@@ -16,7 +16,8 @@ sources:
   - https://en.wikipedia.org/wiki/You_Can_See_Everything
   - https://www.theguardian.com/film/2026/nov/27/you-can-see-all-what-you-need-to-know-elizabeth-holmes
   - https://deadline.com/2026/09/you-can-see-everything-review-elizabeth-holmes-documentary-1237070024/
-  - https://www.hollywoodreporter.com/movies/movie-news/you-can-see-everything-nathan-fielder-lance-oppenheim-1236741967/
+  - https://www.theguardian.com/film/2026/nov/26/amanda-seyfried-you-can-see-everything-elizabeth-holmes-the-dropout
+  - https://www.hollywoodreporter.com/movies/movie-news/amanda-seyfried-you-can-see-everything-billy-evans-nathan-1236753116/
 ---
 
 ## Premise vs. reality
@@ -58,8 +59,9 @@ third most successful documentary in box office history
 ## Connections across the universe
 
 - Directed and produced by [[nathan-fielder]] and [[lance-oppenheim]].
-- The [[emma-stone]] bridge lands here: she made the introduction to Seyfried,
-  confirmed by both Fielder and Stone at the Telluride Q&A
-  ([THR](https://www.hollywoodreporter.com/movies/movie-news/you-can-see-everything-nathan-fielder-lance-oppenheim-1236741967/)).
+- The [[emma-stone]] bridge lands here: Fielder got Seyfried's number through Stone,
+  his Curse co-star, and Seyfried's own account says Stone introduced them
+  ([THR](https://www.hollywoodreporter.com/movies/movie-news/amanda-seyfried-you-can-see-everything-billy-evans-nathan-1236753116/);
+  [Guardian](https://www.theguardian.com/film/2026/nov/26/amanda-seyfried-you-can-see-everything-elizabeth-holmes-the-dropout)).
 - The film ends by making its own ethics the subject: Fielder's sympathy for Holmes
   comes under attack from inside the reenactment, by the actor playing her.

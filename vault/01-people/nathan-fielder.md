@@ -49,7 +49,7 @@ the serial numbers filed off.
 - 2022 to 2025: [[the-rehearsal]], two seasons, which he created, wrote, directed
   and stars in ([Wikipedia](https://en.wikipedia.org/wiki/Nathan_Fielder)).
 - 2026: co-directs [[you-can-see-everything]] with [[lance-oppenheim]] and becomes
-  a participant in it, something he told the Telluride Q&A he had not intended
+  a participant in it, which Oppenheim says was not the plan when filming began
   ([THR](https://www.hollywoodreporter.com/movies/movie-news/you-can-see-everything-nathan-fielder-lance-oppenheim-1236741967/)).
 
 ## The thing he actually built

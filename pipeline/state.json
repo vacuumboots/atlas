@@ -42,6 +42,12 @@
       "status": "done",
       "updated": "2026-11-28T02:15:54+00:00"
     },
+    "deepen-emma-stone": {
+      "agent": "cron-atlas",
+      "note": "vault/01-people/emma-stone.md, 591 words, 5 sources",
+      "status": "done",
+      "updated": "2026-11-29T18:02:01+00:00"
+    },
     "deepen-finding-frances": {
       "agent": "subagent-finding-frances",
       "note": "1134 words/9 sources",
