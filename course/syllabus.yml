@@ -1979,6 +1979,255 @@ modules:
       individual titles, the projects are uneven. Watched as stages, each one is
       doing something the previous one could not, and the last one is only legible
       because of the first.
+    objectives:
+      - "Order the four mechanisms as stages of one procedure, and name what each rung removes from the world before the camera rolls."
+      - "Distinguish the 2017 rehearsal, which aims at empathy, from the 2022 and 2026 versions, which aim at control, using staging detail rather than tone."
+      - "Explain why the two ancestor films could expose the apparatus in a way a contemporary production cannot, and say whether the difference is institutional or moral."
+      - "Judge which rung is the point of no return, and defend the choice against the reading that no single rung is."
+    terms:
+      - term: "Escalation ladder"
+        gloss: >
+          The four mechanisms read as ordered stages of one procedure rather than
+          as themes. Each rung removes one source of unpredictability before the
+          camera rolls, and each removal buys a better scene at the price of a
+          worse situation.
+      - term: "Bare rehearsal"
+        gloss: >
+          A rehearsal staged with almost nothing built: a doorway, a couple of
+          pieces of furniture, one actor, no research apparatus. Its poverty is
+          the argument, because nothing in the room has decided the outcome for
+          the person who has not rehearsed.
+      - term: "Self-exposure"
+        gloss: >
+          Exposing the apparatus at the price of one's own authority only. Welles
+          confesses to lying about himself and Greaves leaves his crew's dissent
+          in the cut. Neither spends somebody else's credibility, which is what
+          separates them from the later works.
+      - term: "Rebuilding the person"
+        gloss: >
+          The final rung. When the counterpart cannot be filmed, the production
+          supplies an actor trained on them, so the same machinery that ran a
+          rehearsal now runs a performance against a subject who is absent and
+          cannot contest the terms.
+      - term: "Empathy and control"
+        gloss: >
+          The two aims the same apparatus can serve. The 2017 rehearsal asks what
+          the other person feels; the later versions ask what the other person
+          will do. The difference is in the staging, not in the stated intention.
+    sessions:
+      - id: "07-method-s1"
+        title: "Session 1: The ladder, rung by rung"
+        minutes: 90
+        readings: [the-fielder-method, finding-frances, surrogate-casting]
+        lecture: |
+          The module essay makes a claim a class should test rather than accept:
+          the mechanisms in this graph are stages of one procedure, and the order
+          matters. This session tests it by climbing.
+
+          The procedure is short enough to say in one breath. Find the room where
+          something difficult will happen. Rebuild it. Put an actor in it as the
+          other person. Run the conversation until the surprise is gone. Every
+          work here is a version of that sentence at a different scale.
+
+          The method's claim is that preparation produces honesty, and its cost
+          sits inside the same sentence: the prepared person arrives having
+          already decided what the other person will say. Keep both halves. The
+          claim is why the apparatus exists, and the cost is why this course
+          exists.
+
+          Take the bare rung first, because it proves the ladder is not about
+          money. Finding Frances stages its rehearsal in an empty black-box
+          theatre with a set of little more than a doorway and a couple of pieces
+          of furniture. No assistants, no elaborate simulations, no flowcharts, no
+          invasive research. Nathan does fly in an age-progression artist to draw
+          Frances from a 1957 yearbook photograph and prints the portrait on
+          flyers around Dumas, Arkansas, but the rehearsal itself is nearly
+          nothing. The critic's distinction is exact and worth memorising: here
+          Fielder is after empathy, not control.
+
+          And yet the same scene contains the sharpest version of the trick in the
+          graph. Bill behaves badly enough toward June Conniff, the actress
+          playing Frances, that Nathan asks the two of them to switch roles. The
+          man who has spent decades describing a woman is handed the part of her,
+          and the scene works because his account of her was always a script.
+          Nothing was built. The performance came out of the material he brought
+          to the room.
+
+          Then climb. In The Rehearsal the room is rebuilt to the inch and staffed
+          with trained actors, and the format runs for weeks rather than an
+          afternoon. In You Can See Everything the counterpart is played by an
+          actor trained on a specific living man, in scenes that were never filmed
+          and could not be, because the subject is by then in prison. Each rung
+          removes a different source of unpredictability: the stranger's
+          behaviour, then the room's accidents, then the person's presence.
+
+          State the trade the module is named for, in both directions. Every
+          removal produces a better scene and a worse situation, and both halves
+          are true at once. The footage improves because the surprises were
+          engineered out; the situation worsens for the identical reason, because
+          the only participant who has not rehearsed is also the only one who does
+          not know the outcome has been prepared. The asymmetry is invisible on
+          camera, and its invisibility is what makes the material usable.
+
+          End on the testable claim. If these really are four stages of one
+          procedure, a work that uses the last rung should be legible only because
+          of the first, and a class that has not read the 2017 rehearsal should
+          not be able to read the 2026 film. Carry that into the next session as
+          the thing to falsify.
+        discussion:
+          - "The bare rehearsal has no research apparatus and the rebuilt room has nothing else. Argue which produces more honest footage, and for whom."
+          - "Bill plays Frances after behaving badly toward the actress playing her. Argue whether the role switch is a punishment, a lesson, or a gift."
+          - "If each rung buys a better scene with a worse situation, name the rung where the trade stops being worth it and say what makes the difference."
+      - id: "07-method-s2"
+        title: "Session 2: The ancestors had only themselves"
+        minutes: 90
+        readings: [f-for-fake, symbiopsychotaxiplasm, ontological-layer-shift]
+        lecture: |
+          The two oldest works in this graph do what the modern ones do, with a
+          freedom the modern ones cannot buy. Read them as controls on the ladder.
+
+          Start with F for Fake. Welles was hired to cut François Reichenbach's
+          documentary about the art forger Elmyr de Hory, and the project expanded
+          when Clifford Irving, de Hory's biographer and a man already in that
+          footage, was exposed as the author of a fabricated authorised biography
+          of Howard Hughes. New material was shot, the film was rebuilt around both
+          hoaxes, and it stopped being a film about a forger. Welles refused the
+          documentary label while the project was still called Hoax: not a
+          documentary, a new kind of film.
+
+          Its structure is a promise and a withdrawal. Welles opens by promising
+          that the next hour will be factual, then closes by conceding that the
+          Kodar and Picasso story was invented, that he has been lying for the
+          last seventeen minutes. He and Kodar play the grandfather and Picasso
+          themselves. The confession does not repair the film, it completes it,
+          and the demonstration is the argument: a film can be candid about lying
+          and still be a lie. Keep the ledger honest, though. Welles admitted
+          afterwards that the pose of the confessed charlatan was itself a pose,
+          so the confession of fakeness was performed too.
+
+          Then take Symbiopsychotaxiplasm. Greaves shot in Central Park in 1968
+          with three 16 mm cameras on an explicit division of labour: one filming
+          the actors, one filming the crew filming the actors, one filming
+          anything that fitted the film's theme, with Greaves sometimes taking a
+          fourth camera himself. He exposed roughly fifty-five hours of stock for
+          a seventy-five minute film. In his absence, and without his knowledge,
+          the crew filmed themselves in the production office arguing about his
+          competence and his motives, addressing him into the camera and wondering
+          whether he would use the material. He put all three sequences in the
+          finished film.
+
+          That editorial decision is the whole mechanism. The sources disagree
+          about what to call the crew's action, and the disagreement is worth
+          teaching: one account reaches for mutiny, another points out that the
+          crew kept working on the film throughout. What is not in dispute is that
+          the dissent survived the edit. Soderbergh's explanation of why the film
+          works is that nobody was in on the joke, so the audience watches people
+          genuinely convinced the director has lost control.
+
+          Now make the comparison the module exists for. A critic of the period
+          treats F for Fake as the only work comparable to Greaves. Both
+          filmmakers expose the apparatus. The difference is who pays. Welles had
+          only himself to expose and Greaves had only his own authority, so the
+          exposure was a cost each of them took on. Finding Frances and You Can
+          See Everything spend somebody else's, and that sentence is the hinge of
+          the ladder.
+
+          Close with the question the comparison raises. If the mechanism was
+          available and self-directed in 1968 and 1973, then what changed by 2017
+          was not the technique but the supply of people whose reality could be
+          spent. Say that plainly rather than treating the modern works as
+          inventions.
+        discussion:
+          - "Welles confesses to lying and the confession is a performance. Argue whether that makes the film more honest or only more interesting."
+          - "Greaves put his crew's mutiny in the cut; a modern production would need that crew's consent twice over. Argue what the difference costs the film."
+          - "Both ancestors spent only their own authority. Argue whether that is a higher ethical bar or merely a smaller budget."
+      - id: "07-method-s3"
+        title: "Session 3: The rung where the person is absent"
+        minutes: 90
+        readings: [surrogate-casting, premise-derailment, finding-frances, you-can-see-everything]
+        lecture: |
+          The ladder's last rung asks a different question from the others, and
+          this session turns it over. On every earlier rung the counterpart is
+          present and can be surprised. On the last one the counterpart is not
+          there at all.
+
+          Work forward from the definition. Surrogate casting puts an actor inside
+          a nonfiction narrative as a stand-in for somebody absent, guarded or
+          unavailable, and the audience is told, because the disclosure is the
+          point. The person being reenacted loses control of their depiction at
+          the moment they cannot respond. Set that beside the method's own claim,
+          that preparation produces honesty, and the two sentences stop belonging
+          to the same argument. Preparation produces a performance. Honesty is not
+          a property the apparatus has.
+
+          Finding Frances is the halfway rung, and its details are worth holding
+          exactly. Two performers stand in for the woman: June Conniff, an actress
+          who resembles Frances, role-plays the reunion, and Mary Hollis Inboden
+          is credited as the voice of young Frances. Bill is not playing anybody.
+          He is himself, inside a scene built to teach him respect and empathy
+          through improvisation exercises, and he gropes his scene partner's
+          thigh. The man is not deceived about the frame, only about what the
+          frame will conclude about him.
+
+          Then the last rung. Once the subject cannot be filmed, the production
+          rebuilds the person, and the two registers merge into one frame: a
+          living man played by an actor who can be watched thinking, and a woman
+          away from home played by an actor who is credited and consented to,
+          beside a likeness licensed by somebody else. Nobody in that arrangement
+          is lying about the arrangement, which is what makes it hard to dismiss.
+
+          Use the other mechanisms to name what has been removed. Premise
+          derailment keeps the stated subject while following something else, and
+          the cost is that nobody is told the terms have changed, so nobody can
+          consent to the film actually being made. Ontological layer shift adds a
+          step each time, because the film now holds the person's reaction to a
+          version of themselves. Put all three together and the last rung is not
+          an escalation of technique but an escalation of distance, and the
+          distance is what lets a production work on a subject who cannot answer.
+
+          Finish with the argument this course expects you to be able to make out
+          loud. The comfortable reading is that the last rung is necessary once
+          the story outlives the access, and the film's design supports it. The
+          uncomfortable reading is that the apparatus aims at empathy in 2017 and
+          at control by 2022, and that only the staging changed, not the
+          intention. Both readings are available from the same evidence, and a
+          class that cannot state the second one has not understood the ladder.
+
+          Hold that against the written work. The ledger demands a person at each
+          rung, and the test of an answer is whether it names a person or only a
+          category.
+        discussion:
+          - "The method claims preparation produces honesty. Argue whether a performance made from preparation can be evidence about anything except the preparation."
+          - "Bill is deceived about what the frame will conclude but not about the frame. Argue whether that distinction is a form of consent or a way of avoiding one."
+          - "If the last rung is an escalation of distance rather than technique, say what the film could do to shorten the distance without losing the scene."
+    assignment:
+      title: "Written work: the ladder, ordered"
+      length_words: 1200
+      prompt: |
+        Choose three works from this module that sit at different points on the
+        ladder. Order them by how much of the world the production builds before
+        the camera rolls, and state the criterion you used, because release order
+        is not a criterion.
+
+        For each rung, name the source of unpredictability that was removed and
+        the production decision that removed it. Then use one staged detail from
+        Finding Frances and one from either F for Fake or Symbiopsychotaxiplasm,
+        and say what each detail proves that a summary of the work could not.
+
+        Finally, answer the question the ancestors raise. Both of them exposed the
+        apparatus at their own expense. Say what a 2026 production would have to
+        give up to work the same way, whether the obstacle is institutional or
+        moral, and where on the ladder you think the trade stops being worth it.
+
+        Do not review the works and do not summarise their plots. Keep the subject,
+        the counterpart and the author distinct. Cite at least two readings from
+        this module by title, and end with a claim a reader could dispute.
+      criteria:
+        - "Orders three works by a stated criterion of construction, not by release date, and defends the order against an obvious alternative."
+        - "Names, for each rung, the specific source of unpredictability removed and the decision that removed it."
+        - "Uses one concrete staged detail from Finding Frances and one from an ancestor film as evidence rather than illustration."
+        - "States what the self-exposing filmmakers could do that a contemporary production cannot, and commits to institutional or moral as the reason."
+        - "Names the rung where the trade stops being worth it, and keeps the subject, the counterpart and the author distinct throughout."
 
   - id: "08-matrix"
     title: "Module X: Degrees of Control"
