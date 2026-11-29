@@ -138,6 +138,12 @@
       "status": "done",
       "updated": "2026-11-29T05:49:41+00:00"
     },
+    "lesson-09-descent": {
+      "agent": "cron-atlas",
+      "note": "course/syllabus.yml: module 09-descent taught (3 sessions, 1527 lecture words, 5 terms, 5 criteria)",
+      "status": "done",
+      "updated": "2026-11-29T05:50:45+00:00"
+    },
     "michael-koman": {
       "agent": "cron-atlas",
       "note": "vault/01-people/michael-koman.md, 498 words, 8 sources",

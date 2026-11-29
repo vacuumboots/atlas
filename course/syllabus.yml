@@ -2538,3 +2538,235 @@ modules:
       and the last one removes the narrator's claim to be outside the frame. If you
       watch only one, watch the finale of the series. If you watch all six, you will
       have watched a single argument assembled in public over nineteen years.
+    objectives:
+      - "Defend a six-step viewing order by naming the support each step removes from the one before it."
+      - "Explain why the observational work is placed out of chronology, and what watching it before the simulation changes."
+      - "Distinguish a reading order from a release order, and say what the course gains from the difference."
+      - "Judge whether the last work can be understood on its own, and name what an unprepared viewer loses."
+    terms:
+      - term: "Descent"
+        gloss: >
+          The viewing order this module defends, in which every step removes a
+          support the previous work relied on. The metaphor is load-bearing: a
+          descent is a sequence in which each position is only safe because of the
+          one above it.
+      - term: "Removed support"
+        gloss: >
+          The condition a work depended on and the next work does without. Nothing
+          at stake, then subjects who can leave, then an arrangement somebody else
+          made, then the narrator's claim to stand outside the frame.
+      - term: "Counterweight screening"
+        gloss: >
+          The deliberate placement of the least controlled work out of chronology,
+          so that a film with no control is the baseline and a rebuilt room becomes
+          a decision an audience can see being made.
+      - term: "Loop closure"
+        gloss: >
+          The return of the opening form at the end of the order. In 2026 the CBC
+          segment used the 2026 film's interrogation scene to parody a real
+          political conversation, so the apparatus the course teaches is now in
+          ordinary public broadcasting.
+      - term: "Preparedness"
+        gloss: >
+          The state a viewer is in at each step, which is what the order actually
+          manages. A work can be difficult and still be legible; what changes is
+          whether the audience arrives knowing what the construction cost.
+    sessions:
+      - id: "09-descent-s1"
+        title: "Session 1: Why order is an argument"
+        minutes: 90
+        readings: [this-hour-has-22-minutes, nathan-for-you, how-to-with-john-wilson]
+        lecture: |
+          This module is a viewing order, and it is the only one in the course
+          about sequence rather than about a subject. That makes it easy to mistake
+          for housekeeping. It is not. A viewing order is an argument about what
+          each work needs the audience to have already seen, and an argument can be
+          wrong.
+
+          The reason to begin at four minutes is that the segment contains the whole
+          apparatus at a scale where nothing is at stake. On This Hour Has 22
+          Minutes, a CBC satirical news programme, Fielder worked in 2008 and 2009
+          with his own segment series, Nathan on Your Side. The reports were staged
+          and the reactions were not, which was the discovery: put a camera in front
+          of a minor official, ask about a trivial grievance, and the official will
+          eventually defend the grievance as though it mattered. The suit, the
+          clipboard and the refusal to help the interview along all survive into
+          every later project, and the method is visible in miniature because the
+          segments are short. Its engine is escalation by patience rather than by
+          joke.
+
+          Then the series, because it establishes the consent machine in a setting
+          where the subjects can walk away. The owner is told there is a show and
+          agrees. The customers the plan will touch are told nothing. That structure
+          is transactional and visible, and this is the last point in the order at
+          which a participant's exit is guaranteed by the size of the operation
+          rather than by somebody's manners. A business can close its doors. A
+          rebuilt room cannot be left as easily.
+
+          Then the observational work, deliberately out of chronology, and this is
+          the decision in the order that most needs defending. How To with John
+          Wilson premiered in 2020 and nothing in it can be arranged: first-person
+          narration over footage shot alone with a small camera, strangers
+          approaching the filmmaker more often than he approaches them, and each
+          episode drifting away from its own question. Placing it here rather than
+          by date does two things. It gives the audience a baseline of what a
+          documentary with no control looks like, and it makes the next step feel
+          like a choice rather than a style. Without that screening, a rebuilt room
+          reads as the way television is made. After it, the rebuilt room reads as a
+          decision somebody made on purpose.
+
+          State the principle the order runs on. Every step removes a support the
+          previous work relied on, and the removal should be felt before it is
+          named. The segment's support is that nothing is at stake. The series's
+          support is that the subjects can leave. The observational film's support
+          is that the arrangement is somebody else's.
+
+          Test the order against the obvious objection before the class raises it. A
+          reader could reasonably start with the 2026 film, since it is the most
+          discussed and the most available, and the answer is not that the film is
+          difficult. It is that the film assumes you already know what a rebuild
+          costs and refuses to explain, so a viewer who starts there learns the
+          conclusion without the evidence. Say that plainly, then say what would
+          persuade you otherwise.
+        discussion:
+          - "The segment works because nothing is at stake. Argue whether a four-minute version of the apparatus teaches more or less than a feature that costs somebody something."
+          - "The consent machine depends on subjects who can walk away. Argue whether that makes the series the ethical high point of the order or the most misleading one."
+          - "Placing the observational film out of chronology is a claim about the audience. Name what it assumes about a viewer, and whether the assumption is fair."
+      - id: "09-descent-s2"
+        title: "Session 2: The hardest seat in the order"
+        minutes: 90
+        readings: [the-rehearsal, the-curse]
+        lecture: |
+          After the counterweight comes the simulation, placed here because it is the
+          hardest to sit through and the most useful to have sat through. The
+          Rehearsal turns the rehearsal into a television format: a set is built for
+          a difficult conversation, actors are hired to inhabit it, and the
+          conversation is run until the subject has a script for the real thing.
+          Season one is procedural, a new client and a new problem each episode,
+          with one long arc about a woman deciding whether to have a child that
+          Fielder gradually takes over himself. That arc ends badly. In the finale
+          it appears he has inadvertently caused emotional damage to one of the
+          child actors, who has begun to treat him as a surrogate father, and the
+          finale was divisive for exactly that reason.
+
+          That ending is why the module puts this work fourth rather than first.
+          Coming after the observational film, the harm is legible as a production
+          decision. Coming first, it would read as an unfortunate accident inside an
+          unusual show. Order is how a course converts a plot point into evidence.
+
+          Season two then scales the unit from a conversation to a terminal to an
+          aircraft, and repeats the module's logic at a smaller scale inside itself:
+          a duplicated bar, then an exact replica of part of a Houston terminal
+          containing a replica of a Brooklyn bar, then a cockpit set built against
+          an LED wall whose sky comes partly from flight simulator software. The
+          season ends by leaving the set entirely, with a chartered flight over the
+          Mojave and a cabin full of actors. Teach that small ladder, because it is
+          the clearest evidence that this course's structure is not imposed on the
+          filmography from outside. The works do it themselves.
+
+          Then the fiction, which tells you what you have been watching. The Curse
+          is a scripted series about a couple making a pilot about ethical property
+          in Española, New Mexico, and the camera in their own living room does to
+          them what their camera does to the town. The order matters here more than
+          anywhere. The show states the argument the documentaries only imply, and
+          it can only do that job once the audience has watched the documentaries
+          decline to say it.
+
+          What the fiction buys at this point is vocabulary. A viewer who has sat
+          through the terminal and the child-actor finale will hear a line about what
+          a person will agree to and know which scenes it is describing. A viewer who
+          starts with the fiction hears a satire of reality television, which is a
+          smaller and safer thing.
+
+          Close by naming what the order costs. Any sequence imposes a thesis on
+          works made under different conditions across nineteen years, and a class
+          that treats the order as a fact about the filmmaker has confused a syllabus
+          with a biography. The defence is that every step is checkable: each work
+          visibly lacks the support the previous one had, and a reader can dispute
+          any single placement without breaking the chain.
+        discussion:
+          - "Placed fourth, the series finale reads as evidence; placed first, as an accident. Argue whether order is part of the work or part of the audience."
+          - "The fiction states the argument the documentaries imply. Argue whether that makes the scripted series the course's thesis or its exemption."
+          - "Any order imposes a thesis on nineteen years of work. Name the strongest alternative order and what it would prove instead."
+      - id: "09-descent-s3"
+        title: "Session 3: The last step, and the loop closing"
+        minutes: 90
+        readings: [you-can-see-everything, this-hour-has-22-minutes, finding-frances]
+        lecture: |
+          The last work assumes you already know and refuses to explain, and that is
+          the final support removed: the narrator's claim to be outside the frame.
+
+          You Can See Everything begins as access. Thirty-four days before Holmes
+          reports to prison, she and Evans invite Fielder and Oppenheim to film them
+          at a rented house in Del Mar, and the film is sold as a portrait. Then the
+          access ends and the film does not. The crew stays with Evans, they resume
+          two years later around his new company, and once the story needs scenes
+          that were never shot, an actor is brought in to play them opposite another
+          actor playing Evans. By the end the film is making its own ethics the
+          subject, and the harshest judgment of its director is spoken by the actor
+          playing his subject.
+
+          Place this last and the cut does the teaching. Place it earlier and the
+          audience sees a documentary that becomes strange. Place it after the
+          simulation and the fiction and the observational film, and the audience
+          sees a documentary arriving at the position the earlier works kept walking
+          toward, with nobody left standing outside to explain it. The order is what
+          makes that a conclusion rather than a twist.
+
+          There is a second reason to end here, and it is what makes this module more
+          than a reading list. The film does not close the sequence by being the most
+          extreme. It closes it by making the sequence visible, so the last step is
+          also the one from which the whole descent can be seen at once.
+
+          Now close the loop in public broadcasting, which the graph records and the
+          module should not skip. In 2026 This Hour Has 22 Minutes used the film's
+          interrogation scene to parody a conversation between Mark Carney and
+          Donald Trump. The segment that opened this order, a fake reporter
+          questioning a real official about a trivial grievance, returns nineteen
+          years later as the frame for a parody of a real prime minister and a real
+          president, assembled out of a documentary's own reenactment.
+
+          Read that as the strongest available evidence that the descent is not a
+          private aesthetic. The apparatus has been absorbed into ordinary public
+          broadcasting, which means this course is not teaching an eccentric
+          filmography. It is teaching a form the culture already uses without
+          explanation, and the audience for the module belongs to that culture
+          whether or not it likes the form.
+
+          Finish with the honest accounting. If you watch only one, the essay's
+          advice is the finale of the series, which carries the method, the harm and
+          the admission in one running time. If you watch all six, what you have
+          watched is one argument assembled in public over nineteen years, and the
+          order is the argument. Say which of the two you were given, because a
+          course that hides its own selection has taught something without admitting
+          it.
+        discussion:
+          - "The last work makes the whole sequence visible. Argue whether that is a formal achievement or only a position the course assigned it."
+          - "The parody in 2026 closes the loop using the film's own reenactment. Argue what it means that public broadcasting now uses the apparatus without explaining it."
+          - "A viewer given one work and a viewer given six are not taught the same thing. Argue which is the fairer introduction, and to what."
+    assignment:
+      title: "Written work: the order you would defend"
+      length_words: 1200
+      prompt: |
+        Write a viewing order for a reader who has seen none of this material.
+        Choose six works, fix the sequence, and give one paragraph to each step that
+        names what the previous step gave the viewer and what the new one removes.
+
+        Then make one change: substitute a work, or drop one, and say what the new
+        order can no longer show. Keep the change honest, which means it must be a
+        change you would actually accept.
+
+        Finally, answer the harder question. If this order is wrong, what would show
+        it? Name an observation about a real viewer that would count as evidence
+        against the sequence, and say what you would do with a work that does not
+        fit the chain at all.
+
+        Do not review the works and do not rank them by quality. Do not treat release
+        order as a defence. Cite at least two readings from this module by title, and
+        end with a claim a reader could dispute.
+      criteria:
+        - "Fixes a six-work sequence and names, for each step, the support the previous step provided and this one removes."
+        - "Makes one substitution or deletion and states precisely what the changed order can no longer show."
+        - "Names an observation about a real viewer that would count against the sequence, rather than asserting that orders are subjective."
+        - "Says what to do with a work that does not fit the chain, and keeps the order an argument rather than a preference."
+        - "Avoids release order as a justification, cites at least two readings from this module by title, and ends with a contestable claim."
