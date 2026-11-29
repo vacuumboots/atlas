@@ -19,8 +19,8 @@ artifacts. Do not edit by hand; edit the checklist.
 | `airport-terminal-replica` | covered | 7/3 | 720/500 | yes | yes |  |
 | `alligator-lounge-replica` | covered | 4/3 | 846/500 | yes | yes |  |
 | `amanda-seyfried` | covered | 4/4 | 794/700 | yes | yes |  |
-| `asher-siegel` | thin | 2/3 | 172/500 | yes | no | sources 2/3, words 172/500, no session |
-| `benny-safdie` | thin | 2/3 | 120/500 | yes | no | sources 2/3, words 120/500 |
+| `asher-siegel` | thin | 2/3 | 172/500 | yes | yes | sources 2/3, words 172/500 |
+| `benny-safdie` | thin | 2/3 | 120/500 | yes | yes | sources 2/3, words 120/500 |
 | `billy-evans` | thin | 3/3 | 218/500 | yes | yes | words 218/500 |
 | `black-turtleneck` | thin | 3/2 | 196/400 | yes | yes | words 196/400 |
 | `character-nathan` | thin | 3/3 | 224/500 | yes | yes | words 224/500 |
@@ -43,7 +43,7 @@ artifacts. Do not edit by hand; edit the checklist.
 | `ontological-layer-shift` | thin | 4/3 | 245/500 | yes | yes | words 245/500 |
 | `premise-derailment` | thin | 3/3 | 196/500 | yes | yes | words 196/500 |
 | `surrogate-casting` | thin | 4/3 | 177/500 | yes | yes | words 177/500 |
-| `the-curse` | thin | 2/3 | 182/600 | yes | no | sources 2/3, words 182/600, no session |
+| `the-curse` | thin | 2/3 | 182/600 | yes | yes | sources 2/3, words 182/600 |
 | `the-dropout` | thin | 4/3 | 183/600 | yes | yes | words 183/600 |
 | `the-fielder-method` | thin | 3/3 | 174/600 | yes | yes | words 174/600 |
 | `the-rehearsal` | covered | 9/4 | 994/800 | yes | yes |  |
@@ -57,7 +57,7 @@ artifacts. Do not edit by hand; edit the checklist.
 | `angela` | covered | 6/3 | 925/600 | yes | yes |  |
 | `bad-blood` | missing | 0/2 | n/a/400 | no | no | no node, sources 0/2 |
 | `bill-heath` | covered | 6/3 | 895/600 | yes | yes |  |
-| `carrie-kemper` | covered | 6/3 | 519/400 | yes | no |  |
+| `carrie-kemper` | covered | 6/3 | 519/400 | yes | yes |  |
 | `consent-form` | missing | 0/3 | n/a/500 | no | no | no node, sources 0/3, untaught |
 | `inventing-anna` | covered | 5/3 | 764/500 | yes | yes |  |
 | `kor-skeet` | covered | 6/3 | 893/600 | yes | yes |  |
