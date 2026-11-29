@@ -60,6 +60,12 @@
       "status": "done",
       "updated": "2026-11-28T02:17:51+00:00"
     },
+    "deepen-the-curse": {
+      "agent": "cron-atlas",
+      "note": "vault/03-works/the-curse.md 700 words / 5 sources",
+      "status": "done",
+      "updated": "2026-11-29T22:09:35+00:00"
+    },
     "deepen-the-fielder-method": {
       "agent": "cron-atlas",
       "note": "vault/04-mechanisms/the-fielder-method.md, 863/600 words, 6/3 sources",
