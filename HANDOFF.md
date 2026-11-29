@@ -75,9 +75,20 @@ The venv is already created. If it is missing:
 
 ## Next step
 
-Phase 4: grow the graph. The course is only as good as the readings behind it, and
-thirty nodes is a seminar, not a syllabus with range. The honest gap is 2010 to 2022,
-where nothing sits between the CBC years and The Dropout.
+Phase 4: grow the graph. The course layer is finished, so the gaps are now entirely
+on the checklist side: 17 items are missing and 25 are thin (`COVERAGE.md`). The
+missing set is all lineage or comparison work, which is why it did not block the
+teaching: `bad-blood`, `consent-form`, `patrick`, `primetime`, `spermworld`,
+`the-inventor`, `wecrashed`, the two final Rehearsal episodes that were written last
+on purpose (`rehearsal-s01e05-apocalypto`, `rehearsal-s01e06-pretend-daddy`), and
+eight lineage works from `candid-camera` and `an-american-family` through
+`the-act-of-killing` and `the-truman-show`.
+
+Two things to know before claiming any of them. The two missing Rehearsal episodes
+are the heaviest single notes in the vault (900 words, three sources) and the only
+ones that cannot be sourced from recaps, so they need real viewing. And the ancestry
+items will change the map's shape more than their numbers suggest, because they are
+mostly 1968 to 2003 and the graph is currently dense in 2013 onwards.
 
 Shipping stays automated: push to `main` on https://github.com/vacuumboots/atlas and CI
 runs the tests, compiles both artifacts, and deploys to `/srv/returnspace/atlas`.
@@ -93,8 +104,10 @@ each module's `types` must cover its own readings or the map silently hides them
 
 Depth layer: a module may also carry `objectives`, `terms`, `sessions` (400-word
 minimum lecture plus discussion prompts) and `assignment` with criteria. Only modules
-with sessions count as `authored` in `meta`, and the overview page prints that count.
-Module IV is the exemplar; the other eleven are queued as `kind: lesson` targets.
+with `sessions` count as `authored` in `meta`, and the overview page prints that count.
+All twelve modules are authored now: 29 sessions, 15,731 lecture words. Module IV
+remains the exemplar for form, and its sessions are the shortest, so it is the right
+place to start when writing a new one.
 
 ## Content pipeline
 
