@@ -60,6 +60,12 @@
       "status": "done",
       "updated": "2026-11-28T02:17:51+00:00"
     },
+    "deepen-the-fielder-method": {
+      "agent": "cron-atlas",
+      "note": "vault/04-mechanisms/the-fielder-method.md, 863/600 words, 6/3 sources",
+      "status": "done",
+      "updated": "2026-11-29T20:06:34+00:00"
+    },
     "deepen-the-rehearsal": {
       "agent": "subagent-the-rehearsal",
       "note": "994/9",
