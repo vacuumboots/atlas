@@ -69,6 +69,16 @@ Repo: `~/Git/fielder`. Read `SCHEMA.md` and `course/README.md` before writing.
 Green gate or no commit. If a check is wrong rather than the note, fix the check in
 the same change and say so in the report.
 
+**Run gates with the venv interpreter and a clean PYTHONPATH:**
+
+```
+env -u PYTHONPATH .venv/bin/python scripts/pipeline.py validate
+```
+
+Hermes injects its own Python 3.14 onto `PYTHONPATH`; the project venv is 3.9, so
+inheriting it breaks the imports. Dropping `PYTHONPATH` for the call is the fix —
+never `pip install` into the venv to satisfy Hermes's interpreter.
+
 ## Deepening work
 
 The coverage report will tell you which notes are thin. `kind: deepen` means: take an
