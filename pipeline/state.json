@@ -114,6 +114,12 @@
       "status": "done",
       "updated": "2026-11-29T01:44:39+00:00"
     },
+    "lesson-05-pivot": {
+      "agent": "cron-atlas",
+      "note": "course/syllabus.yml: module 05-pivot taught (3 sessions, 1406 lecture words, 5 terms, 5 criteria)",
+      "status": "done",
+      "updated": "2026-11-29T03:48:54+00:00"
+    },
     "michael-koman": {
       "agent": "cron-atlas",
       "note": "vault/01-people/michael-koman.md, 498 words, 8 sources",

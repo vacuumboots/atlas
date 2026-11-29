@@ -1459,6 +1459,228 @@ modules:
 
       This is the second-order surrogate: not an actor hired to inhabit a real
       person, but an actor hired to inhabit her own earlier performance of one.
+    objectives:
+      - "Reconstruct the casting chain that put Seyfried opposite Abbott, and separate the documented links from the inferred ones."
+      - "Explain how the timing of script delivery changes the kind of performance a documentary can record."
+      - "Distinguish Seyfried's second pass at a persona from Abbott's first construction of a living man, using the evidence each actor was given."
+      - "Judge whether a performance that can question its own author earns the authority the film grants it."
+    terms:
+      - term: "Second-order surrogate"
+        gloss: >
+          An actor hired to inhabit a person she has already played, so the
+          performance repeats her own earlier construction rather than beginning
+          from the subject. Its reference point is a performance, not a life.
+      - term: "Casting chain"
+        gloss: >
+          The sequence of introductions and conversations by which a role reaches
+          an actor. Here a co-star makes the introduction, and the film's cast
+          assembles from people already adjacent to the story.
+      - term: "Page custody"
+        gloss: >
+          Control over who may read a script, when, and for how long. The app
+          delivers pages per night and revokes them, which makes preparation an
+          act the production schedules rather than a habit the actor keeps.
+      - term: "Reacting and recalling"
+        gloss: >
+          Two performance modes. An actor who has lived with a script recalls a
+          prepared performance; an actor who receives it the night before reacts
+          to the scene in the room, and the film keeps the reaction.
+      - term: "Licensed and unlicensed likeness"
+        gloss: >
+          Holmes's image licensed by her partner for billboards and a deepfaked
+          model while she is in prison, set beside an actor's credited and
+          consented performance of her. The pair is the module's sharpest
+          comparison.
+    sessions:
+      - id: "05-pivot-s1"
+        title: "Session 1: The introduction"
+        minutes: 90
+        readings: [emma-stone, amanda-seyfried, you-can-see-everything]
+        lecture: |
+          The pivot does not begin with a screenplay. It begins with an
+          introduction. Emma Stone, who appears in The Curse, the series Nathan
+          Fielder created with Benny Safdie, made the introduction between
+          Fielder and Amanda Seyfried. Both Fielder and Stone confirmed it at the
+          Telluride question and answer session, and Seyfried has repeated it on
+          the record since. Teach the chain as a chain, because each link
+          constrains the next. A film that has lost its subject needs a performer,
+          and this performer arrives through a working relationship rather than
+          through a casting process. Nobody held an audition for the second half
+          of You Can See Everything.
+
+          After Holmes began her prison term in 2023, Fielder and Lance Oppenheim
+          called Seyfried. The stated reason was that Fielder wanted to pick her
+          brain about playing Holmes. The two talked for an hour on FaceTime about
+          the character before she agreed to anything. That hour is the first
+          production decision of this module, and it deserves the time. It is not
+          an audition and it is not a pitch. It is a conversation between
+          directors and an actor about a character the actor built for somebody
+          else's production.
+
+          What the conversation establishes is that the film does not have to
+          teach Seyfried to play Holmes. She had already done it across eight
+          episodes of The Dropout, the Hulu dramatisation of the podcast, created
+          by Elizabeth Meriwether, and the performance won her an Emmy. The
+          research she gathered for that series became her preparation for this
+          one. So the film starts from the assumption that she can play Holmes and
+          spends its time on what the assumption costs, including the criticism
+          that she should not have taken the part at all.
+
+          Set the second surrogate beside the first. Christopher Abbott has to
+          invent Billy Evans from observation, while Evans is alive, in the room,
+          and contesting the film. Holmes came with a voice and a costume that had
+          been photographed for years. Evans came with a domestic manner and a set
+          of grievances. Seyfried continues a persona that already existed on
+          screen. Abbott builds one that has never existed on screen at all. The
+          less glamorous performance is the more documentary one, and the contrast
+          is the clearest argument in this course that surrogate casting is a
+          spectrum rather than a trick.
+
+          Finally, note what the chain does to the film's authority. A stranger
+          hired to imitate Holmes would be a stunt, and a stunt can be dismissed.
+          The best available Holmes, introduced by a co-star who had worked with
+          the director, carrying a season of research, is a claim on a real
+          woman's identity that the film then has to answer for. The last session
+          of this module is that answer. For now, hold the shape of the problem:
+          the more legitimate the casting, the heavier the obligation, and the
+          easier it becomes to mistake a good performance for a true one.
+        discussion:
+          - "Stone's introduction is the load-bearing event of the second half. Argue whether a personal introduction is a casting decision or a way of avoiding one."
+          - "The first call was framed as research rather than as an offer. Does that framing make the eventual ask more honest, or less?"
+          - "Abbott had less to work from than Seyfried. Argue which of the two performances carries the heavier documentary obligation, and to whom it is owed."
+      - id: "05-pivot-s2"
+        title: "Session 2: The night before"
+        minutes: 90
+        readings: [five-factor-script-app, amanda-seyfried, the-dropout]
+        lecture: |
+          Pages arrived the night before. Seyfried's own account is specific and
+          it is the centre of this session. She could not see footage until she
+          reached set. She did not know what a scene would be until she arrived.
+          The pages came through what she described as five-factor authentication
+          on an app where she could read them the night before, and she was asked
+          to tell nobody. She told a lot of people.
+
+          Take the delivery system seriously as a production decision, because it
+          inverts the normal economy of rehearsal. Actors usually negotiate for
+          more time with a script. This production designed a system to give less:
+          no pages to keep, no script to annotate, no copy to reread on a train,
+          access granted per night and revoked by the same system that hands it
+          out. Preparation became something the film scheduled and could withdraw.
+
+          The reason is in the module essay, and it is the technical heart of the
+          module. An actor who has lived with a script is recalling a performance.
+          An actor who receives the pages the night before is reacting, and the
+          film keeps the reaction. This is the logic that governs the access half
+          of the documentary, pointed at a different subject. Thirty-four days
+          inside a house produced repetition rather than contradiction from
+          Holmes, because duration is not pressure. Withholding is pressure. The
+          film wanted the unrehearsed moment and it built an apparatus to get one.
+
+          Watch what this does to The Dropout inside the film. Early in You Can
+          See Everything, Fielder shows Holmes and Evans the Hulu series in which
+          Seyfried already played her. Holmes asks for it to stop. She declines
+          the performance, and the performance comes back anyway, embodied, in
+          scenes that were never filmed. The app is the mechanism that makes the
+          return possible. It delivers pages for a role the subject refused, one
+          night at a time, to an actor who had already played the role once.
+
+          The leak is the detail to keep. Seyfried was asked to keep the portion
+          of the story she had been handed and did not. A film about a woman who
+          could not stop performing a version of herself hired an actor who could
+          not keep the text of that performance, which is either a hole in the
+          operational security or the most on-theme hiring decision in the graph.
+          Teach it as evidence about method rather than as gossip. Secrecy was
+          load-bearing here, it did not hold, and the film survived anyway, which
+          tells a class something about how much of a method is protection and how
+          much is story.
+        discussion:
+          - "The production bought reaction by withholding preparation. Argue whether an unrehearsed performance is better evidence or merely more usable footage."
+          - "Seyfried was asked to keep the script secret and did not. Argue whether the leak damages the method it was meant to protect."
+          - "If the pages had arrived a month early, name what the film would have lost and what it would have gained."
+      - id: "05-pivot-s3"
+        title: "Session 3: The copy that talks back"
+        minutes: 90
+        readings: [amanda-seyfried, christopher-abbott, surrogate-casting, you-can-see-everything]
+        lecture: |
+          The recursive pivot is complete when the surrogate stops standing in for
+          the subject and starts speaking to the author. That happens inside the
+          reenactment. Seyfried, playing Holmes, tells Fielder that his sympathy
+          for Holmes has compromised his objectivity. Three layers occupy one
+          frame: the subject being played, the counterpart playing her, and the
+          director being addressed. The course rule is to keep those layers
+          distinct, and this scene is where collapsing them becomes the argument
+          rather than a mistake.
+
+          Fielder told the Telluride audience that he had not intended to appear
+          in his own film. By the end, the most damaging judgment of him is
+          delivered by an actor playing his subject, in a scene that never
+          happened. That is the mechanism doing what the mechanism is for. The
+          film cannot interview Holmes about the director's sympathy, because
+          Holmes is in prison. It builds a Holmes who can say the sentence and
+          lets her say it.
+
+          The other surrogate carries the same structure at a lower temperature.
+          Working from Holmes's own impersonation on X, Seyfried and Fielder trace
+          Evans's habit of posting as his wife, and go to his house to ask about
+          it. There Evans holds forth on holding power of attorney, on his
+          agreement with the filmmakers, and on Seyfried herself, criticising her
+          for playing Holmes in the first place. The actor who played the wife is
+          the person the husband resents, and the scene keeps both facts in one
+          shot.
+
+          The reenactment also supplies the one scene the documentary could not
+          film. Seyfried plays Holmes in the meeting where Abbott's Evans asks for
+          a cut of the documentary's profits while Holmes is in another room.
+          On-screen text then notes that Evans gave up his profit-sharing
+          agreement before release. Read the pair together. The copy reconstructs
+          the conduct and the documentary prints the correction, and neither the
+          performance nor the correction can stand alone. This is why the module
+          treats the profit argument as evidence rather than as colour.
+
+          Underneath all of it sits the likeness problem, which the film refuses
+          to resolve. Holmes had her body scanned before prison and worried out
+          loud about her likeness being misused. Evans then licensed that likeness
+          for billboards and a deepfaked model, posted in her voice, and held her
+          power of attorney. Beside that stands a woman hired with her own
+          consent, and credited, to reproduce a woman who did not consent to being
+          reproduced at all. The film puts a licensed likeness and an unlicensed
+          one in the same frame and lets the audience sort them.
+
+          That is the module's closing claim, and it is an argument rather than a
+          fact: a reproduction made with consent is not automatically the ethical
+          one, and a reproduction made without consent is not automatically the
+          honest one. The film's ethics live in the comparison, not on either side
+          of it.
+        discussion:
+          - "The film's harshest verdict on its director is spoken by the actor playing his subject. Argue whether that is accountability or a staging of accountability."
+          - "Abbott performs a living man who is contesting the film, in scenes about that man's conduct. Does that performance owe Evans more, or less, than Seyfried's owes Holmes?"
+          - "The reenactment reconstructs a profit negotiation, then the film prints a correction. Argue whether a correction after the scene repairs the scene."
+    assignment:
+      title: "Written work: the chain and the page"
+      length_words: 1200
+      prompt: |
+        Choose one link in the casting chain that put the reenactments on screen
+        and one production decision about who could read the script and when.
+        Write an argument about what each decision bought the film and what it
+        cost, and about which of the two you would defend.
+
+        For the casting link, name the person who made it and the conversation
+        that followed, and say what a conventional audition would have produced
+        instead. For the script decision, say whether withholding the pages
+        changed the evidence or only the schedule. Then turn to consent: the
+        actors are hired and credited, the subject is not in the room and her
+        likeness is licensed by somebody else. Say what that asymmetry does to
+        the film's claim on the truth, or explain why it does nothing.
+
+        Do not summarise the plot and do not review the film. Cite at least two
+        readings from this module by title, and end with a sentence a reader could
+        disagree with.
+      criteria:
+        - "Names a specific documented link in the casting chain, with the people involved, rather than describing the film as well cast."
+        - "Distinguishes a performance made from preparation from one made from reaction, and applies the distinction to a scene."
+        - "States what a conventional audition or a full script would have changed, and commits to which loss matters more."
+        - "Treats the consent asymmetry as a production fact rather than a mood, and says what follows from it."
+        - "Uses at least two readings from this module by title, and ends with a contestable claim about cost rather than a summary."
 
   - id: "06-cost"
     title: "Module VIII: What It Costs"

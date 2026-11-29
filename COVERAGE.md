@@ -29,9 +29,9 @@ artifacts. Do not edit by hand; edit the checklist.
 | `deep-voice-elizabeth` | thin | 3/3 | 256/500 | yes | yes | words 256/500 |
 | `dropout-holmes` | thin | 4/3 | 208/400 | yes | yes | words 208/400 |
 | `elizabeth-holmes` | covered | 6/4 | 903/800 | yes | yes |  |
-| `emma-stone` | thin | 3/3 | 143/500 | yes | no | words 143/500 |
+| `emma-stone` | thin | 3/3 | 143/500 | yes | yes | words 143/500 |
 | `finding-frances` | covered | 9/4 | 1134/700 | yes | yes |  |
-| `five-factor-script-app` | thin | 2/2 | 302/400 | yes | no | words 302/400 |
+| `five-factor-script-app` | thin | 2/2 | 302/400 | yes | yes | words 302/400 |
 | `how-to-with-john-wilson` | thin | 2/3 | 184/600 | yes | yes | sources 2/3, words 184/600 |
 | `important-things-demetri-martin` | thin | 6/3 | 393/500 | yes | yes | words 393/500 |
 | `john-wilson` | thin | 2/3 | 164/500 | yes | yes | sources 2/3, words 164/500 |
