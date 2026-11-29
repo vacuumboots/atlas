@@ -89,8 +89,8 @@ artifacts. Do not edit by hand; edit the checklist.
 | `borat` | missing | 0/3 | n/a/500 | no | no | no node, sources 0/3, untaught |
 | `candid-camera` | missing | 0/2 | n/a/400 | no | no | no node, sources 0/2 |
 | `close-up` | missing | 0/3 | n/a/500 | no | no | no node, sources 0/3, untaught |
-| `f-for-fake` | covered | 5/3 | 673/500 | yes | no |  |
-| `symbiopsychotaxiplasm` | covered | 4/3 | 785/500 | yes | no |  |
+| `f-for-fake` | covered | 5/3 | 673/500 | yes | yes |  |
+| `symbiopsychotaxiplasm` | covered | 4/3 | 785/500 | yes | yes |  |
 | `synecdoche-new-york` | missing | 0/3 | n/a/500 | no | no | no node, sources 0/3, untaught |
 | `the-act-of-killing` | missing | 0/3 | n/a/500 | no | no | no node, sources 0/3, untaught |
 | `the-joe-schmo-show` | missing | 0/2 | n/a/400 | no | no | no node, sources 0/2 |
