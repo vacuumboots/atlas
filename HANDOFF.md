@@ -90,6 +90,13 @@ ones that cannot be sourced from recaps, so they need real viewing. And the ance
 items will change the map's shape more than their numbers suggest, because they are
 mostly 1968 to 2003 and the graph is currently dense in 2013 onwards.
 
+The queue is seeded. `pipeline/backlog.yml` now carries 41 open targets: 25 `deepen`
+entries ranked core-first by how far each note sits below its bar, then 16 node
+targets for the missing checklist items. `primetime` is the one item left unqueued,
+because it had no defensible year. That is what the two-hourly cron will work through,
+one target at a time, so nothing needs to be claimed by hand unless a session wants
+to move faster.
+
 Shipping stays automated: push to `main` on https://github.com/vacuumboots/atlas and CI
 runs the tests, compiles both artifacts, and deploys to `/srv/returnspace/atlas`.
 

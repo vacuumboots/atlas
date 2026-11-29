@@ -336,3 +336,563 @@
   leads:
     - "coverage of The Rehearsal season two production design"
     - "interviews about building the terminal"
+
+# ---------------------------------------------------------------------------
+# Refreshed after the course layer was finished, when the queue ran dry: the
+# eleven lesson targets and six deepening targets above are all done, and the
+# eleven `gap` entries above turned out to be already in the graph. What is
+# left is what COVERAGE.md reports: 25 thin notes and 17 missing items, one of
+# which (`primetime`) has no defensible year and is therefore not queued.
+#
+# Deepening comes first by design. A lesson written on a 180-word note teaches
+# a summary, and eleven modules now point at notes that short.
+# ---------------------------------------------------------------------------
+
+- id: deepen-benny-safdie
+  priority: 1
+  kind: deepen
+  target: benny-safdie
+  title: "Deepen Benny Safdie"
+  strategy: deepen
+  tier: core
+  why: >
+    Co-creator of the one work written by somebody other than its subject.
+
+    At 120 words with 2 sources, against a checklist bar of 500 and 3.
+
+- id: deepen-emma-stone
+  priority: 2
+  kind: deepen
+  target: emma-stone
+  title: "Deepen Emma Stone"
+  strategy: deepen
+  tier: core
+  why: >
+    The bridge that makes the 2026 casting chain possible.
+
+    At 143 words with 3 sources, against a checklist bar of 500 and 3.
+
+- id: deepen-the-fielder-method
+  priority: 3
+  kind: deepen
+  target: the-fielder-method
+  title: "Deepen The Fielder Method"
+  strategy: deepen
+  tier: core
+  why: >
+    The procedure the course is organised around.
+
+    At 174 words with 3 sources, against a checklist bar of 600 and 3.
+
+- id: deepen-the-curse
+  priority: 4
+  kind: deepen
+  target: the-curse
+  title: "Deepen The Curse"
+  strategy: deepen
+  tier: core
+  why: >
+    The fiction that states the thesis the documentaries cannot.
+
+    At 182 words with 2 sources, against a checklist bar of 600 and 3.
+
+- id: deepen-the-dropout
+  priority: 5
+  kind: deepen
+  target: the-dropout
+  title: "Deepen The Dropout"
+  strategy: deepen
+  tier: core
+  why: >
+    The first doubling: an actor playing a founder playing a character.
+
+    At 183 words with 4 sources, against a checklist bar of 600 and 3.
+
+- id: deepen-how-to-with-john-wilson
+  priority: 6
+  kind: deepen
+  target: how-to-with-john-wilson
+  title: "Deepen How To with John Wilson"
+  strategy: deepen
+  tier: core
+  why: >
+    The zero-control control group for the whole course.
+
+    At 184 words with 2 sources, against a checklist bar of 600 and 3.
+
+- id: deepen-john-wilson
+  priority: 7
+  kind: deepen
+  target: john-wilson
+  title: "Deepen John Wilson"
+  strategy: deepen
+  tier: core
+  why: >
+    The filmmaker whose method is the opposite of the method under study.
+
+    At 164 words with 2 sources, against a checklist bar of 500 and 3.
+
+- id: deepen-asher-siegel
+  priority: 8
+  kind: deepen
+  target: asher-siegel
+  title: "Deepen Asher Siegel"
+  strategy: deepen
+  tier: core
+  why: >
+    The fictional mirror. A separate node from the man playing him,
+    deliberately.
+
+    At 172 words with 2 sources, against a checklist bar of 500 and 3.
+
+- id: deepen-surrogate-casting
+  priority: 9
+  kind: deepen
+  target: surrogate-casting
+  title: "Deepen Surrogate casting"
+  strategy: deepen
+  tier: core
+  why: >
+    How a person becomes a role, and the ethics that follow.
+
+    At 177 words with 4 sources, against a checklist bar of 500 and 3.
+
+- id: deepen-lance-oppenheim
+  priority: 10
+  kind: deepen
+  target: lance-oppenheim
+  title: "Deepen Lance Oppenheim"
+  strategy: deepen
+  tier: core
+  why: >
+    The observational half of the 2026 film.
+
+    At 179 words with 3 sources, against a checklist bar of 500 and 3.
+
+- id: deepen-christopher-abbott
+  priority: 11
+  kind: deepen
+  target: christopher-abbott
+  title: "Deepen Christopher Abbott"
+  strategy: deepen
+  tier: core
+  why: >
+    The second surrogate in the 2026 film.
+
+    At 148 words with 2 sources, against a checklist bar of 400 and 3.
+
+- id: deepen-you-can-see-everything
+  priority: 12
+  kind: deepen
+  target: you-can-see-everything
+  title: "Deepen You Can See Everything"
+  strategy: deepen
+  tier: core
+  why: >
+    The synthesis, and the only text where both registers share a frame.
+
+    At 302 words with 5 sources, against a checklist bar of 800 and 4.
+
+- id: deepen-nathan-on-your-side
+  priority: 13
+  kind: deepen
+  target: nathan-on-your-side
+  title: "Deepen Nathan on Your Side"
+  strategy: deepen
+  tier: core
+  why: >
+    The original costume, before the budget existed.
+
+    At 196 words with 2 sources, against a checklist bar of 500 and 3.
+
+- id: deepen-premise-derailment
+  priority: 14
+  kind: deepen
+  target: premise-derailment
+  title: "Deepen Premise derailment"
+  strategy: deepen
+  tier: core
+  why: >
+    Abandoning the brief as a finding rather than a failure.
+
+    At 196 words with 3 sources, against a checklist bar of 500 and 3.
+
+- id: deepen-nathan-fielder
+  priority: 15
+  kind: deepen
+  target: nathan-fielder
+  title: "Deepen Nathan Fielder"
+  strategy: deepen
+  tier: core
+  why: >
+    The author. The node everything else is measured against.
+
+    At 280 words with 4 sources, against a checklist bar of 700 and 4.
+
+- id: deepen-this-hour-has-22-minutes
+  priority: 16
+  kind: deepen
+  target: this-hour-has-22-minutes
+  title: "Deepen This Hour Has 22 Minutes"
+  strategy: deepen
+  tier: core
+  why: >
+    Where the persona is invented, at ninety seconds a time.
+
+    At 205 words with 3 sources, against a checklist bar of 500 and 3.
+
+- id: deepen-love-and-cameras-in-america
+  priority: 17
+  kind: deepen
+  target: love-and-cameras-in-america
+  title: "Deepen Love and Cameras in America"
+  strategy: deepen
+  tier: core
+  why: >
+    The ur-text: premise abandoned for entanglement, in 2008.
+
+    At 258 words with 2 sources, against a checklist bar of 600 and 3.
+
+- id: deepen-billy-evans
+  priority: 18
+  kind: deepen
+  target: billy-evans
+  title: "Deepen Billy Evans"
+  strategy: deepen
+  tier: core
+  why: >
+    Access, licensing and the domestic frame the film inherits.
+
+    At 218 words with 3 sources, against a checklist bar of 500 and 3.
+
+- id: deepen-character-nathan
+  priority: 19
+  kind: deepen
+  target: character-nathan
+  title: "Deepen Character Nathan"
+  strategy: deepen
+  tier: core
+  why: >
+    The performance that makes the ethics legible. Collapsing it into the man
+    is the common error.
+
+    At 224 words with 3 sources, against a checklist bar of 500 and 3.
+
+- id: deepen-black-turtleneck
+  priority: 20
+  kind: deepen
+  target: black-turtleneck
+  title: "Deepen The black turtleneck"
+  strategy: deepen
+  tier: core
+  why: >
+    The costume as an argument about borrowed authority.
+
+    At 196 words with 3 sources, against a checklist bar of 400 and 2.
+
+- id: deepen-ontological-layer-shift
+  priority: 21
+  kind: deepen
+  target: ontological-layer-shift
+  title: "Deepen Ontological layer shift"
+  strategy: deepen
+  tier: core
+  why: >
+    The mechanism that makes this a graph rather than a filmography.
+
+    At 245 words with 4 sources, against a checklist bar of 500 and 3.
+
+- id: deepen-deep-voice-elizabeth
+  priority: 22
+  kind: deepen
+  target: deep-voice-elizabeth
+  title: "Deepen Deep-Voice Elizabeth"
+  strategy: deepen
+  tier: core
+  why: >
+    The built voice, and the disputed evidence about it.
+
+    At 256 words with 3 sources, against a checklist bar of 500 and 3.
+
+- id: deepen-dropout-holmes
+  priority: 23
+  kind: deepen
+  target: dropout-holmes
+  title: "Deepen Dropout Holmes"
+  strategy: deepen
+  tier: core
+  why: >
+    The adaptation's version, which is a third entity again.
+
+    At 208 words with 4 sources, against a checklist bar of 400 and 3.
+
+- id: deepen-five-factor-script-app
+  priority: 24
+  kind: deepen
+  target: five-factor-script-app
+  title: "Deepen The five-factor script app"
+  strategy: deepen
+  tier: core
+  why: >
+    A distribution system built to protect a performance style.
+
+    At 302 words with 2 sources, against a checklist bar of 400 and 2.
+
+- id: deepen-important-things-demetri-martin
+  priority: 25
+  kind: deepen
+  target: important-things-demetri-martin
+  title: "Deepen Important Things with Demetri Martin"
+  strategy: deepen
+  tier: core
+  why: >
+    The apprenticeship, and the only subordinate position in the graph.
+
+    At 393 words with 6 sources, against a checklist bar of 500 and 3.
+
+- id: rehearsal-s01e05-apocalypto
+  priority: 1
+  title: "Apocalypto"
+  type: work
+  era: streaming-synthesis
+  year_start: 2022
+  strategy: gap
+  why: >
+    The largest build of the season, and the point where the participants'
+    reality stops being manageable.
+
+    No node at all. The checklist asks for 900 words and 3 sources.
+  leads:
+    - "HBO episode synopsis for Apocalypto"
+    - "contemporaneous reviews of the season"
+
+- id: rehearsal-s01e06-pretend-daddy
+  priority: 2
+  title: "Pretend Daddy"
+  type: work
+  era: streaming-synthesis
+  year_start: 2022
+  strategy: gap
+  why: >
+    The bill arrives. Written last because it only makes sense against the
+    other five.
+
+    No node at all. The checklist asks for 900 words and 3 sources.
+  leads:
+    - "HBO episode synopsis for Pretend Daddy"
+    - "coverage of the finale's reception"
+
+- id: patrick
+  priority: 3
+  title: "Patrick"
+  type: person
+  era: streaming-synthesis
+  year_start: 2022
+  strategy: gap
+  why: >
+    The subject who left and never came back. His absence is the strongest
+    evidence in season one and cannot be sourced from a recap.
+
+    No node at all. The checklist asks for 500 words and 2 sources.
+  leads:
+    - "the season one finale and the episodes Patrick appears in"
+    - "interviews about participants leaving"
+
+- id: consent-form
+  priority: 4
+  title: "The Consent Form"
+  type: artifact
+  era: streaming-synthesis
+  year_start: 2022
+  strategy: gap
+  why: >
+    The document that decides the whole argument and is never shown. What a
+    participant signs, what it covers, and what the show does that the form
+    did not anticipate.
+
+    No node at all. The checklist asks for 500 words and 3 sources.
+  leads:
+    - "the show's participant consent process as described in interviews"
+    - "press about the production's legal practice"
+
+- id: bad-blood
+  priority: 5
+  title: "Bad Blood"
+  type: work
+  era: theranos
+  year_start: 2018
+  strategy: lineage
+  why: >
+    The reporting that made the Theranos story legible before any
+    dramatisation.
+
+    No node at all. The checklist asks for 400 words and 2 sources.
+  leads:
+    - "the book's own publisher page"
+    - "contemporaneous reporting on the Theranos investigation"
+
+- id: the-inventor
+  priority: 6
+  title: "The Inventor: Out for Blood in Silicon Valley"
+  type: work
+  era: theranos
+  year_start: 2019
+  strategy: lineage
+  why: >
+    The documentary that sits between the reporting and the dramas.
+
+    No node at all. The checklist asks for 400 words and 2 sources.
+  leads:
+    - "HBO's film page"
+    - "Sundance 2019 coverage"
+
+- id: wecrashed
+  priority: 7
+  title: "WeCrashed"
+  type: work
+  era: streaming-synthesis
+  year_start: 2022
+  strategy: lineage
+  why: >
+    The same year, the same genre, a different founder. Comparison material.
+
+    No node at all. The checklist asks for 400 words and 2 sources.
+  leads:
+    - "Apple TV+ show page"
+    - "coverage comparing the 2022 founder dramas"
+
+- id: spermworld
+  priority: 8
+  title: "Spermworld"
+  type: work
+  era: streaming-synthesis
+  year_start: 2024
+  strategy: lineage
+  why: >
+    Oppenheim's other access documentary, and a useful contrast in consent.
+
+    No node at all. The checklist asks for 400 words and 2 sources.
+  leads:
+    - "the film's distributor page"
+    - "reviews discussing its consent practice"
+
+- id: candid-camera
+  priority: 9
+  title: "Candid Camera"
+  type: work
+  era: canadian-prequel
+  year_start: 1948
+  strategy: lineage
+  why: >
+    The format that invented the consent problem this course studies.
+
+    No node at all. The checklist asks for 400 words and 2 sources.
+  leads:
+    - "archive television histories"
+    - "obituaries of Allen Funt"
+
+- id: an-american-family
+  priority: 10
+  title: "An American Family"
+  type: work
+  era: canadian-prequel
+  year_start: 1973
+  strategy: lineage
+  why: >
+    The first family filmed until the performance became the subject.
+
+    No node at all. The checklist asks for 400 words and 2 sources.
+  leads:
+    - "PBS American Experience"
+    - "contemporaneous 1973 coverage"
+
+- id: close-up
+  priority: 11
+  title: "Close-Up"
+  type: work
+  era: canadian-prequel
+  year_start: 1990
+  strategy: lineage
+  why: >
+    A real person playing himself in a reconstruction of his own deception.
+
+    No node at all. The checklist asks for 500 words and 3 sources.
+  leads:
+    - "Criterion's edition notes"
+    - "Kiarostami interviews"
+
+- id: the-truman-show
+  priority: 12
+  title: "The Truman Show"
+  type: work
+  era: canadian-prequel
+  year_start: 1998
+  strategy: lineage
+  why: >
+    The fiction everyone reaches for. Worth teaching precisely because it is a
+    fiction.
+
+    No node at all. The checklist asks for 500 words and 3 sources.
+  leads:
+    - "Paramount's film page"
+    - "Weir and Niccol interviews"
+
+- id: the-joe-schmo-show
+  priority: 13
+  title: "The Joe Schmo Show"
+  type: work
+  era: canadian-prequel
+  year_start: 2003
+  strategy: lineage
+  why: >
+    A real person surrounded by actors, twenty years before The Rehearsal.
+
+    No node at all. The checklist asks for 400 words and 2 sources.
+  leads:
+    - "Spike TV show page"
+    - "reviews from the 2003 run"
+
+- id: borat
+  priority: 14
+  title: "Borat"
+  type: work
+  era: canadian-prequel
+  year_start: 2006
+  strategy: lineage
+  why: >
+    The most commercially successful version of the same ethical bet.
+
+    No node at all. The checklist asks for 500 words and 3 sources.
+  leads:
+    - "the film's distributor page"
+    - "reporting on the lawsuits it generated"
+
+- id: synecdoche-new-york
+  priority: 15
+  title: "Synecdoche, New York"
+  type: work
+  era: canadian-prequel
+  year_start: 2008
+  strategy: lineage
+  why: >
+    The replica swallowing its author, told as fiction a decade early.
+
+    No node at all. The checklist asks for 500 words and 3 sources.
+  leads:
+    - "Sony Classics page"
+    - "Kaufman interviews"
+
+- id: the-act-of-killing
+  priority: 16
+  title: "The Act of Killing"
+  type: work
+  era: canadian-prequel
+  year_start: 2012
+  strategy: lineage
+  why: >
+    Reenactment as confession. The strongest precedent for the 2026 film.
+
+    No node at all. The checklist asks for 500 words and 3 sources.
+  leads:
+    - "Drafthouse or Criterion edition notes"
+    - "Oppenheimer interviews"
