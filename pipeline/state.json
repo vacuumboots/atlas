@@ -132,6 +132,12 @@
       "status": "done",
       "updated": "2026-11-29T05:48:31+00:00"
     },
+    "lesson-08-matrix": {
+      "agent": "hermes-mac",
+      "note": "course/syllabus.yml: module 08-matrix taught (3 sessions, 1747 lecture words, 5 terms, 5 criteria)",
+      "status": "done",
+      "updated": "2026-11-29T05:49:41+00:00"
+    },
     "michael-koman": {
       "agent": "cron-atlas",
       "note": "vault/01-people/michael-koman.md, 498 words, 8 sources",

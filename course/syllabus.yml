@@ -2253,6 +2253,263 @@ modules:
       the nodes rather than a critic's summary. Read it as a gradient, then ask the
       question the course keeps returning to: at which point does building the
       world become the thing being criticised?
+    objectives:
+      - "Place five works on the control axis, and defend each placement with a production fact rather than a tone."
+      - "Explain why the least controlled work in the graph is among the best and the most controlled one is the most uncomfortable, without appealing to taste."
+      - "Distinguish a production that hides its frame from one that discloses it, and say what disclosure does to the comic engine."
+      - "Judge where on the axis building the world becomes the thing being criticised, and state the condition that marks the line."
+    terms:
+      - term: "Control axis"
+        gloss: >
+          The single measure this module organises the filmography by: how much of
+          the world the production builds before the camera rolls. It is a measure
+          of responsibility, not of quality, which is why the two ends can be
+          equally good and differently culpable.
+      - term: "Consent gap"
+        gloss: >
+          The distance between who agrees to a production and who becomes its
+          material. On Nathan for You the owner consents to a scheme and the
+          customers the scheme touches are told nothing, which is where the comedy
+          and the ethical problem occupy the same space.
+      - term: "Engineered rule"
+        gloss: >
+          An instruction invented by the production and presented as advice. It is
+          legal, absurd and cheap to start, and it manufactures an obligation to
+          strangers who never agreed to anything. The device that moves a real
+          business one rung up the axis.
+      - term: "Relocated effect"
+        gloss: >
+          What disclosure does to a construction. The film tells the audience how
+          it was made and the material stays uncanny, so the pleasure moves from
+          not knowing how the world was arranged to knowing exactly and watching it
+          work anyway.
+      - term: "Material, not author"
+        gloss: >
+          The position of a performer handed a part inside somebody else's
+          construction, with no ability to arrange anything. Marcel and the parody
+          finale are the graph's two cases, and they test the axis from the far end.
+    sessions:
+      - id: "08-matrix-s1"
+        title: "Session 1: Zero, and the case for zero"
+        minutes: 90
+        readings: [how-to-with-john-wilson, nathan-for-you, the-history-of-concrete]
+        lecture: |
+          The module gives the course one axis and asks the class to hold it
+          steady: how much of the world the production builds before the camera
+          rolls. This session lives at the bottom, and its job is to show that zero
+          is not a lesser position.
+
+          At zero, a man walks around a city and films what happens. How To with
+          John Wilson is that position in its purest available form. Created by
+          John Wilson, ordered by HBO in 2019 and premiered in October 2020, it
+          runs first-person narration over footage shot alone with a small camera,
+          and strangers approach the filmmaker more often than he approaches them.
+          Each episode answers a mundane question and drifts into something else.
+          The drifting is not a failure of structure. It is the structure, and it
+          depends absolutely on the filmmaker having no ability to arrange what
+          happens next.
+
+          Note who is behind it. Fielder executive produced the series with Michael
+          Koman and Clark Reinking, which is the one place in this graph where his
+          role is support rather than control. Read that as evidence about taste
+          rather than as a credit line: the man who will later build an airport in
+          order to make a conversation happen paid for a show in which nothing can
+          be arranged at all.
+
+          Then step up a rung, and notice that the rung is not a bigger set. It is
+          a rule. Nathan for You gives a real small business advice that is legal,
+          absurd and cheap to start, and the advice creates a second-order
+          obligation to strangers who were told nothing. The consent structure
+          never changes and is never examined on air. The owner is told there is a
+          show and agrees. The customers the plan will touch are told nothing. That
+          gap is where the comedy lives and where the ethical problem lives, and
+          the class should keep the two separate, because a laugh is not a defence.
+
+          The engineering is real, which is why this is a rung and not a mood. Dumb
+          Starbucks opened on a Friday night after the federal courts had closed,
+          so a weekend of trade would happen before any lawyer could file. That is
+          a plan shaped like a legal instrument. And the ending was never in the
+          production's hands: the corporation decided that suing a store called
+          Dumb Starbucks would be the expensive mistake, and the bit ended because
+          somebody else chose to end it. The show's antagonist is never a person.
+          It is whoever holds the rules.
+
+          Now bring the axis forward, because the bottom rung has moved. The
+          History of Concrete is Wilson's feature, a 101-minute documentary whose
+          frame is a joke about how documentaries get sold, spun out of a workshop
+          on the Hallmark formula. The concrete is really concrete and the
+          strangers are real, which is what stops the joke from becoming a prank on
+          its audience. Wilson works with the frame disclosed and the comic engine
+          still runs.
+
+          That is the session's argument, and it should be tested rather than
+          accepted. Disclosure does not kill the effect, it relocates it. The
+          pleasure of the earlier work came from not knowing how much of the world
+          was arranged. The pleasure of the later work comes from knowing exactly
+          how it was arranged and watching it work anyway. Hold that against the
+          middle of the axis, where arranging gets very expensive.
+        discussion:
+          - "How To works because nothing can be arranged. Argue whether a documentary with no control can still be accused of exploiting anyone."
+          - "The consent gap is the engine of Nathan for You. Argue whether telling the customers would have made the show worse or merely shorter."
+          - "Disclosure relocates the effect rather than removing it. Name a joke that only works because the audience knows the frame."
+      - id: "08-matrix-s2"
+        title: "Session 2: Building the world, and paying for it"
+        minutes: 90
+        readings: [the-rehearsal]
+        lecture: |
+          The middle of the axis is where a production stops borrowing the world
+          and starts manufacturing it, and The Rehearsal is the case. The premise
+          is that a difficult conversation can be practised: Fielder builds a set,
+          hires actors to inhabit it, and runs the conversation until the subject
+          has a script for the real thing. In the first episode he builds a
+          duplicate of the bar where the conversation will happen and a duplicate
+          of the subject's house for the practice run.
+
+          Establish the construction ladder inside the show, because this module's
+          axis is one thing and the series has its own. Season one is procedural: a
+          new client and a new problem each episode, with one long arc about a
+          woman deciding whether to have a child, an exercise Fielder gradually
+          takes over himself. Season two drops the procedure for a single subject
+          across six episodes, preventing plane crashes by improving communication
+          between pilots, and the unit of rehearsal grows from a conversation to a
+          terminal to an aircraft.
+
+          The numbers are the evidence. The production builds a detailed
+          recreation of part of a terminal at Houston's George Bush Intercontinental
+          Airport, containing an exact replica of Brooklyn's Alligator Lounge, the
+          bar where Fielder had recently been tending. For the Sullenberger
+          sequences the costume team works from photographs of the man at different
+          ages, a puppet mother is built, and an actress plays a fake version of the
+          real pilot's wife. The cockpit is a set built against an LED wall whose
+          sky comes partly from flight simulator software, corrected at the wall's
+          console, with a hard light and a moving LED par standing in for the sun.
+
+          Read that equipment list as a thesis. Once a production owns the sky, the
+          difference between a reenactment and a record stops being visible on
+          screen, and that is what the season is for: it shoots the landing
+          repeatedly, holds the sky steady, and photographs the sequence as it
+          photographs the documentary footage around it, so the two look like one
+          format.
+
+          Then the move that earns the module its title. The season leaves the set.
+          Fielder trained for almost two and a half years, through private,
+          instrument and commercial certificates to a 737 type rating, found
+          somebody willing to lease him a 737, and chartered a real flight over the
+          Mojave with the cabin full of actors. The rehearsal that began with a
+          duplicated bar ends with a duplicated flight, except that the flight is
+          real.
+
+          Apply the axis honestly. Everything on this rung removes a source of the
+          accidental, and the removal is bought with money and labour rather than
+          with deception. That is why the module refuses to treat scale as a sin.
+          An exact replica is not a lie, it is a facility, and facilities are how
+          any production makes a result repeatable.
+
+          Then take the cost, which is why the axis is a moral instrument rather
+          than a craft chart. Critics agree the craft is extraordinary and divide
+          on whether it means anything: one argues the season loses edge because
+          scale cannot substitute for intimacy, another that the finale is almost
+          too massive for its own good, inviting marvel at the fact that Fielder
+          did it rather than at a comic idea. The disagreement is not about whether
+          the replicas convince. It is about whether a show about a man who cannot
+          communicate has anything left to say once the set is an airport.
+
+          Answer with a criterion rather than a verdict. The axis measures how much
+          of the outcome the author is responsible for, and responsibility grows
+          with every removed accident whether or not a participant is harmed. Keep
+          the participant in view, because the apparatus that can hold the sky
+          steady is the same apparatus that decides what the other person will say.
+        discussion:
+          - "An exact replica is a facility, not a deception. Argue whether a facility can still do something to a person that a deception could not."
+          - "The season ends with a real flight rather than a set. Argue whether that crossing of the line makes the series more honest or only more impressive."
+          - "Scale cannot substitute for intimacy, or it can. Pick a scene and argue it with production detail rather than tone."
+      - id: "08-matrix-s3"
+        title: "Session 3: The far end, and the small parts"
+        minutes: 90
+        readings: [the-curse, you-can-see-everything, marcel-the-shell-with-shoes-on, saturday-morning-all-star-hits]
+        lecture: |
+          The far end of the axis is a whole social world written in advance, and
+          The Curse sits there. A fictional couple make a pilot about ethical
+          property in Española, New Mexico, and the camera in their own living room
+          does to them what their camera does to the town. The module's warning
+          belongs beside that: the axis is not a measure of quality. The most
+          controlled work in the graph is the most uncomfortable, the least
+          controlled one is among the best, and neither judgement is about craft.
+
+          That combination is this session's puzzle, and the solution is that
+          control is a claim about authorship rather than a claim about pleasure.
+          Compare the ends directly. In How To, nobody can arrange the world, so any
+          meaning the film finds has to be discovered and then argued for in
+          narration. In The Curse everything is arranged, so meaning is asserted and
+          the actors have to make it feel found. The audience experience can be
+          excellent at both ends. What changes is where responsibility sits when
+          something lands badly.
+
+          Then look at the high middle, because one work there complicates the
+          gradient. You Can See Everything builds a version of a person and puts
+          her in scenes that were never filmed, which is the most aggressive use of
+          the apparatus in the graph. It also spends two years of observational
+          access before that, which belongs to the Wilson lineage rather than the
+          rehearsal one. The film carries both ends of the axis inside one running
+          time, and the cut between them is the argument rather than the material.
+
+          Now take the two small parts, which are controls on the far end. In Marcel
+          the Shell with Shoes On, Fielder voices Justin, the missing brother, who
+          arrives at the end to confirm that the absent family was real. No source
+          describes his lines or his screen time, and a subplot about friction
+          between the brothers was written, performed and cut. What survives is
+          harmony. In Saturday Morning All Star Hits he plays Corbee, a triplet
+          brother produced for a live finale and inserted into a fiction that is
+          already pretending to be television.
+
+          Put those beside the rest of the graph and the axis flips. Here is a
+          performer who normally owns the room, handed a part inside somebody else's
+          construction with no ability to arrange anything. Marcel gives the
+          clearest reading available: he is the material, not the author. That is
+          why those two parts belong in a session rather than in a footnote, since
+          they are the only evidence in the graph about how it feels to be on the
+          other side of the axis.
+
+          Close on the module's question. At which point does building the world
+          become the thing being criticised? The defensible answer is a condition
+          rather than a rung: when the participant can no longer tell the world from
+          the production's convenience, and the film has already decided that this
+          is fine. Both ends can fail that test. Zero control can leave a stranger
+          holding a debt of embarrassment after the crew leaves, and total control
+          can put somebody's absence on screen as a performance. Name the failure
+          you are watching, or you have not used the map.
+        discussion:
+          - "Zero control and total control can both be exploitative. Argue which failure is easier for an audience to notice, and why."
+          - "One work in this graph carries both ends of the axis in a single cut. Argue whether that makes it the honest case or the most compromised one."
+          - "The small parts put the author on the receiving end of somebody else's construction. Argue what those performances prove that no interview could."
+    assignment:
+      title: "Written work: placing five works"
+      length_words: 1200
+      prompt: |
+        Place five works from this module on the control axis, one at each of five
+        distinct points, and defend every placement with a production fact: what
+        was built, what was rebuilt, what was borrowed, what was left alone.
+
+        Then take the module's question directly. Say at which point building the
+        world becomes the thing being criticised, and state it as a condition a
+        reader could apply to a work you have not discussed, rather than as a
+        verdict on these five.
+
+        Use one of the small parts as a counter-example, and say what it shows about
+        the axis that the major works cannot. Then name one failure of the axis at
+        each end, and say which of the two you would rather be responsible for.
+
+        Do not review the works and do not rank them by quality. Keep the axis and
+        the ladder distinct, since one measures how much of the world is built and
+        the other measures what the procedure does to a person. Cite at least two
+        readings from this module by title, and end with a claim a reader could
+        dispute.
+      criteria:
+        - "Places five works at five distinct points and gives a production fact for each placement rather than a description of tone."
+        - "States the line where building the world becomes the criticism as a condition, and applies it to a work outside the module."
+        - "Uses one small part as a counter-example and says what it proves about the axis."
+        - "Names a failure at each end of the axis, and commits to which one the writer would rather answer for."
+        - "Keeps the control axis distinct from the escalation ladder, and cites at least two readings from this module by title."
 
   - id: "09-descent"
     title: "Module XI: The Descent"
