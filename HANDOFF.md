@@ -27,7 +27,7 @@ target, delivering locally (failures still reach chat).
 - `vault/` holds <!-- facts:note_count -->80<!-- /facts --> notes, all edges resolving, compiled without errors or warnings.
 - `dist/index.json` builds in about 0.2 seconds: <!-- facts:node_count -->80<!-- /facts --> nodes,
   <!-- facts:typed_edges -->169<!-- /facts --> typed edges, <!-- facts:mention_edges -->214<!-- /facts --> wikilink mentions.
-  Note bodies ship separately (<!-- facts:payload -->128K index, 440K across 80 note bodies<!-- /facts -->),
+  Note bodies ship separately (<!-- facts:payload -->128K index, 445K across 80 note bodies<!-- /facts -->),
   fetched one at a time when a note is opened.
 - **The course has <!-- facts:module_count -->12<!-- /facts --> modules** and <!-- facts:reading_count -->101<!-- /facts --> readings,
   <!-- facts:authored_count -->12<!-- /facts --> of them taught with full session notes. <!-- facts:teaching_coverage -->80 of 80 nodes are taught<!-- /facts -->,
