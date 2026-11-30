@@ -96,6 +96,12 @@
       "status": "done",
       "updated": "2026-11-30T16:46:30+00:00"
     },
+    "deepen-premise-derailment": {
+      "agent": "cron-atlas",
+      "note": "vault/04-mechanisms/premise-derailment.md 657/500 words, 4 hosts (Wikipedia x5, AV Club, InVisible Culture PDF)",
+      "status": "done",
+      "updated": "2026-11-30T18:51:52+00:00"
+    },
     "deepen-surrogate-casting": {
       "agent": "cron-atlas",
       "note": "vault/04-mechanisms/surrogate-casting.md, 711 body words / 6 sources",

@@ -9,7 +9,7 @@ year_end: 2025
 summary: "Fielder builds 1:1 replicas of the places where difficult conversations will happen, and hires actors to pre-live them."
 tags: [hbo, series, simulation, architecture, aviation]
 edges:
-  uses_mechanism: [the-fielder-method, surrogate-casting, ontological-layer-shift]
+  uses_mechanism: [the-fielder-method, surrogate-casting, ontological-layer-shift, premise-derailment]
   prefigures: [you-can-see-everything]
   featured_artifact: [chest-laptop-harness, alligator-lounge-replica, airport-terminal-replica]
 sources:
