@@ -120,6 +120,12 @@
       "status": "done",
       "updated": "2026-11-28T00:53:48+00:00"
     },
+    "deepen-you-can-see-everything": {
+      "agent": "cron-atlas",
+      "note": "vault/03-works/you-can-see-everything.md, 942 words, 9 sources",
+      "status": "done",
+      "updated": "2026-11-30T14:42:40+00:00"
+    },
     "f-for-fake": {
       "agent": "cron-atlas",
       "note": "vault/03-works/f-for-fake.md 673 words, 5 sources",
