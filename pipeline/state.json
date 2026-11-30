@@ -72,6 +72,12 @@
       "status": "done",
       "updated": "2026-11-30T04:22:56+00:00"
     },
+    "deepen-lance-oppenheim": {
+      "agent": "cron-atlas",
+      "note": "vault/01-people/lance-oppenheim.md (804 words, 5 sources)",
+      "status": "done",
+      "updated": "2026-11-30T10:33:57+00:00"
+    },
     "deepen-nathan-for-you": {
       "agent": "hermes-mac",
       "note": "863 words, 4 sources, consent rule + escalation + finale unit change",
