@@ -72,6 +72,10 @@ BLOCKING_HOSTS = (
     "podscan.fm",
     "thehill.com",
     "commercialappeal.com",
+    # PubPub journals answer 403 to urllib with any user agent and load normally
+    # through the extractor. Verified 2026-11-30 on /pub/replication-as-revelation,
+    # whose PDF on assets.pubpub.org serves 200.
+    "invisibleculturejournal.com",
     # Serves 403 to urllib with any user agent behind Cloudflare, and the page
     # loads normally through the extractor. Verified 2026-11-28 on the essay and
     # the film page below.
