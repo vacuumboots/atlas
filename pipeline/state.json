@@ -126,6 +126,12 @@
       "status": "done",
       "updated": "2026-11-30T16:46:30+00:00"
     },
+    "deepen-ontological-layer-shift": {
+      "agent": "cron-atlas",
+      "note": "vault/04-mechanisms/ontological-layer-shift.md: 8 sources, body raised from 245 to 665 words",
+      "status": "done",
+      "updated": "2026-12-01T09:25:58+00:00"
+    },
     "deepen-premise-derailment": {
       "agent": "cron-atlas",
       "note": "vault/04-mechanisms/premise-derailment.md 657/500 words, 4 hosts (Wikipedia x5, AV Club, InVisible Culture PDF)",
