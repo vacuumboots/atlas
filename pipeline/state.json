@@ -42,6 +42,12 @@
       "status": "done",
       "updated": "2026-12-01T03:13:32+00:00"
     },
+    "deepen-character-nathan": {
+      "agent": "cron-atlas",
+      "note": "vault/02-personas/character-nathan.md 891 words, 5 sources (Wikipedia x3, Vulture, HBO)",
+      "status": "done",
+      "updated": "2026-12-01T05:17:29+00:00"
+    },
     "deepen-chest-laptop-harness": {
       "agent": "hermes-mac",
       "note": "798 words, 3 sources (Strategist, KYM, Variety), the maker, the flowchart, the costume",
