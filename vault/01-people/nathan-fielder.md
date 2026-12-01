@@ -10,7 +10,7 @@ edges:
   created_persona: [nathan-on-your-side, character-nathan, asher-siegel]
   directed_or_created: [love-and-cameras-in-america, nathan-for-you, the-rehearsal, the-curse, you-can-see-everything, morris, kelly-5-9, way-up-there, buyers-market, the-web, who-is-america]
   produced: [how-to-with-john-wilson, who-is-america]
-  appeared_in: [this-hour-has-22-minutes, important-things-demetri-martin, jon-benjamin-has-a-van, love-and-cameras-in-america, nathan-for-you, the-rehearsal, the-curse, you-can-see-everything, canadian-idol, morris, kelly-5-9, way-up-there, buyers-market, the-web, the-night-before, the-disaster-artist, marcel-the-shell-with-shoes-on, the-history-of-concrete, nick-swardson-pretend-time, bobs-burgers, drunk-history, kroll-show, the-league, the-simpsons-sky-police, childrens-hospital, rick-and-morty, the-grinder, animals-tv, comedy-bang-bang, transparent, david-story-of-david, tour-de-pharmacy, saturday-morning-all-star-hits]
+  appeared_in: [this-hour-has-22-minutes, important-things-demetri-martin, jon-benjamin-has-a-van, love-and-cameras-in-america, nathan-for-you, the-rehearsal, rehearsal-s01e06-pretend-daddy, the-curse, you-can-see-everything, canadian-idol, morris, kelly-5-9, way-up-there, buyers-market, the-web, the-night-before, the-disaster-artist, marcel-the-shell-with-shoes-on, the-history-of-concrete, nick-swardson-pretend-time, bobs-burgers, drunk-history, kroll-show, the-league, the-simpsons-sky-police, childrens-hospital, rick-and-morty, the-grinder, animals-tv, comedy-bang-bang, transparent, david-story-of-david, tour-de-pharmacy, saturday-morning-all-star-hits]
 sources:
   - https://en.wikipedia.org/wiki/Nathan_Fielder
   - https://en.wikipedia.org/wiki/Nathan_for_You

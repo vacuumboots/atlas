@@ -7,7 +7,7 @@ year_end: 2026
 summary: "A 44-year-old Oregon woman who rehearsed raising a child from zero to eighteen on The Rehearsal, then left when the production made her faith and Fielder's fatherhood the story."
 tags: [subject, rehearsal, oregon, parenthood]
 edges:
-  appeared_in: [the-rehearsal, rehearsal-s01e02-scion]
+  appeared_in: [the-rehearsal, rehearsal-s01e02-scion, rehearsal-s01e06-pretend-daddy]
 sources:
   - https://tvshowtranscripts.ourboard.org/viewtopic.php?f=1944&t=64628
   - https://tvshowtranscripts.ourboard.org/viewtopic.php?f=1944&t=64631
