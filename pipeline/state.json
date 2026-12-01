@@ -66,6 +66,12 @@
       "status": "done",
       "updated": "2026-11-30T12:38:47+00:00"
     },
+    "deepen-deep-voice-elizabeth": {
+      "agent": "cron-atlas",
+      "note": "vault/02-personas/deep-voice-elizabeth.md: 847 words, 6 sources",
+      "status": "done",
+      "updated": "2026-12-01T11:30:32+00:00"
+    },
     "deepen-elizabeth-holmes": {
       "agent": "hermes-mac",
       "note": "903 words, 6 sources, voice evidence kept contested, taught in session 2",
