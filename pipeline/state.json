@@ -36,6 +36,12 @@
       "status": "done",
       "updated": "2026-11-29T17:36:23+00:00"
     },
+    "deepen-billy-evans": {
+      "agent": "cron-atlas",
+      "note": "vault/01-people/billy-evans.md \u2014 900 words, 6 sources",
+      "status": "done",
+      "updated": "2026-12-01T03:13:32+00:00"
+    },
     "deepen-chest-laptop-harness": {
       "agent": "hermes-mac",
       "note": "798 words, 3 sources (Strategist, KYM, Variety), the maker, the flowchart, the costume",
