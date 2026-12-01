@@ -300,6 +300,12 @@
       "status": "done",
       "updated": "2026-11-28T05:08:01+00:00"
     },
+    "rehearsal-s01e05-apocalypto": {
+      "agent": "cron-atlas",
+      "note": "vault/03-works/rehearsal-s01e05-apocalypto.md (1683 words, 5 sources)",
+      "status": "done",
+      "updated": "2026-12-01T19:48:48+00:00"
+    },
     "smokers-allowed": {
       "agent": "hermes-mac",
       "note": "new work node: 3 sources, taught in Module III, prefigures The Rehearsal",
