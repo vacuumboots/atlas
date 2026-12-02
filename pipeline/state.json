@@ -378,6 +378,12 @@
       "status": "done",
       "updated": "2026-12-02T06:28:09+00:00"
     },
+    "the-truman-show": {
+      "agent": "cron-atlas",
+      "note": "vault/03-works/the-truman-show.md 831 words/4 sources",
+      "status": "done",
+      "updated": "2026-12-02T21:25:23+00:00"
+    },
     "wecrashed": {
       "agent": "cron-atlas",
       "note": "vault/03-works/wecrashed.md; 587 words, 5 sources",

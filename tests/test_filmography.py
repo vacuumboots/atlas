@@ -23,6 +23,7 @@ EXEMPT = {
     "smokers-allowed": "a Nathan for You segment, listed under its parent",
     "f-for-fake": "not a Fielder credit; lineage text the course reads against",
     "some-kind-of-heaven": "not a Fielder credit; Oppenheim's documentary that brought the two directors together",
+    "the-truman-show": "not a Fielder credit; Weir's 1998 fiction, the lineage film the method module reads against",
     "symbiopsychotaxiplasm": "not a Fielder credit; the 1968 lineage film the method module reads against",
     "close-up": "not a Fielder credit; Kiarostami's 1990 lineage film the method module reads against",
     "bad-blood": "not a Fielder credit; the Carreyrou book that precedes every Theranos dramatisation",
