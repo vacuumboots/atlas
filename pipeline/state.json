@@ -300,6 +300,12 @@
       "status": "done",
       "updated": "2026-11-28T05:08:01+00:00"
     },
+    "patrick": {
+      "agent": "cron-atlas",
+      "note": "vault/01-people/patrick.md, ~760 words body, 8 sources",
+      "status": "done",
+      "updated": "2026-12-02T00:01:38+00:00"
+    },
     "rehearsal-s01e05-apocalypto": {
       "agent": "cron-atlas",
       "note": "vault/03-works/rehearsal-s01e05-apocalypto.md (1683 words, 5 sources)",

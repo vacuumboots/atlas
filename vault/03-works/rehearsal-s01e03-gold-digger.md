@@ -30,7 +30,7 @@ The offer is structural: a season-long rehearsal and a one-off job in one episod
 
 ## The person, and the thing he is avoiding
 
-Patrick is introduced with a necklace: his grandfather's ashes in a vial, beside a chunky Punisher keyring ([Forbes](https://www.forbes.com/sites/danidiplacido/2022/08/01/hbos-the-rehearsal-recap-episode-3-cracks-in-the-facade//)). The will leaves him a large sum on one condition, that he not be dating a "gold digger," and his brother, the executor, applies the condition to every woman Patrick dates ([Forbes](https://www.forbes.com/sites/danidiplacido/2022/08/01/hbos-the-rehearsal-recap-episode-3-cracks-in-the-facade//); [25YL](https://tvobsessive.com/2022/07/29/the-rehearsal-s1e3-gold-digger/)).
+The episode introduces [[patrick]] with a necklace: his grandfather's ashes in a vial, beside a chunky Punisher keyring ([Forbes](https://www.forbes.com/sites/danidiplacido/2022/08/01/hbos-the-rehearsal-recap-episode-3-cracks-in-the-facade//)). The will leaves him a large sum on one condition, that he not be dating a "gold digger," and his brother, the executor, applies the condition to every woman Patrick dates ([Forbes](https://www.forbes.com/sites/danidiplacido/2022/08/01/hbos-the-rehearsal-recap-episode-3-cracks-in-the-facade//); [25YL](https://tvobsessive.com/2022/07/29/the-rehearsal-s1e3-gold-digger/)).
 
 The conversation he wants is about the money. The one he cannot have is about the death. In the rehearsal he says, through tears, that the dispute has kept him from grieving properly ([The Nation](https://www.thenation.com/article/culture/nathan-fielder-rehersal/)). Not the brother's answer, then, but the funeral he has not been able to hold.
 
