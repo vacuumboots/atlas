@@ -19,14 +19,14 @@ sources:
   - https://slate.com/culture/2022/08/the-rehearsal-episode-4-nathan-fielder-hbo-max.html
   - https://www.imdb.com/title/tt21116402/fullcredits/
   - https://en.wikipedia.org/wiki/The_Rehearsal_%28TV_series%29
-  - https://www.newyorker.com/magazine/2022/08/15/dont-worry-nathan-fielder-also-hates-himself
+  - https://web.archive.org/web/20221230090741/https://www.newyorker.com/magazine/2022/08/15/dont-worry-nathan-fielder-also-hates-himself
 ---
 
 ## What the episode asks you to accept
 
 The show has a staffing problem. Rehearsals need performers who can absorb a stranger's manner in days, so Nathan Fielder opens a school in Los Angeles and teaches the technique himself ([Wikipedia](https://en.wikipedia.org/wiki/The_Rehearsal_%28TV_series%29)). The sign outside carries an HBO logo ([Vulture](https://www.vulture.com/article/the-rehearsal-season-one-episode-four-recap-the-fielder-method.html)). The premise is that three episodes of practice amount to a method: syllabus, homework, assessment, certificate.
 
-The question is whether the teachable part is the part that matters. The New Yorker calls it "an ad-hoc acting school designed around 'the Fielder Method,' in order to train thespians to participate in rehearsals" ([New Yorker](https://www.newyorker.com/magazine/2022/08/15/dont-worry-nathan-fielder-also-hates-himself)).
+The question is whether the teachable part is the part that matters. The New Yorker calls it "an ad-hoc acting school designed around 'the Fielder Method,' in order to train thespians to participate in rehearsals" ([New Yorker](https://web.archive.org/web/20221230090741/https://www.newyorker.com/magazine/2022/08/15/dont-worry-nathan-fielder-also-hates-himself)).
 
 ## The person, and the thing he is avoiding
 

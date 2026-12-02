@@ -56,6 +56,10 @@ BLOCKING_HOSTS = (
     "economist.com",
     "wikipedia.org",
     "forbes.com",
+    # Same pattern: 403 to urllib, full page through the extractor. Verified
+    # 2026-12-01 on /entertainment/2022/08/oregon-filmed-the-rehearsal-inspires-
+    # critical-debate-intensely-comical-or-cruel.html, cited in consent-form.
+    "oregonlive.com",
     # Both serve a Cloudflare challenge to urllib with any user agent, and serve the
     # page normally to a browser or to the extractor. Verified by reading them.
     "tvshowtranscripts.ourboard.org",
