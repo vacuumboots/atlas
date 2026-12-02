@@ -18,6 +18,12 @@
       "status": "done",
       "updated": "2026-12-02T04:22:00+00:00"
     },
+    "candid-camera": {
+      "agent": "cron-atlas",
+      "note": "vault/03-works/candid-camera.md (5 sources, 5 sections)",
+      "status": "done",
+      "updated": "2026-12-02T15:04:34+00:00"
+    },
     "carrie-kemper": {
       "agent": "cron-atlas",
       "note": "vault/01-people/carrie-kemper.md (519 words, 6 sources)",

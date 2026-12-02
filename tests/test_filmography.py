@@ -28,6 +28,7 @@ EXEMPT = {
     "the-inventor": "not a Fielder credit; Gibney's documentary, the other Theranos film the course reads against",
     "wecrashed": "not a Fielder credit; the 2022 founder drama read against The Dropout",
     "spermworld": "not a Fielder credit; Oppenheim's access documentary, the consent contrast the course reads against",
+    "candid-camera": "not a Fielder credit; the 1948 hidden-camera format the consent lineage starts from",
 }
 
 # Episodes are listed under their series, so the exemption is a pattern rather than a
