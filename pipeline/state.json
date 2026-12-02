@@ -12,6 +12,12 @@
       "status": "done",
       "updated": "2026-11-28T01:52:11+00:00"
     },
+    "bad-blood": {
+      "agent": "cron-atlas",
+      "note": "vault/03-works/bad-blood.md 565 words, 8 sources",
+      "status": "done",
+      "updated": "2026-12-02T04:22:00+00:00"
+    },
     "carrie-kemper": {
       "agent": "cron-atlas",
       "note": "vault/01-people/carrie-kemper.md (519 words, 6 sources)",

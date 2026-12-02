@@ -97,7 +97,7 @@ meeting his limits
 ## Where the sources disagree
 
 The meeting date is not settled. The LA Times, following Evans, fixes it at October 7,
-2017, while Wikipedia's citation of John Carreyrou's afterword to *Bad Blood* puts it
+2017, while Wikipedia's citation of John Carreyrou's afterword to [[bad-blood]] puts it
 in 2018
 ([Wikipedia](https://en.wikipedia.org/wiki/Billy_Evans_%28businessman%29)).
 

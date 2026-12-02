@@ -44,7 +44,7 @@ recognise before they can name the company.
 She spoke in a deep baritone through most of her public appearances
 ([Wikipedia](https://en.wikipedia.org/wiki/Elizabeth_Holmes)). Business Insider calls
 the voice a trademark and reports that investors and employees were taken aback on
-first meeting her, according to John Carreyrou's Bad Blood
+first meeting her, according to John Carreyrou's [[bad-blood]]
 ([Business Insider](https://www.businessinsider.com/theranos-founder-elizabeth-holmes-deep-voice-2019-3)).
 The testimony against it is small and concrete. A former employee described an evening
 when she "lapsed into a more natural-sounding young woman's voice", several octaves
