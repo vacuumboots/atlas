@@ -73,4 +73,6 @@ them: `the-dropout` (the Holmes drama, which Seyfried and Holmes are read agains
 (Oppenheim's 2020 documentary, the film that first brought the two directors into contact),
 `symbiopsychotaxiplasm` (Greaves's 1968 film, the earliest case of the layer shift the
 method module is built on), and `bad-blood` (Carreyrou's 2018 book, the reporting the
-Theranos dramas work from).
+Theranos dramas work from). `the-joe-schmo-show` is exempt for the same reason: the 2003
+Spike TV hoax is in the vault as lineage the rehearsal argument reads against, not as a
+credit.

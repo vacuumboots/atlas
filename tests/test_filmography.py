@@ -32,6 +32,7 @@ EXEMPT = {
     "spermworld": "not a Fielder credit; Oppenheim's access documentary, the consent contrast the course reads against",
     "candid-camera": "not a Fielder credit; the 1948 hidden-camera format the consent lineage starts from",
     "an-american-family": "not a Fielder credit; the 1973 series the observation lineage starts from",
+    "the-joe-schmo-show": "not a Fielder credit; the 2003 Spike TV hoax the lineage section reads against",
 }
 
 # Episodes are listed under their series, so the exemption is a pattern rather than a

@@ -378,6 +378,12 @@
       "status": "done",
       "updated": "2026-12-02T06:28:09+00:00"
     },
+    "the-joe-schmo-show": {
+      "agent": "cron-atlas",
+      "note": "vault/03-works/the-joe-schmo-show.md, ~1090 body words, 5 sources",
+      "status": "done",
+      "updated": "2026-12-02T23:35:55+00:00"
+    },
     "the-truman-show": {
       "agent": "cron-atlas",
       "note": "vault/03-works/the-truman-show.md 831 words/4 sources",
