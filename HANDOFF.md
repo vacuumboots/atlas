@@ -24,13 +24,13 @@ target, delivering locally (failures still reach chat).
   claim carries an inline citation, checked during the pass. The compiler fails a body
   link that is missing from the frontmatter and warns on a listed source that is never
   cited.
-- `vault/` holds <!-- facts:note_count -->89<!-- /facts --> notes, all edges resolving, compiled without errors or warnings.
-- `dist/index.json` builds in about 0.2 seconds: <!-- facts:node_count -->89<!-- /facts --> nodes,
-  <!-- facts:typed_edges -->194<!-- /facts --> typed edges, <!-- facts:mention_edges -->272<!-- /facts --> wikilink mentions.
-  Note bodies ship separately (<!-- facts:payload -->151K index, 619K across 89 note bodies<!-- /facts -->),
+- `vault/` holds <!-- facts:note_count -->90<!-- /facts --> notes, all edges resolving, compiled without errors or warnings.
+- `dist/index.json` builds in about 0.2 seconds: <!-- facts:node_count -->90<!-- /facts --> nodes,
+  <!-- facts:typed_edges -->197<!-- /facts --> typed edges, <!-- facts:mention_edges -->276<!-- /facts --> wikilink mentions.
+  Note bodies ship separately (<!-- facts:payload -->153K index, 626K across 90 note bodies<!-- /facts -->),
   fetched one at a time when a note is opened.
 - **The course has <!-- facts:module_count -->12<!-- /facts --> modules** and <!-- facts:reading_count -->105<!-- /facts --> readings,
-  <!-- facts:authored_count -->12<!-- /facts --> of them taught with full session notes. <!-- facts:teaching_coverage -->84 of 89 nodes are taught; the furthest sits 1 hops from a reading<!-- /facts -->,
+  <!-- facts:authored_count -->12<!-- /facts --> of them taught with full session notes. <!-- facts:teaching_coverage -->84 of 90 nodes are taught; the furthest sits 1 hops from a reading<!-- /facts -->,
   against a coverage checklist of <!-- facts:core_items -->69<!-- /facts --> items (`COVERAGE.md`).
 - The explorer renders in headless Chrome at 1280x687 and 390x844 with zero page
   overflow, zero label overlaps over four consecutive loads, and a working

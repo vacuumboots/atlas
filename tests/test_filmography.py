@@ -29,6 +29,7 @@ EXEMPT = {
     "wecrashed": "not a Fielder credit; the 2022 founder drama read against The Dropout",
     "spermworld": "not a Fielder credit; Oppenheim's access documentary, the consent contrast the course reads against",
     "candid-camera": "not a Fielder credit; the 1948 hidden-camera format the consent lineage starts from",
+    "an-american-family": "not a Fielder credit; the 1973 series the observation lineage starts from",
 }
 
 # Episodes are listed under their series, so the exemption is a pattern rather than a
