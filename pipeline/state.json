@@ -36,6 +36,12 @@
       "status": "done",
       "updated": "2026-11-28T03:02:17+00:00"
     },
+    "close-up": {
+      "agent": "cron-atlas",
+      "note": "vault/03-works/close-up.md 1050 words/5 sources",
+      "status": "done",
+      "updated": "2026-12-02T19:18:06+00:00"
+    },
     "consent-form": {
       "agent": "cron-atlas",
       "note": "vault/05-artifacts/consent-form.md (823 words, 5 sources)",

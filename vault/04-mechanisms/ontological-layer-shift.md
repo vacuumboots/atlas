@@ -12,6 +12,7 @@ sources:
   - https://en.wikipedia.org/wiki/The_Curse_%28American_TV_series%29
   - https://en.wikipedia.org/wiki/Love_and_Cameras_in_America
   - https://www.criterion.com/current/posts/460-symbiopsychotaxiplasm-still-no-answers
+  - https://www.criterion.com/current/posts/1492-close-up-prison-and-escape
   - https://www.rollingstone.com/tv-movies/tv-movie-features/amanda-seyfried-nathan-fielder-you-can-see-everything-1235653104/
   - https://www.theringer.com/2026/10/23/you-can-see-everything/you-can-see-everything-language-elizabeth-holmes-nathan-fielder
   - https://deadline.com/2026/09/you-can-see-everything-review-elizabeth-holmes-documentary-1237070024/
@@ -37,6 +38,11 @@ is the mechanism. Everything after it has to be read twice.
   the actors, and whatever else was in the park, so the layers existed at the shoot and
   not in the edit
   ([Criterion](https://www.criterion.com/current/posts/460-symbiopsychotaxiplasm-still-no-answers)).
+- [[close-up]] (1990): Kiarostami films the real trial of a man who impersonated a
+  director, then has the participants replay the events that led to the arrest, with the
+  impostor playing himself, and keeps the arrest itself off screen while the camera
+  watches a taxi driver pick flowers from a rubbish heap
+  ([Criterion](https://www.criterion.com/current/posts/1492-close-up-prison-and-escape)).
 - [[love-and-cameras-in-america]] (2008): an assignment to interview voters before the US
   election turns into a five-person focus group in which participants are cast as the
   presidential candidates and their campaign managers, filmed through to a single vote
