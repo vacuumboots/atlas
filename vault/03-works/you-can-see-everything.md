@@ -21,6 +21,7 @@ sources:
   - https://www.hollywoodreporter.com/movies/movie-news/amanda-seyfried-you-can-see-everything-billy-evans-nathan-1236753116/
   - https://www.statnews.com/2026/10/19/elizabeth-holmes-theranos-whistleblower-tyler-shultz-insider-review/
   - https://www.latimes.com/entertainment-arts/movies/story/2026-10-20/theranos-whistleblower-says-you-can-see-everything-full-of-lies
+  - https://www.latimes.com/entertainment-arts/tv/story/2026-10-21/the-inventor-elizabeth-holmes-alex-gibney-documentary
 ---
 
 ## Premise vs. reality
@@ -142,4 +143,7 @@ Curse co-star, and Seyfried's own account says Stone introduced them
 The film ends by making its own ethics the subject, which is the
 [[ontological-layer-shift]] the rest of the graph keeps describing: the actor playing
 the subject starts issuing judgments about the author, and the author cannot step back
-outside the frame.
+outside the frame. Criticism frames it against [[the-inventor]], Gibney's 2019
+documentary on the same company: the Los Angeles Times calls the two "cinematic
+bookends to the Holmes phenomenon"
+([LA Times](https://www.latimes.com/entertainment-arts/tv/story/2026-10-21/the-inventor-elizabeth-holmes-alex-gibney-documentary)).

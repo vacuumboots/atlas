@@ -25,6 +25,7 @@ EXEMPT = {
     "some-kind-of-heaven": "not a Fielder credit; Oppenheim's documentary that brought the two directors together",
     "symbiopsychotaxiplasm": "not a Fielder credit; the 1968 lineage film the method module reads against",
     "bad-blood": "not a Fielder credit; the Carreyrou book that precedes every Theranos dramatisation",
+    "the-inventor": "not a Fielder credit; Gibney's documentary, the other Theranos film the course reads against",
 }
 
 # Episodes are listed under their series, so the exemption is a pattern rather than a
