@@ -24,6 +24,11 @@
       "status": "done",
       "updated": "2026-12-02T04:22:00+00:00"
     },
+    "borat": {
+      "agent": "cron-atlas",
+      "status": "claimed",
+      "updated": "2026-12-03T01:38:09+00:00"
+    },
     "candid-camera": {
       "agent": "cron-atlas",
       "note": "vault/03-works/candid-camera.md (5 sources, 5 sections)",
@@ -371,6 +376,12 @@
       "note": "vault/03-works/symbiopsychotaxiplasm.md 785 words, 4 sources",
       "status": "done",
       "updated": "2026-11-28T13:24:10+00:00"
+    },
+    "synecdoche-new-york": {
+      "agent": "cron-atlas",
+      "note": "vault/03-works/synecdoche-new-york.md, ~550 body words, 5 sources",
+      "status": "done",
+      "updated": "2026-12-03T03:47:14+00:00"
     },
     "the-inventor": {
       "agent": "cron-atlas",

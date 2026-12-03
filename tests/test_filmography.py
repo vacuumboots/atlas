@@ -25,6 +25,7 @@ EXEMPT = {
     "some-kind-of-heaven": "not a Fielder credit; Oppenheim's documentary that brought the two directors together",
     "the-truman-show": "not a Fielder credit; Weir's 1998 fiction, the lineage film the method module reads against",
     "symbiopsychotaxiplasm": "not a Fielder credit; the 1968 lineage film the method module reads against",
+    "synecdoche-new-york": "not a Fielder credit; Kaufman's 2008 fiction, the replica film the method module reads against",
     "close-up": "not a Fielder credit; Kiarostami's 1990 lineage film the method module reads against",
     "bad-blood": "not a Fielder credit; the Carreyrou book that precedes every Theranos dramatisation",
     "the-inventor": "not a Fielder credit; Gibney's documentary, the other Theranos film the course reads against",
@@ -33,6 +34,7 @@ EXEMPT = {
     "candid-camera": "not a Fielder credit; the 1948 hidden-camera format the consent lineage starts from",
     "an-american-family": "not a Fielder credit; the 1973 series the observation lineage starts from",
     "the-joe-schmo-show": "not a Fielder credit; the 2003 Spike TV hoax the lineage section reads against",
+    "borat": "not a Fielder credit; Baron Cohen's 2006 mockumentary, the commercial-scale version of the premise the graph is built on",
 }
 
 # Episodes are listed under their series, so the exemption is a pattern rather than a

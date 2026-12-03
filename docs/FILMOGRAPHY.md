@@ -75,4 +75,6 @@ them: `the-dropout` (the Holmes drama, which Seyfried and Holmes are read agains
 method module is built on), and `bad-blood` (Carreyrou's 2018 book, the reporting the
 Theranos dramas work from). `the-joe-schmo-show` is exempt for the same reason: the 2003
 Spike TV hoax is in the vault as lineage the rehearsal argument reads against, not as a
-credit.
+credit. `borat` is exempt as well: Baron Cohen's 2006 mockumentary is not a Fielder
+credit, and it is in the vault because it is the commercial-scale version of the premise
+every later work in the graph modifies.
