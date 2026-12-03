@@ -27,6 +27,7 @@ EXEMPT = {
     "symbiopsychotaxiplasm": "not a Fielder credit; the 1968 lineage film the method module reads against",
     "synecdoche-new-york": "not a Fielder credit; Kaufman's 2008 fiction, the replica film the method module reads against",
     "close-up": "not a Fielder credit; Kiarostami's 1990 lineage film the method module reads against",
+    "the-act-of-killing": "not a Fielder credit; Oppenheimer's 2012 reenactment documentary, the lineage film the method module reads against",
     "bad-blood": "not a Fielder credit; the Carreyrou book that precedes every Theranos dramatisation",
     "the-inventor": "not a Fielder credit; Gibney's documentary, the other Theranos film the course reads against",
     "wecrashed": "not a Fielder credit; the 2022 founder drama read against The Dropout",

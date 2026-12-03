@@ -22,6 +22,7 @@ sources:
   - https://www.statnews.com/2026/10/19/elizabeth-holmes-theranos-whistleblower-tyler-shultz-insider-review/
   - https://www.latimes.com/entertainment-arts/movies/story/2026-10-20/theranos-whistleblower-says-you-can-see-everything-full-of-lies
   - https://www.latimes.com/entertainment-arts/tv/story/2026-10-21/the-inventor-elizabeth-holmes-alex-gibney-documentary
+  - https://en.wikipedia.org/wiki/The_Act_of_Killing
 ---
 
 ## Premise vs. reality
@@ -147,3 +148,7 @@ outside the frame. Criticism frames it against [[the-inventor]], Gibney's 2019
 documentary on the same company: the Los Angeles Times calls the two "cinematic
 bookends to the Holmes phenomenon"
 ([LA Times](https://www.latimes.com/entertainment-arts/tv/story/2026-10-21/the-inventor-elizabeth-holmes-alex-gibney-documentary)).
+The older precedent for an ending that turns on the author is
+[[the-act-of-killing]], where Joshua Oppenheimer asked Indonesian death-squad
+veterans to restage their own killings in the genres they had grown up watching
+([Wikipedia](https://en.wikipedia.org/wiki/The_Act_of_Killing)).
